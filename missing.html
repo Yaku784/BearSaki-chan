@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>行方不明児童 公開捜索データベース - 全国児童捜索支援ネットワーク</title>
+  <style>
+    body {
+      background-color: #eef1f5;
+      color: #222222;
+      font-family: "Meiryo", "Hiragino Kaku Gothic ProN", "MS PGothic", sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* ヘッダー（公的機関・NPO風の落ち着いたデザイン） */
+    .site-header {
+      background-color: #1b365d;
+      color: #ffffff;
+      border-bottom: 4px solid #3b6998;
+      padding: 16px 20px;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .org-name {
+      font-size: 12px;
+      color: #b8cde0;
+      margin-bottom: 4px;
+    }
+
+    .site-title {
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 20px auto;
+      background-color: #ffffff;
+      border: 1px solid #cfd8e3;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .notice-box {
+      background-color: #f7f9fc;
+      border-left: 4px solid #1b365d;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #444444;
+      margin-bottom: 18px;
+    }
+
+    /* 検索・絞り込みエリア */
+    .search-panel {
+      background-color: #f0f4f8;
+      border: 1px solid #d0dbe5;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-panel label {
+      font-weight: bold;
+      font-size: 13px;
+      color: #1b365d;
+    }
+
+    .search-input {
+      padding: 6px 10px;
+      border: 1px solid #aab8c7;
+      font-size: 13px;
+      width: 240px;
+    }
+
+    .filter-select {
+      padding: 6px 8px;
+      border: 1px solid #aab8c7;
+      font-size: 13px;
+      background-color: #ffffff;
+    }
+
+    .reset-btn {
+      padding: 6px 12px;
+      background-color: #ffffff;
+      border: 1px solid #8899aa;
+      color: #333333;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .reset-btn:hover {
+      background-color: #e6ecf2;
+    }
+
+    .result-count {
+      font-size: 13px;
+      color: #555555;
+      margin-bottom: 10px;
+    }
+
+    /* 一覧テーブル */
+    .case-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .case-table th {
+      background-color: #2c4c77;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 8px 10px;
+      text-align: left;
+      border: 1px solid #2c4c77;
+    }
+
+    .case-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #dce3ec;
+      border-left: 1px solid #eef1f5;
+      border-right: 1px solid #eef1f5;
+    }
+
+    .case-row {
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .case-row:hover {
+      background-color: #eef5fc;
+    }
+
+    .name-link {
+      color: #0b4f9f;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background-color: #fff0f0;
+      color: #b30000;
+      border: 1px solid #e0a8a8;
+      font-size: 11px;
+      padding: 1px 6px;
+      font-weight: bold;
+    }
+
+    /* 詳細表示モーダル */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(15, 25, 40, 0.65);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-window {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 580px;
+      border: 2px solid #1b365d;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background-color: #1b365d;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .close-btn {
+      background-color: #ffffff;
+      color: #1b365d;
+      border: none;
+      padding: 4px 10px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .close-btn:hover {
+      background-color: #dce6f2;
+    }
+
+    .modal-body {
+      padding: 18px;
+    }
+
+    .detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .detail-table th {
+      width: 135px;
+      background-color: #f2f5f9;
+      color: #1b365d;
+      text-align: left;
+      padding: 9px 10px;
+      border: 1px solid #cfd8e3;
+      vertical-align: top;
+    }
+
+    .detail-table td {
+      padding: 9px 10px;
+      border: 1px solid #cfd8e3;
+      background-color: #ffffff;
+    }
+
+    .site-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #666666;
+      padding: 20px 10px 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="org-name">特定非営利活動法人 全国児童捜索支援ネットワーク（アーカイブ照会システム）</div>
+    <h1 class="site-title">行方不明児童 公開情報データベース</h1>
+  </div>
+</header>
+
+<main class="container">
+  <div class="notice-box">
+    本データベースは、ご家族の同意のもと公開された未解決の行方不明児童情報を掲載しています。<br>
+    各行の<strong>氏名をクリック</strong>すると、生年月日・血液型・身体的特徴・失踪時の服装などの詳細記録が表示されます。
+  </div>
+
+  <!-- 検索・フィルター -->
+  <div class="search-panel">
+    <label for="search-keyword">キーワード検索：</label>
+    <input type="text" id="search-keyword" class="search-input" placeholder="氏名・ふりがな・特徴など">
+
+    <label for="filter-blood">血液型：</label>
+    <select id="filter-blood" class="filter-select">
+      <option value="">すべて</option>
+      <option value="A型">A型</option>
+      <option value="B型">B型</option>
+      <option value="O型">O型</option>
+      <option value="AB型">AB型</option>
+    </select>
+
+    <button type="button" class="reset-btn" id="reset-btn">条件クリア</button>
+  </div>
+
+  <div class="result-count" id="result-count">表示件数：15件</div>
+
+  <!-- 失踪者一覧テーブル -->
+  <table class="case-table">
+    <thead>
+      <tr>
+        <th style="width:90px;">管理番号</th>
+        <th style="width:150px;">氏名（ふりがな）</th>
+        <th style="width:85px;">失踪時年齢</th>
+        <th style="width:110px;">失踪日</th>
+        <th>最終目撃エリア</th>
+        <th style="width:75px;">状況</th>
+      </tr>
+    </thead>
+    <tbody id="case-tbody">
+      <!-- JavaScriptで自動生成 -->
+    </tbody>
+  </table>
+</main>
+
+<!-- 詳細モーダル -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal-window">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-case-id">情報公開票</span>
+      <button type="button" class="close-btn" id="modal-close">✕ 閉じる</button>
+    </div>
+    <div class="modal-body">
+      <table class="detail-table">
+        <tr>
+          <th>氏名（ふりがな）</th>
+          <td id="detail-name" style="font-weight:bold; font-size:15px;"></td>
+        </tr>
+        <tr>
+          <th>生年月日（誕生日）</th>
+          <td id="detail-birthday"></td>
+        </tr>
+        <tr>
+          <th>血液型</th>
+          <td id="detail-blood"></td>
+        </tr>
+        <tr>
+          <th>失踪した日</th>
+          <td id="detail-date" style="color:#b30000; font-weight:bold;"></td>
+        </tr>
+        <tr>
+          <th>顔・身体的特徴</th>
+          <td id="detail-face"></td>
+        </tr>
+        <tr>
+          <th>失踪時の服装</th>
+          <td id="detail-clothes"></td>
+        </tr>
+        <tr>
+          <th>最終目撃状況</th>
+          <td id="detail-note" style="font-size:12px; color:#444444;"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  Copyright (C) 2000-2026 全国児童捜索支援ネットワーク All Rights Reserved.
+</footer>
+
+<script>
+  // 失踪児童データ（主要5名 ＋ リアリティ用10名 ＝ 計15名）
+  const missingChildren = [
+    {
+      id: "MP-1999-042",
+      name: "西村 拓真",
+      kana: "にしむら たくま",
+      age: "6歳",
+      birthday: "1992年9月2日",
+      blood: "O型（Rh+）",
+      disappearedDate: "1999年4月18日",
+      area: "千葉県船橋市",
+      face: "短髪の黒髪、やや日焼けした肌、右耳の後ろに小さな傷跡。身長114cm。",
+      clothes: "紺色の長袖トレーナー、ベージュの半ズボン、白い運動靴。",
+      note: "自宅近くの児童公園へ遊びに出かけたまま帰宅せず。"
+    },
+    {
+      id: "MP-2000-118",
+      name: "森田 沙耶",
+      kana: "もりた さや",
+      age: "10歳",
+      birthday: "1990年2月14日",
+      blood: "A型（Rh+）",
+      disappearedDate: "2000年7月29日",
+      area: "神奈川県相模原市",
+      face: "肩下まであるストレートヘア、細面、左利き。身長138cm。",
+      clothes: "水色の半袖Tシャツ、デニムのキュロットスカート、黄色いショルダーバッグ。",
+      note: "夏祭りの会場付近で友人と別れた後、消息を絶つ。"
+    },
+    {
+      id: "MP-2001-031",
+      name: "藤原 大地",
+      kana: "ふじわら だいち",
+      age: "8歳",
+      birthday: "1992年12月5日",
+      blood: "B型（Rh+）",
+      disappearedDate: "2001年3月12日",
+      area: "東京都八王子市",
+      face: "丸顔で目が大きく、前髪を短く切り揃えている。身長126cm。",
+      clothes: "赤と白のボーダー柄シャツ、黒のジャージズボン、青色のスニーカー。",
+      note: "小学校からの下校途中、通学路の商店街を抜けた先で目撃されたのが最後。"
+    },
+    {
+      id: "MP-2001-089",
+      name: "江口 理子",
+      kana: "えぐち りこ",
+      age: "7歳",
+      birthday: "1993年8月19日",
+      blood: "A型（Rh+）",
+      disappearedDate: "2001年6月23日",
+      area: "埼玉県さいたま市",
+      face: "あごのラインで揃えた黒髪のおかっぱ頭、穏やかな目元。当時の記録では身長121.5cm・体重22.8kg。",
+      clothes: "白い丸襟の半袖ブラウス、紺色のプリーツスカート、赤いキャンバススニーカー。",
+      note: "前夜にローカル番組の収録へ参加した翌日、自宅近くの児童公園へ出かけたまま行方不明。"
+    },
+    {
+      id: "MP-2001-174",
+      name: "岡本 莉子",
+      kana: "おかもと りこ",
+      age: "5歳",
+      birthday: "1996年6月30日",
+      blood: "AB型（Rh+）",
+      disappearedDate: "2001年11月19日",
+      area: "埼玉県川口市",
+      face: "頬がふっくらしており、二つの三つ編みにしている。身長108cm。",
+      clothes: "ピンク色のフリース上着、白いタイツ、黒のエナメル靴。",
+      note: "母親と大型スーパーで買い物中、玩具売り場付近で姿が見えなくなる。"
+    },
+    {
+      id: "MP-2002-014",
+      name: "小島 直哉",
+      kana: "こじま なおや",
+      age: "7歳",
+      birthday: "1994年10月13日",
+      blood: "B型（Rh+）",
+      disappearedDate: "2002年1月13日",
+      area: "東京都練馬区",
+      face: "やや太めの眉、短髪、笑うと右頬にえくぼができる。身長120cm。",
+      clothes: "青色のダウンジャケット、グレーのトレーナー、濃い紺色のジーンズ、黒の運動靴。",
+      note: "自宅前の道路で遊んでいたところ、夕方を過ぎても戻らず家族が通報。"
+    },
+    {
+      id: "MP-2002-077",
+      name: "長谷川 駿",
+      kana: "はせがわ しゅん",
+      age: "9歳",
+      birthday: "1993年1月22日",
+      blood: "O型（Rh+）",
+      disappearedDate: "2002年5月3日",
+      area: "群馬県高崎市",
+      face: "スポーツ刈り、鼻筋が通っており左眉の上に小さな傷跡。身長132cm。",
+      clothes: "緑色の半袖ポロシャツ、カーキ色の半ズボン、緑色の野球帽。",
+      note: "祖父母宅の近くの河川敷へ虫取りに出かけたまま行方不明。"
+    },
+    {
+      id: "MP-2002-132",
+      name: "田辺 春奈",
+      kana: "たなべ はるな",
+      age: "9歳",
+      birthday: "1993年5月4日",
+      blood: "AB型（Rh+）",
+      disappearedDate: "2002年8月10日",
+      area: "埼玉県越谷市",
+      face: "左目の下に目立つ大きなほくろがある。セミロングの黒髪をゴムで結んでいる。身長131cm。",
+      clothes: "黄色い半袖Tシャツ、デニム生地のオーバーオール、白いサンダル。",
+      note: "習い事の絵画教室へ向かう途中、駅前の横断歩道を渡った後に行方が分からなくなる。"
+    },
+    {
+      id: "MP-2002-195",
+      name: "石井 美優",
+      kana: "いしい みゆ",
+      age: "7歳",
+      birthday: "1995年8月8日",
+      blood: "A型（Rh+）",
+      disappearedDate: "2002年10月31日",
+      area: "茨城県つくば市",
+      face: "色白で目が細く、前髪を横に流している。身長119cm。",
+      clothes: "オレンジ色のカーディガン、チェック柄のスカート、茶色のブーツ。",
+      note: "図書館へ本を返しに行くと言って自転車で自宅を出た後、駐輪場に自転車だけが残されていた。"
+    },
+    {
+      id: "MP-2003-029",
+      name: "高橋 悠真",
+      kana: "たかはし ゆうま",
+      age: "8歳",
+      birthday: "1994年11月28日",
+      blood: "A型（Rhマイナス）",
+      disappearedDate: "2003年2月23日",
+      area: "千葉県松戸市",
+      face: "色白で細面、涼しげな目元。前髪を眉の上で真っ直ぐ切り揃えている。身長125cm。",
+      clothes: "深緑色のパーカー、黒のカーゴパンツ、左手首に赤い毛糸で編んだブレスレットを着用。",
+      note: "日曜日の午後、団地内の郵便ポストへ手紙を出しに行ったきり帰宅せず。"
+    },
+    {
+      id: "MP-2003-104",
+      name: "村上 航平",
+      kana: "むらかみ こうへい",
+      age: "11歳",
+      birthday: "1991年11月9日",
+      blood: "B型（Rh+）",
+      disappearedDate: "2003年6月14日",
+      area: "栃木県宇都宮市",
+      face: "黒縁の眼鏡を着用、やや痩せ型、くせ毛。身長144cm。",
+      clothes: "白い半袖シャツ、紺色のスラックス、黒のリュックサック。",
+      note: "土曜日の午前中、塾の模試を受けに出かけたまま会場に現れず。"
+    },
+    {
+      id: "MP-2003-168",
+      name: "北野 愛希",
+      kana: "きたの あき",
+      age: "7歳",
+      birthday: "1996年3月17日",
+      blood: "O型（Rh+）",
+      disappearedDate: "2003年9月7日",
+      area: "東京都府中市",
+      face: "大きな黒目、あごまである黒髪で、前髪をピンク色のプラスチック製ヘアピンで留めている。身長118cm。",
+      clothes: "淡いピンク色の半袖ワンピース、白い薄手のカーディガン、水色のスニーカー。",
+      note: "夕方、自宅近くの公園で童謡のような歌を口ずさんでいた目撃情報を最後に失踪。"
+    },
+    {
+      id: "MP-2004-022",
+      name: "前田 奈々",
+      kana: "まえだ なな",
+      age: "6歳",
+      birthday: "1997年7月15日",
+      blood: "O型（Rh+）",
+      disappearedDate: "2004年2月8日",
+      area: "東京都調布市",
+      face: "小柄で丸顔、前髪を短く切ったおかっぱ頭。身長112cm。",
+      clothes: "赤いコート、白いマフラー、紺色の長ズボン、ピンク色の長靴。",
+      note: "雪が降り始めた夕方、自宅の庭先で遊んでいたところ目を離した隙にいなくなる。"
+    },
+    {
+      id: "MP-2004-151",
+      name: "斉藤 翼",
+      kana: "さいとう つばさ",
+      age: "8歳",
+      birthday: "1996年4月1日",
+      blood: "A型（Rh+）",
+      disappearedDate: "2004年9月23日",
+      area: "埼玉県所沢市",
+      face: "日焼けした肌、八重歯がある、活発な印象の顔立ち。身長127cm。",
+      clothes: "黄色の長袖Tシャツ、青色のデニムパンツ、赤と黒のスニーカー。",
+      note: "市民体育館のイベント会場から一人で帰路についた後、消息不明。"
+    },
+    {
+      id: "MP-2005-119",
+      name: "福田 結菜",
+      kana: "ふくだ ゆいな",
+      age: "9歳",
+      birthday: "1996年5月27日",
+      blood: "AB型（Rh+）",
+      disappearedDate: "2005年8月17日",
+      area: "千葉県柏市",
+      face: "長い黒髪をポニーテールにしている、やや垂れ目。身長133cm。",
+      clothes: "白地に花柄のブラウス、デニムのショートパンツ、白いスポーツサンダル。",
+      note: "盆踊り大会の帰り道、友人宅の前で別れた直後に姿が消える。"
+    }
+  ];
+
+  const tbody = document.getElementById('case-tbody');
+  const resultCount = document.getElementById('result-count');
+  const keywordInput = document.getElementById('search-keyword');
+  const bloodSelect = document.getElementById('filter-blood');
+  const resetBtn = document.getElementById('reset-btn');
+
+  const modal = document.getElementById('detail-modal');
+  const modalClose = document.getElementById('modal-close');
+
+  // 一覧描画関数
+  function renderList(data) {
+    tbody.innerHTML = '';
+    resultCount.textContent = `表示件数：${data.length}件`;
+
+    if (data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:#666;">該当する記録が見つかりませんでした。</td></tr>';
+      return;
+    }
+
+    data.forEach(item => {
+      const tr = document.createElement('tr');
+      tr.className = 'case-row';
+      tr.innerHTML = `
+        <td style="font-family:monospace; color:#555;">${item.id}</td>
+        <td><span class="name-link">${item.name}</span><br><span style="font-size:11px; color:#666;">（${item.kana}）</span></td>
+        <td>${item.age}</td>
+        <td>${item.disappearedDate}</td>
+        <td>${item.area}</td>
+        <td><span class="status-badge">未発見</span></td>
+      `;
+      tr.addEventListener('click', () => openModal(item));
+      tbody.appendChild(tr);
+    });
+  }
+
+  // 詳細モーダル表示
+  function openModal(item) {
+    document.getElementById('modal-case-id').textContent = `情報公開票 [${item.id}]`;
+    document.getElementById('detail-name').textContent = `${item.name}（${item.kana}） / 当時 ${item.age}`;
+    document.getElementById('detail-birthday').textContent = item.birthday;
+    document.getElementById('detail-blood').textContent = item.blood;
+    document.getElementById('detail-date').textContent = item.disappearedDate;
+    document.getElementById('detail-face').textContent = item.face;
+    document.getElementById('detail-clothes').textContent = item.clothes;
+    document.getElementById('detail-note').textContent = item.note;
+
+    modal.classList.add('active');
+  }
+
+  // 絞り込み処理
+  function filterData() {
+    const kw = keywordInput.value.trim().toLowerCase();
+    const blood = bloodSelect.value;
+
+    const filtered = missingChildren.filter(item => {
+      const matchKw = !kw ||
+        item.name.toLowerCase().includes(kw) ||
+        item.kana.toLowerCase().includes(kw) ||
+        item.face.toLowerCase().includes(kw) ||
+        item.area.toLowerCase().includes(kw) ||
+        item.birthday.includes(kw);
+
+      const matchBlood = !blood || item.blood.startsWith(blood);
+      return matchKw && matchBlood;
+    });
+
+    renderList(filtered);
+  }
+
+  keywordInput.addEventListener('input', filterData);
+  bloodSelect.addEventListener('change', filterData);
+  resetBtn.addEventListener('click', () => {
+    keywordInput.value = '';
+    bloodSelect.value = '';
+    filterData();
+  });
+
+  modalClose.addEventListener('click', () => modal.classList.remove('active'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('active');
+  });
+
+  // 初期表示
+  renderList(missingChildren);
+</script>
+
+</body>
+</html>
