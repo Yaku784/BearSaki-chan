@@ -3,394 +3,618 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0b0f">
-  <title>禁忌民俗学アーカイブ - 忘れられた土着呪術と「五ツ縫いの儀」</title>
+  <title>縫魂教公式ホームページ</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0b0f;
-      --panel: #121218;
-      --text: #d4d4dc;
-      --muted: #888899;
-      --gold: #e0c394;
-      --red: #990000;
+    * {
+      box-sizing: border-box;
     }
 
-    * { box-sizing: border-box; }
-
+    /* 2000年代初期の地下オカルトサイト風・赤紫タイル背景 */
     body {
-      background-color: var(--bg);
-      background-image: radial-gradient(#1c1c28 1px, transparent 1px);
-      background-size: 20px 20px;
-      color: var(--text);
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
-      font-size: 15px;
-      line-height: 1.85;
       margin: 0;
-      padding: 20px 14px;
+      padding: 16px 8px;
+      background-color: #14040a;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(130, 10, 35, 0.28) 0px, rgba(130, 10, 35, 0.28) 12px, rgba(35, 8, 45, 0.45) 12px, rgba(35, 8, 45, 0.45) 24px),
+        repeating-linear-gradient(-45deg, rgba(160, 15, 25, 0.22) 0px, rgba(160, 15, 25, 0.22) 16px, rgba(10, 2, 12, 0.85) 16px, rgba(10, 2, 12, 0.85) 32px);
+      background-size: 96px 96px;
+      color: #e6e2dc;
+      font-family: "MS PMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 14px;
+      line-height: 1.8;
     }
 
-    a { color: #b8860b; text-decoration: underline; }
-    a:hover { color: #ff4444; }
+    a {
+      color: #66b3ff;
+      text-decoration: underline;
+    }
+    a:hover {
+      color: #ff4444;
+      background-color: #2a0000;
+    }
 
-    .wrapper {
-      max-width: 760px;
+    /* メインコンテナ（黒背景＋麻布風の粗い質感ボーダー） */
+    .main-frame {
+      max-width: 740px;
       margin: 0 auto;
-      background-color: var(--panel);
-      border: 1px solid #3a3a4a;
-      padding: 24px 28px;
-      box-shadow: 0 0 20px rgba(0, 0, 0, .8);
+      background-color: #050507;
+      border: 3px ridge #5a2228;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.95);
     }
 
-    .site-header {
+    /* ヘッダー：粗麻布テクスチャ風＋血文字タイトル */
+    .cult-header {
+      background-color: #121014;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);
+      border-bottom: 2px solid #3a1518;
+      padding: 18px 12px 14px;
       text-align: center;
-      border-bottom: 1px double #554444;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
     }
 
-    .site-sub { font-size: 12px; color: var(--muted); letter-spacing: .15em; }
-    .site-title {
-      font-size: 24px;
+    .cult-title {
+      display: inline-block;
+      background-color: #080709;
+      border: 1px solid #2b181b;
+      padding: 6px 28px;
+      margin: 0;
+      font-size: 46px;
       font-weight: bold;
-      color: #e6d5b8;
-      letter-spacing: .1em;
-      margin: 6px 0;
+      letter-spacing: 0.14em;
+      color: #b81414;
+      text-shadow:
+        0 3px 0 #5c0000,
+        0 6px 8px rgba(200, 0, 0, 0.65),
+        -1px -1px 0 #ff3b3b;
     }
 
-    .counter-area {
-      font-family: "Courier New", monospace;
-      font-size: 12px;
-      color: #888;
-      margin-top: 8px;
+    /* ロゴ＆炎・針糸装飾エリア */
+    .emblem-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      margin-top: 14px;
+      flex-wrap: wrap;
     }
 
-    .counter-num {
-      background: #000;
-      color: #cc3333;
-      padding: 2px 6px;
-      border: 1px solid #442222;
-      letter-spacing: 2px;
+    .side-ornament {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    h2 {
-      font-size: 18px;
-      color: var(--gold);
-      border-left: 4px solid #8b0000;
-      border-bottom: 1px solid #2e2e3a;
-      padding: 4px 10px;
-      margin: 28px 0 14px;
-      background: #181822;
+    /* ピクセル風アニメーション炎（SVG） */
+    .pixel-flame {
+      width: 34px;
+      height: 44px;
+      animation: flicker 0.45s infinite alternate;
+    }
+    .pixel-flame:nth-child(2) {
+      animation-delay: 0.2s;
     }
 
-    p { margin: 0 0 14px; }
+    @keyframes flicker {
+      0% { transform: scaleY(0.96) translateY(1px); filter: brightness(0.95); }
+      100% { transform: scaleY(1.05) translateY(-1px); filter: brightness(1.15); }
+    }
 
-    .emblem-box {
+    /* 教団紋章（logo.jpg・5回クリックギミック） */
+    .logo-wrapper {
       text-align: center;
-      background: #0d0d12;
-      border: 1px solid #332929;
-      padding: 20px;
-      margin: 18px 0;
     }
 
     .cult-logo {
-      width: 210px;
-      height: 210px;
-      max-width: 100%;
+      width: 118px;
+      height: 118px;
       object-fit: contain;
-      border: 1px solid #4a3b32;
-      background: #08080b;
-      padding: 6px;
+      background-color: #050507;
+      border: 1px solid #3d2c2e;
+      padding: 4px;
       cursor: pointer;
-      transition: transform .2s ease, filter .4s ease, border-color .4s ease;
+      transition: transform 0.18s ease, filter 0.35s ease, border-color 0.35s ease;
       display: block;
       margin: 0 auto;
     }
 
-    .cult-logo:hover { transform: scale(1.03); }
-    .cult-logo:active { transform: scale(.98); }
+    .cult-logo:hover {
+      transform: scale(1.04);
+      border-color: #992222;
+    }
+
+    .cult-logo:active {
+      transform: scale(0.96);
+    }
 
     .cult-logo.awakened {
-      border-color: #cc0000;
-      filter: contrast(165%) sepia(100%) hue-rotate(-50deg) saturate(420%)
-              drop-shadow(0 0 12px rgba(220, 0, 0, .75));
+      border-color: #ff1a1a;
+      filter: contrast(175%) sepia(100%) hue-rotate(-50deg) saturate(460%) drop-shadow(0 0 14px rgba(255, 0, 0, 0.85));
     }
 
-    .cult-logo:focus-visible {
-      outline: 2px solid #ff5555;
-      outline-offset: 4px;
+    /* 赤い糸の針（SVG） */
+    .needle-icon {
+      width: 34px;
+      height: 46px;
     }
 
-    .knot-dots {
+    /* 5つの縫い目インジケーター */
+    .stitch-dots {
       display: flex;
       justify-content: center;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .knot-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #262020;
-      border: 1px solid #7a6248;
-      transition: background-color .25s ease, box-shadow .25s ease;
-    }
-
-    .knot-dot.active {
-      background: #cc0000;
-      border-color: #ff5555;
-      box-shadow: 0 0 6px #ff2222;
-    }
-
-    .emblem-caption { font-size: 12px; color: #998888; margin-top: 10px; }
-    .stitch-status {
-      font-family: "MS PGothic", sans-serif;
-      font-size: 12px;
-      color: #aa4444;
+      gap: 7px;
       margin-top: 6px;
-      min-height: 18px;
     }
 
-    .song-box {
-      background: #161318;
-      border: 1px dashed #664444;
-      padding: 18px 22px;
-      margin: 16px 0;
-      color: #eadbc8;
-      font-size: 15px;
-      line-height: 2.1;
+    .stitch-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #24181a;
+      border: 1px solid #663333;
+      transition: all 0.25s ease;
     }
 
-    .song-title {
+    .stitch-dot.active {
+      background-color: #ff1e1e;
+      border-color: #ff8888;
+      box-shadow: 0 0 6px #ff0000;
+    }
+
+    .stitch-msg {
+      font-family: "MS PGothic", sans-serif;
+      font-size: 11px;
+      color: #cc3333;
+      min-height: 16px;
+      margin-top: 3px;
+    }
+
+    /* 中央2カラム（左メニュー＋右本文） */
+    .content-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .nav-cell {
+      width: 175px;
+      vertical-align: top;
+      padding: 14px 10px 14px 16px;
+    }
+
+    .nav-box {
+      border: 2px double #7a7a85;
+      background-color: #08080c;
+      padding: 8px 10px;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 13px;
+    }
+
+    .nav-list li {
+      padding: 5px 2px;
+      border-bottom: 1px dotted #2c2c36;
+    }
+
+    .nav-list li:last-child {
+      border-bottom: none;
+    }
+
+    .nav-list a {
+      color: #5ea8ff;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .nav-list a.active-tab {
+      color: #ff4d4d;
       font-weight: bold;
-      color: #d98a6c;
-      margin-bottom: 10px;
-      font-size: 16px;
+    }
+
+    .body-cell {
+      vertical-align: top;
+      padding: 14px 20px 16px 10px;
+    }
+
+    .welcome-heading {
+      font-size: 21px;
+      font-weight: bold;
+      color: #cc2929;
+      margin: 0 0 6px 0;
+      letter-spacing: 0.04em;
+    }
+
+    .lead-copy {
+      font-size: 14px;
+      color: #f0ece6;
+      margin: 0 0 14px 0;
+    }
+
+    .news-ticker {
+      font-size: 13px;
+      color: #d9822b;
+      margin-bottom: 14px;
+      padding: 4px 0;
+      border-top: 1px dotted #3a2418;
+      border-bottom: 1px dotted #3a2418;
+    }
+
+    /* 集会写真（tamashi.jpg）枠 */
+    .ritual-photo-box {
       text-align: center;
-      letter-spacing: .1em;
+      margin: 12px 0 16px;
     }
 
-    .chant-phrase {
+    .ritual-photo-box img {
+      width: 240px;
+      max-width: 100%;
+      border: 2px solid #4a3b3c;
+      filter: contrast(108%) brightness(92%);
+    }
+
+    .ritual-photo-cap {
+      font-size: 11px;
+      color: #8c8282;
+      margin-top: 4px;
+    }
+
+    /* タブ切替式テキストパネル */
+    .tab-panel {
+      display: none;
+      background-color: #0c0a0e;
+      border: 1px solid #3b2226;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .tab-panel.active {
       display: block;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dotted #443333;
-      color: #ff9988;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #e05252;
+      border-bottom: 1px dashed #59262c;
+      padding-bottom: 4px;
+      margin: 0 0 10px 0;
+    }
+
+    .song-verse {
+      background-color: #140d11;
+      border-left: 3px solid #991f1f;
+      padding: 10px 14px;
+      margin: 10px 0;
+      color: #f2dfd8;
+      line-height: 2.05;
+    }
+
+    .song-chant {
+      display: block;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dotted #4d2626;
+      color: #ff6666;
       font-weight: bold;
     }
 
+    /* 5回クリック後に解放される決定的な裏文書 */
     .secret-revelation {
       display: none;
-      margin-top: 28px;
-      padding: 20px 22px;
-      background: #1f0808;
-      border: 2px solid #990000;
-      box-shadow: 0 0 18px rgba(180, 0, 0, .35);
-      color: #ffcccc;
+      margin: 16px 20px;
+      padding: 18px 20px;
+      background-color: #1c0305;
+      border: 2px solid #cc0000;
+      box-shadow: 0 0 20px rgba(220, 0, 0, 0.45);
+      color: #ffd6d6;
+      animation: pulseIn 0.7s ease forwards;
     }
 
     .secret-revelation.unlocked {
       display: block;
-      animation: fadeIn .8s ease forwards;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes pulseIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    .secret-heading {
-      font-size: 17px;
+    .secret-title {
+      font-size: 16px;
       font-weight: bold;
-      color: #ff4444;
-      border-bottom: 1px solid #880000;
+      color: #ff3333;
+      border-bottom: 1px solid #800000;
       padding-bottom: 6px;
-      margin-bottom: 14px;
-      letter-spacing: .08em;
+      margin: 0 0 12px 0;
+      letter-spacing: 0.06em;
     }
 
-    .secret-highlight {
-      background: #330000;
-      border-left: 3px solid #ff3333;
+    .secret-core {
+      background-color: #360004;
+      border-left: 4px solid #ff2222;
       padding: 10px 14px;
-      margin: 14px 0;
-      color: #fff;
+      margin: 12px 0;
+      color: #ffffff;
       font-weight: bold;
     }
 
-    .site-footer {
-      margin-top: 32px;
-      padding-top: 12px;
-      border-top: 1px solid #2e2e3a;
+    /* フッター（レトロカウンター＋著作権表示） */
+    .cult-footer {
       text-align: center;
+      padding: 14px 12px 18px;
+      border-top: 1px solid #24181a;
+      font-family: "MS PGothic", sans-serif;
+    }
+
+    .counter-line {
+      font-size: 14px;
+      color: #e6e2dc;
+      margin-bottom: 10px;
+    }
+
+    .retro-counter {
+      display: inline-block;
+      background-color: #000000;
+      border: 2px inset #555555;
+      padding: 1px 6px;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+    .c-g { color: #33dd33; }
+    .c-r { color: #ee3333; }
+    .c-b { color: #4488ff; }
+    .c-y { color: #eeee33; }
+
+    .footer-copy {
       font-size: 12px;
-      color: #666677;
+      color: #b8b4ae;
     }
 
-    @media (max-width: 600px) {
-      .wrapper { padding: 20px 16px; }
-      .site-title { font-size: 21px; }
-      .song-box { padding: 16px 14px; }
+    /* 5回クリック完了時のページ全体変質 */
+    body.cursed-mode .main-frame {
+      border-color: #b30000;
+      box-shadow: 0 0 36px rgba(200, 0, 0, 0.55);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
+    @media (max-width: 620px) {
+      .cult-title { font-size: 34px; padding: 6px 16px; }
+      .nav-cell, .body-cell { display: block; width: 100%; padding: 10px 14px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <header class="site-header">
-      <div class="site-sub">― 民間伝承・土着信仰資料室 ―</div>
-      <h1 class="site-title">禁忌民俗学アーカイブ</h1>
-      <div class="counter-area">
-        VISITOR COUNT : <span class="counter-num">013942</span> ／ 最終更新：2005年11月
+
+<div class="main-frame">
+  <!-- トップバナー・紋章エリア -->
+  <header class="cult-header">
+    <h1 class="cult-title">縫魂教</h1>
+
+    <div class="emblem-stage">
+      <!-- 左側：二つの炎 -->
+      <div class="side-ornament" aria-hidden="true">
+        <svg class="pixel-flame" viewBox="0 0 16 20">
+          <path d="M7 1h2v3h2v3h2v4h1v5h-2v2H4v-2H2v-5h1V7h2V4h2V1z" fill="#cc2200"/>
+          <path d="M7 5h2v3h2v4h1v4H4v-4h1V8h2V5z" fill="#ff6600"/>
+          <path d="M7 9h2v4h1v3H6v-3h1V9z" fill="#ffdd33"/>
+        </svg>
+        <svg class="pixel-flame" viewBox="0 0 16 20">
+          <path d="M7 1h2v3h2v3h2v4h1v5h-2v2H4v-2H2v-5h1V7h2V4h2V1z" fill="#cc2200"/>
+          <path d="M7 5h2v3h2v4h1v4H4v-4h1V8h2V5z" fill="#ff6600"/>
+          <path d="M7 9h2v4h1v3H6v-3h1V9z" fill="#ffdd33"/>
+        </svg>
       </div>
-    </header>
 
-    <main>
-      <p>
-        本サイトでは、明治期以降に弾圧・解体されたとされる地方の土着信仰および、禁呪とされた蘇生術の断片資料を個人研究として記録しています。
-      </p>
-
-      <h2>■ 教団の紋章『五ツ縫いの印（いつつぬいのいん）』</h2>
-      <p>
-        かつて関東北部の山間部から県央部にかけて密かに信仰されていた
-        <strong>「縫魂教（ほうこんきょう）」</strong>（別名：黒糸の民）の古文書に描かれていた幾何学紋章である。
-      </p>
-      <p>
-        外周の五つの結び目は「人間の肉体と魂を構成する五つの要素」を象徴し、中央の瞳は「死者の視線（現世への未練）」を表している。伝承によれば、この紋章は
-        <strong>五つの結び目すべてに針を通す（五度触れる）</strong>ことで初めて呪術的な効力を帯びると記されている。
-      </p>
-
-      <div class="emblem-box">
-        <!-- logo.jpg はこのHTMLファイルと同じフォルダに配置してください -->
-        <img
-          id="cult-emblem"
-          class="cult-logo"
-          src="./logo.jpg"
-          alt="縫魂教の紋章"
-          title="縫魂教の紋章"
-          role="button"
-          tabindex="0"
-          aria-label="紋章をクリックして五つの結び目に糸を通す"
-          aria-describedby="stitch-status"
-        >
-        <div class="knot-dots" aria-hidden="true">
-          <span class="knot-dot"></span>
-          <span class="knot-dot"></span>
-          <span class="knot-dot"></span>
-          <span class="knot-dot"></span>
-          <span class="knot-dot"></span>
+      <!-- 中央：教団マーク（logo.jpg・5回クリックで裏文書解放） -->
+      <div class="logo-wrapper">
+        <img id="cult-logo" class="cult-logo" src="logo.jpg" alt="縫魂教 紋章" title="五ツ縫いの印">
+        <div class="stitch-dots">
+          <span class="stitch-dot"></span>
+          <span class="stitch-dot"></span>
+          <span class="stitch-dot"></span>
+          <span class="stitch-dot"></span>
+          <span class="stitch-dot"></span>
         </div>
-        <div class="emblem-caption">▲ 古手帳より転写した『五ツ縫いの印』</div>
-        <div class="stitch-status" id="stitch-status" aria-live="polite"></div>
+        <div class="stitch-msg" id="stitch-msg"></div>
       </div>
 
-      <h2>■ 蘇生の禁呪と『五ツ縫いの数え唄』</h2>
-      <p>
-        同教団の最奥に伝わる儀式は、不慮の事故や病で早世した幼子を現世へ呼び戻すための禁呪である。死者の肉体が失われている場合、
-        <strong>「死者とまったく同じ属性を持つ五人の子供」</strong>を生贄として選び出し、それぞれの身体と魂の断片を縫い合わせて新たな器を作るという。
-      </p>
-      <p>
-        儀式を進める際、術者は対象となる子供に以下の数え唄を聞かせ、最後に「承諾の言葉」を引き出さなければならないとされている。
-      </p>
-
-      <div class="song-box">
-        <div class="song-title">【伝承歌：五ツ縫いの数え唄】</div>
-        ひとつ、ひとりの おなじ背丈（せたけ）の からっぽの器（うつわ）<br>
-        ふたつ、ふたりの おなじ日（ひ）に咲く いのちの暦（こよみ）<br>
-        みっつ、みぎひだり 目の下（めのした）に刻む 黒きほくろの印（しるし）<br>
-        よっつ、よるべなき おなじ赤き血（ち）を ひとしずく<br>
-        いつつ、いつまでも おなじ名（な）を呼ぶ たましいの糸
-        <span class="chant-phrase">
-          「いちばん大切なもの、わけてね」<br>
-          五つの糸を縫い合わせ、約束の日まで待つがよい。
-        </span>
+      <!-- 右側：二本の針と赤い糸 -->
+      <div class="side-ornament" aria-hidden="true">
+        <svg class="needle-icon" viewBox="0 0 32 44">
+          <line x1="26" y1="3" x2="10" y2="39" stroke="#d0d4dc" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="24.5" cy="6.5" rx="1.2" ry="2.5" transform="rotate(24 24.5 6.5)" fill="#050507"/>
+          <path d="M24 7 C14 4, 8 16, 17 22 C24 27, 12 37, 5 35" fill="none" stroke="#d91e1e" stroke-width="1.6"/>
+        </svg>
+        <svg class="needle-icon" viewBox="0 0 32 44">
+          <line x1="26" y1="3" x2="10" y2="39" stroke="#d0d4dc" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="24.5" cy="6.5" rx="1.2" ry="2.5" transform="rotate(24 24.5 6.5)" fill="#050507"/>
+          <path d="M24 7 C14 4, 8 16, 17 22 C24 27, 12 37, 5 35" fill="none" stroke="#d91e1e" stroke-width="1.6"/>
+        </svg>
       </div>
+    </div>
+  </header>
 
-      <p>
-        ※なお、この文献の末尾には「裏の奥義」とされる一節が存在したらしいが、発見された写本では黒く塗りつぶされており、通常の手段では判読不能となっている。
-      </p>
+  <!-- 2カラムメインエリア -->
+  <table class="content-table">
+    <tr>
+      <!-- 左ナビゲーション -->
+      <td class="nav-cell">
+        <nav class="nav-box">
+          <ul class="nav-list">
+            <li>・<a class="active-tab" onclick="switchTab('top', this)">教義について</a></li>
+            <li>・<a onclick="switchTab('ritual', this)">救済の儀</a></li>
+            <li>・<a onclick="switchTab('gathering', this)">集会案内</a></li>
+            <li>・<a onclick="switchTab('revelation', this)">啓示</a></li>
+            <li>・<a onclick="switchTab('letter', this)">お便り</a></li>
+            <li>・<a onclick="switchTab('history', this)">教団の歩み</a></li>
+          </ul>
+        </nav>
+      </td>
 
-      <section class="secret-revelation" id="secret-revelation" aria-hidden="true">
-        <div class="secret-heading">【解読済・裏文書】第六の糸：魂の点火と代償</div>
-        <p>
-          五つの器を縫い合わせただけでは、人形はただの空箱に過ぎず、約束の日が過ぎても死者が目を覚ますことはない。なぜなら、この儀式には術者自身にも伏せられた
-          <strong>「最後の工程」</strong>が存在するためである。
-        </p>
-        <div class="secret-highlight">
-          術者が『儀式は失敗した』と絶望して自ら命を絶ったとき、最後の仕上げ（親の執念の移し替え）が完全に成就する。
+      <!-- 右コンテンツ -->
+      <td class="body-cell">
+        <h2 class="welcome-heading">ようこそ、縫魂教の安息地へ</h2>
+        <p class="lead-copy">引き裂かれた魂は、針と糸によって再び一つとなる。</p>
+
+        <div class="news-ticker">
+          最新情報：次回の『縫合大儀式』日程決定（12月15日）
         </div>
-        <p>
-          術者の絶命と同時に、縫い合わされた五つの断片はひとつの肉体へと融合し、蘇生は密かに完了する。
-        </p>
-        <p>
-          ただし、蘇った者は<strong>生前の記憶をすべて失ったまま、本来の年齢を重ねた人間の姿となって現世に紛れ込む</strong>。自らが何者であるかも知らず、ただその「名」と「生を受けた日」の奥底に、かつての自分の痕跡（鏡合わせの印）だけを宿して――。
-        </p>
-      </section>
-    </main>
 
-    <footer class="site-footer">
-      ※当サイト内の資料・図像の無断転載を禁じます。／ 管理人：民俗学研究ノート
-    </footer>
-  </div>
+        <div class="ritual-photo-box">
+          <img src="tamashi.jpg" alt="縫合大儀式の様子">
+          <div class="ritual-photo-cap">▲ 厳粛に執り行われる『五ツ縫い』の祈り</div>
+        </div>
 
-  <script>
-    (() => {
-      "use strict";
+        <!-- タブ1：教義について（初期表示） -->
+        <div id="tab-top" class="tab-panel active">
+          <h3 class="panel-title">■ 教義：欠けた器と五つの糸</h3>
+          <p>
+            人の魂は肉体という脆き袋に収められた仮初めの灯火に過ぎず、不慮の災禍によって器が砕かれたとき、魂は現世と常世の狭間を永遠に彷徨うこととなる。
+          </p>
+          <p>
+            我ら縫魂教（ほうこんきょう）は、古来より伝わる秘伝の針と紅の糸を用い、失われた愛しき者の魂を再びこの世へ繋ぎ留める唯一の救済を説くものである。
+          </p>
+        </div>
 
-      const emblem = document.getElementById("cult-emblem");
-      const dots = Array.from(document.querySelectorAll(".knot-dot"));
-      const statusEl = document.getElementById("stitch-status");
-      const secretSection = document.getElementById("secret-revelation");
+        <!-- タブ2：救済の儀（復活の唄） -->
+        <div id="tab-ritual" class="tab-panel">
+          <h3 class="panel-title">■ 救済の儀と『復活の唄』</h3>
+          <p>
+            早世した幼子の肉体が失われている場合、生前の属性（背丈・生誕の暦・ほくろの印・血脈・名の響き）を同じくする<strong>五つの器</strong>を揃え、以下の唄と共に魂を縫い合わせる。
+          </p>
+          <div class="song-verse">
+            ひとつ、ひとりの おなじ背丈の からっぽの器<br>
+            ふたつ、ふたりの おなじ日に咲く いのちの暦<br>
+            みっつ、みぎひだり 目の下に刻む 黒きほくろの印<br>
+            よっつ、よるべなき おなじ赤き血を ひとしずく<br>
+            いつつ、いつまでも おなじ名を呼ぶ たましいの糸
+            <span class="song-chant">
+              「いちばん大切なもの、わけてね」<br>
+              五つの糸を縫い合わせ、約束の日まで待つがよい。
+            </span>
+          </div>
+        </div>
 
-      let stitchCount = 0;
-      let unlocked = false;
+        <!-- タブ3：集会案内 -->
+        <div id="tab-gathering" class="tab-panel">
+          <h3 class="panel-title">■ 集会および『縫合大儀式』案内</h3>
+          <p>
+            ・日時：毎年12月15日 深夜子の刻（23時30分〜）<br>
+            ・場所：県央部・旧桜木礼拝所（紹介状を持つ信徒のみ参列可）<br>
+            ※儀式の最終工程である「魂の点火」については、術者本人のみへ口伝にて授けられる。
+          </p>
+        </div>
 
-      function stitchOnce() {
-        if (unlocked) return;
+        <!-- タブ4：啓示 -->
+        <div id="tab-revelation" class="tab-panel">
+          <h3 class="panel-title">■ 教祖の啓示：五つの結び目</h3>
+          <p>
+            「五つの糸を縫い終えたとて、焦ることなかれ。人形が動かぬと嘆くことなかれ。真の目覚めは、術者がすべての望みを絶ち、己が命を代償として捧げた瞬間に訪れる」
+          </p>
+          <p style="font-size:12px; color:#886666;">
+            （※紋章の五つの結び目にすべて針を通した者のみ、奥義の全文を読むことを許される）
+          </p>
+        </div>
 
-        dots[stitchCount].classList.add("active");
-        stitchCount += 1;
+        <!-- タブ5：お便り -->
+        <div id="tab-letter" class="tab-panel">
+          <h3 class="panel-title">■ 信徒からのお便り</h3>
+          <p>
+            「三年前に事故で娘を亡くし、毎日が暗闇でした。教団の教えに出会い、あの子と同じ誕生日の子や同じ血液型の子と縁を結んでいただいたことで、ようやくあの子が帰ってくる準備が整いました。（埼玉県・S.K）」
+          </p>
+        </div>
 
-        if (stitchCount < 5) {
-          statusEl.textContent = `……糸を通した（${stitchCount} / 5）`;
-          return;
-        }
+        <!-- タブ6：教団の歩み -->
+        <div id="tab-history" class="tab-panel">
+          <h3 class="panel-title">■ 教団の歩み</h3>
+          <p>
+            明治期の弾圧により一度は表舞台から姿を消したものの、戦後も県央部の旧家や造形師たちの間で密かに受け継がれてきた。2000年代に入り、失意の底にある親たちの救済のため再び門戸を開いている。
+          </p>
+        </div>
+      </td>
+    </tr>
+  </table>
 
-        unlocked = true;
-        statusEl.textContent = "……五つの糸が縫い合わされた。封印が解除されました。";
-        emblem.classList.add("awakened");
-        secretSection.classList.add("unlocked");
-        secretSection.setAttribute("aria-hidden", "false");
+  <!-- 5回クリック後に解放されるトゥルーエンドへの決定的な裏文書 -->
+  <section class="secret-revelation" id="secret-revelation">
+    <h3 class="secret-title">【禁断奥義・解読済】第六の糸：魂の点火と現世への回帰</h3>
+    <p>
+      五つの器を縫い合わせただけでは、約束の日が過ぎても死者は目を覚まさない。なぜなら、この儀式には術者自身にも伏せられた<strong>「最後の工程」</strong>が存在するためである。
+    </p>
+    <div class="secret-core">
+      術者が『儀式は失敗した』と絶望して自ら命を絶ったとき、最後の仕上げ（親の執念の移し替え）が完了する。
+    </div>
+    <p>
+      術者の絶命と同時に五つの断片はひとつの人間の肉体へと融合し、蘇生は密かに成就する。
+    </p>
+    <p>
+      ただし、蘇った者は<strong>生前の記憶をすべて失ったまま、本来の年齢を重ねた人間の姿となって現世に紛れ込む</strong>。自らが何者であるかも知らず、ただその「名」と「生を受けた日」の奥底に、かつての自分の痕跡（鏡合わせの印）だけを宿して――。
+    </p>
+  </section>
 
-        secretSection.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-          block: "nearest"
-        });
-      }
+  <!-- フッター -->
+  <footer class="cult-footer">
+    <div class="counter-line">
+      あなたは [<span class="retro-counter"><span class="c-g">004</span><span class="c-r">75</span><span class="c-b">3</span><span class="c-y">2</span></span>] 人目の彷徨える魂です
+    </div>
+    <div class="footer-copy">
+      ※無断転載を禁ず お問合せ：houkon_sec@.....
+    </div>
+  </footer>
+</div>
 
-      emblem.addEventListener("click", stitchOnce);
+<script>
+  // 左メニューのタブ切り替え
+  function switchTab(tabKey, linkEl) {
+    const panels = document.querySelectorAll('.tab-panel');
+    for (let i = 0; i < panels.length; i++) {
+      panels[i].classList.remove('active');
+    }
+    const target = document.getElementById('tab-' + tabKey);
+    if (target) {
+      target.classList.add('active');
+    }
 
-      // キーボード操作にも対応（Enter / Space）
-      emblem.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          stitchOnce();
-        }
-      });
+    const links = document.querySelectorAll('.nav-list a');
+    for (let i = 0; i < links.length; i++) {
+      links[i].classList.remove('active-tab');
+    }
+    if (linkEl) {
+      linkEl.classList.add('active-tab');
+    }
+  }
 
-      // 画像が見つからない場合も、ページ本文やクリック機能は利用できるようにする
-      emblem.addEventListener("error", () => {
-        statusEl.textContent = "紋章画像を読み込めません。logo.jpg の配置とファイル名を確認してください。";
-      });
-    })();
-  </script>
+  // 教団紋章（logo.jpg）5回クリックで裏文献解放
+  let stitchCount = 0;
+  const logoEl = document.getElementById('cult-logo');
+  const dots = document.querySelectorAll('.stitch-dot');
+  const msgEl = document.getElementById('stitch-msg');
+  const secretBox = document.getElementById('secret-revelation');
+
+  logoEl.addEventListener('click', function() {
+    if (stitchCount >= 5) return;
+
+    dots[stitchCount].classList.add('active');
+    stitchCount++;
+
+    if (stitchCount < 5) {
+      msgEl.textContent = "針を通した（" + stitchCount + " / 5）";
+    } else {
+      msgEl.textContent = "五つの糸が結ばれた――裏の奥義が解放されました";
+      logoEl.classList.add('awakened');
+      document.body.classList.add('cursed-mode');
+      secretBox.classList.add('unlocked');
+      secretBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+</script>
+
 </body>
 </html>
