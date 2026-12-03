@@ -19,7 +19,6 @@
       line-height: 1.7;
     }
 
-    /* ヘッダー（報道機関アーカイブ風） */
     .archive-header {
       background-color: #1f2933;
       color: #ffffff;
@@ -69,7 +68,6 @@
       margin-bottom: 18px;
     }
 
-    /* 検索フォーム */
     .search-box {
       background-color: #f3f4f6;
       border: 1px solid #cbd5e1;
@@ -123,7 +121,6 @@
       margin-top: 8px;
     }
 
-    /* 検索結果ステータス */
     .status-bar {
       font-size: 13px;
       font-weight: bold;
@@ -141,7 +138,6 @@
       border: 1px dashed #d1d5db;
     }
 
-    /* 記事一覧リスト */
     .result-list {
       list-style: none;
       padding: 0;
@@ -184,7 +180,6 @@
       margin-top: 4px;
     }
 
-    /* 新聞切り抜きビューア（記事本文＋写真表示エリア） */
     .article-viewer {
       display: none;
       background-color: #fcfbf7;
@@ -220,7 +215,6 @@
       margin: 0;
     }
 
-    /* 新聞紙面風の掲載写真枠 */
     .clipping-photo {
       float: right;
       width: 240px;
@@ -259,7 +253,6 @@
       text-indent: 1em;
     }
 
-    /* 記事内の関連リンクボックス（オカルトサイト誘導用） */
     .related-ref-box {
       clear: both;
       margin-top: 18px;
@@ -315,7 +308,6 @@
     調べたい人名、地名、事件・事故のキーワードを入力して「検索」を押してください。
   </div>
 
-  <!-- 検索フォーム -->
   <div class="search-box">
     <div class="search-row">
       <input type="text" id="keyword-input" class="search-input" placeholder="キーワードを入力してください">
@@ -325,7 +317,6 @@
     <div class="search-hint">※複数語句のスペース区切り検索にも対応しています。</div>
   </div>
 
-  <!-- 検索結果エリア -->
   <div class="status-bar" id="status-bar">検索待機中</div>
 
   <div id="empty-state" class="empty-state">
@@ -334,7 +325,6 @@
 
   <ul class="result-list" id="result-list"></ul>
 
-  <!-- 選択した記事の切り抜き本文（写真＋記事内容） -->
   <article class="article-viewer" id="article-viewer">
     <div class="clipping-header">
       <div class="clipping-meta" id="view-meta"></div>
@@ -400,7 +390,6 @@
       snippet: "明治期の廃仏毀釈や戦後の取り締まりを経て姿を消したとされる県央部の土着信仰「縫魂教（ほうこんきょう）」。早世した幼子を呼び戻す禁呪『復活の唄』の実態とは……",
       image: "tamashi.jpg",
       caption: "研究資料として保存されている『縫魂教』関連の呪具・記録写真（民俗資料室提供）",
-      // ★「縫魂教」または「復活の唄」が含まれる検索でのみヒットさせる制限
       restrictedKeywords: ["縫魂教", "復活の唄"],
       externalLink: {
         label: "参照資料：禁忌民俗学アーカイブ『忘れられた土着呪術と「五ツ縫いの儀」』",
@@ -504,7 +493,6 @@
     const terms = raw.toLowerCase().split(/\s+/);
 
     const matched = articles.filter(art => {
-      // restrictedKeywords が設定されている記事は、指定キーワード（「縫魂教」または「復活の唄」）が含まれる場合のみヒット
       if (art.restrictedKeywords && art.restrictedKeywords.length > 0) {
         const hasAllowedKeyword = art.restrictedKeywords.some(rk =>
           terms.some(term => term.includes(rk.toLowerCase()))
@@ -516,7 +504,12 @@
       return terms.every(term => fullText.includes(term));
     });
 
-    statusBar.textContent = `検索結果：「${raw}」に一致する記事（${matched.length}件）`; resultList.innerHTML = "";  if (matched.length === 0) { emptyState.style.display = "block"; emptyState.textContent = `「${raw}」に該当する過去記事は見つかりませんでした。別のキーワードでお試しください。`;
+    statusBar.textContent = `検索結果：「${raw}」に一致する記事（${matched.length}件）`;
+    resultList.innerHTML = "";
+
+    if (matched.length === 0) {
+      emptyState.style.display = "block";
+      emptyState.textContent = `「${raw}」に該当する過去記事は見つかりませんでした。別のキーワードでお試しください。`;
       return;
     }
 
@@ -548,7 +541,6 @@
     document.getElementById('view-meta').textContent = `${art.date} ／ 埼玉中央日報`;
     document.getElementById('view-title').textContent = art.title;
 
-    // 写真がある記事のみ写真枠を生成して挿入
     const photoContainer = document.getElementById('view-photo-container');
     photoContainer.innerHTML = "";
     if (art.image) {
@@ -561,7 +553,6 @@
       photoContainer.appendChild(figure);
     }
 
-    // 記事本文の挿入
     const bodyEl = document.getElementById('view-body');
     bodyEl.innerHTML = "";
     art.paragraphs.forEach(text => {
@@ -570,11 +561,32 @@
       bodyEl.appendChild(p);
     });
 
-    // 外部関連リンク（occult.htmlなど）がある場合のみ表示
     const linkContainer = document.getElementById('view-link-container');
     linkContainer.innerHTML = "";
     if (art.externalLink) {
       const refDiv = document.createElement('div');
       refDiv.className = 'related-ref-box';
       refDiv.innerHTML = `
-        <div style="font-weight:bold; margin
+        <div style="font-weight:bold; margin-bottom:4px;">${art.externalLink.label}</div>
+        <a href="${art.externalLink.url}" target="_blank">${art.externalLink.text}</a>
+      `;
+      linkContainer.appendChild(refDiv);
+    }
+
+    articleViewer.classList.add('active');
+    articleViewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  searchBtn.addEventListener('click', executeSearch);
+  keywordInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') executeSearch();
+  });
+
+  clearBtn.addEventListener('click', () => {
+    keywordInput.value = "";
+    executeSearch();
+  });
+</script>
+
+</body>
+</html>
