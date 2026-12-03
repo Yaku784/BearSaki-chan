@@ -52,9 +52,9 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
-    /* 左サイドバー（フォルダ一覧） */
+    /* 左サイドバー（フォルダ一覧・取材ブックマーク） */
     .sidebar {
-      width: 200px;
+      width: 215px;
       background-color: #f4f6f9;
       border-right: 1px solid #d6dde6;
       padding: 16px 12px;
@@ -106,6 +106,59 @@
       font-size: 11px;
       padding: 0 6px;
       border-radius: 10px;
+    }
+
+    /* 記者端末用ブックマークセクション */
+    .sidebar-divider {
+      border: 0;
+      border-top: 1px solid #d6dde6;
+      margin: 18px 0 14px 0;
+    }
+
+    .sidebar-heading {
+      font-size: 11px;
+      font-weight: bold;
+      color: #64748b;
+      padding: 0 6px;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .bookmark-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .bookmark-list li {
+      margin-bottom: 6px;
+    }
+
+    .bookmark-link {
+      display: block;
+      padding: 8px 10px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #8b0000;
+      border-radius: 3px;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: bold;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .bookmark-link:hover {
+      background-color: #fef2f2;
+      border-color: #8b0000;
+    }
+
+    .bookmark-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: normal;
+      color: #64748b;
+      margin-top: 2px;
     }
 
     /* 右メインエリア（メール本文） */
@@ -259,7 +312,7 @@
 
 <div class="topbar">
   <div class="topbar-title">✉ PressDesk WebMail</div>
-  <div class="topbar-user">ログイン中：瓜江 颯哉 <s.urie@pressdesk-jp.net></div>
+  <div class="topbar-user">ログイン中：瓜江 颯哉 &lt;s.urie@pressdesk-jp.net&gt;</div>
 </div>
 
 <div class="mail-layout">
@@ -273,6 +326,17 @@
       <li>下書き</li>
       <li>ゴミ箱</li>
     </ul>
+
+    <hr class="sidebar-divider">
+    <div class="sidebar-heading">取材ツール・ブックマーク</div>
+    <ul class="bookmark-list">
+      <li>
+        <a href="news.html" target="_blank" class="bookmark-link">
+          📰 新聞記事データベース
+          <span class="bookmark-sub">埼玉中央日報 過去記事検索</span>
+        </a>
+      </li>
+    </ul>
   </aside>
 
   <!-- メール詳細 -->
@@ -282,11 +346,11 @@
       <table class="mail-meta">
         <tr>
           <th>差出人：</th>
-          <td><span class="sender-name">伊香 麻衣</span> <ika.mai@freeml-jp.net></td>
+          <td><span class="sender-name">伊香 麻衣</span> &lt;ika.mai@freeml-jp.net&gt;</td>
         </tr>
         <tr>
           <th>宛先：</th>
-          <td>瓜江 颯哉 <s.urie@pressdesk-jp.net></td>
+          <td>瓜江 颯哉 &lt;s.urie@pressdesk-jp.net&gt;</td>
         </tr>
         <tr>
           <th>受信日時：</th>
@@ -323,11 +387,11 @@
         <div class="link-box-title">■ 関連資料リンク</div>
         <div class="link-item">
           <span class="link-label">1. 番組公式ホームページ（アーカイブ）</span>
-          <a href="sakichan.html" target="_blank">https://archive.tv.jp/sakichan/ （★クマのサキちゃんとゆめの森★）</a>
+          <a href="sakichan.html" target="_blank">https://archive-tv.example.jp/sakichan/ （★クマのサキちゃんとゆめの森★）</a>
         </div>
         <div class="link-item">
           <span class="link-label">2. 行方不明児童 公開情報データベース</span>
-          <a href="missing.html" target="_blank">https://search-net.npo.org/missing/ （全国児童捜索支援ネットワーク）</a>
+          <a href="missing.html" target="_blank">https://search-net.example.org/missing/ （全国児童捜索支援ネットワーク）</a>
         </div>
       </div>
 
