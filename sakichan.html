@@ -14,6 +14,7 @@
       font-size: 14px;
       margin: 0;
       padding: 16px;
+      position: relative;
     }
 
     a {
@@ -30,6 +31,8 @@
       background-color: #ffffff;
       border: 3px double #d2691e;
       border-collapse: collapse;
+      position: relative;
+      z-index: 1;
     }
 
     .header-cell {
@@ -156,19 +159,59 @@
       margin: 0 auto;
     }
 
+    /* 背景に敷き詰めるキーワードレイヤー */
+    #cursed-bg {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.55;
+      letter-spacing: 0.14em;
+      word-break: break-all;
+      color: #6b0000;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+
+    body.glitched #cursed-bg {
+      display: block;
+    }
+
+    .kw-bright {
+      color: #d91e1e;
+      text-shadow: 0 0 6px rgba(255, 0, 0, 0.45);
+    }
+
     /* 隠しギミック発動時の不気味な反転スタイル */
     body.glitched {
-      background-color: #110000;
+      background-color: #0d0000;
+      background-image: none;
       color: #ff3333;
     }
-    body.glitched .main-table,
-    body.glitched .section-box,
-    body.glitched .menu-cell {
-      background-color: #1a0000;
+    body.glitched .main-table {
+      background-color: rgba(22, 0, 0, 0.86);
       border-color: #990000;
       color: #ff4444;
     }
-    /* 裏モード発動時に写真も不気味な色調に変化させる */
+    body.glitched .section-box,
+    body.glitched .menu-cell,
+    body.glitched .header-cell,
+    body.glitched .footer-cell,
+    body.glitched .section-heading,
+    body.glitched .news-log,
+    body.glitched .banner-box {
+      background-color: rgba(28, 0, 0, 0.82);
+      border-color: #880000;
+      color: #ff4444;
+    }
     body.glitched .saki-photo {
       filter: contrast(190%) saturate(180%) hue-rotate(-35deg) brightness(65%);
       border-color: #ff0000;
@@ -177,14 +220,15 @@
 </head>
 <body>
 
+<!-- 5回クリック時に背景一面に敷き詰められる文字レイヤー -->
+<div id="cursed-bg" aria-hidden="true"></div>
+
 <!--
   ===================================================================
   [制作メモ - 2000.11.04]
   あの日からずっと時間が止まっている。
   亜紀の誕生日も、血液型も、左目の下の小さなほくろも、全部バラバラになってしまった。
   でも大丈夫。テレビの向こうから少しずつ集めれば、きっとまた会える。
-
-  ※番組アーカイブの未公開記録はこちら： /secret_aki.html
   ===================================================================
 -->
 
@@ -271,14 +315,30 @@
 </table>
 
 <script>
-  // 隠しギミック：サキちゃんの写真を5回クリックすると画面が変質する
+  // 隠しギミック：サキちゃんの写真を5回クリックすると画面が変質し、背景に「縫魂教」「復活の唄」が敷き詰められる
   let clickCount = 0;
   const sakiIllust = document.getElementById('saki-illust');
   const counterEl = document.getElementById('counter');
+  const cursedBg = document.getElementById('cursed-bg');
+
+  function fillCursedBackground() {
+    const words = ["縫魂教", "復活の唄"];
+    let html = "";
+    for (let i = 0; i < 450; i++) {
+      const word = words[i % 2];
+      if (i % 7 === 0) {
+        html += `<span class="kw-bright">${word}</span> `;
+      } else {
+        html += `${word} `;
+      }
+    }
+    cursedBg.innerHTML = html;
+  }
 
   sakiIllust.addEventListener('click', () => {
     clickCount++;
     if (clickCount === 5) {
+      fillCursedBackground();
       document.body.classList.add('glitched');
       counterEl.textContent = "20001104"; // 火災の日付に変化
       alert("「……もうすぐ、あきちゃんに、あえるね」");
