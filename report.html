@@ -433,4 +433,819 @@
       min-height: 0;
     }
 
-    .typing
+    .typing-row {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .typing-row.active {
+      display: flex;
+    }
+
+    .typing-bubble {
+      background-color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border-top-left-radius: 3px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background-color: #94a3b8;
+      border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* 選択問題用エリア */
+    .choice-area {
+      display: none;
+      background-color: #f8fafc;
+      border-top: 1px solid #cbd5e1;
+      padding: 12px 14px;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 3;
+    }
+
+    .choice-area.active {
+      display: flex;
+    }
+
+    .choice-label {
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      padding: 11px 14px;
+      background-color: #ffffff;
+      color: #1e293b;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: bold;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover {
+      background-color: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    /* テキスト入力フォームエリア */
+    .chat-input-area {
+      background-color: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      padding: 11px 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .chat-input-area.hidden {
+      display: none;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background-color: #f8fafc;
+    }
+    .chat-input:focus {
+      border-color: #2563eb;
+      background-color: #ffffff;
+    }
+    .chat-input:disabled {
+      background-color: #e2e8f0;
+      cursor: not-allowed;
+    }
+
+    .send-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .send-btn:hover:not(:disabled) {
+      background-color: #1d4ed8;
+    }
+    .send-btn:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* トゥルーエンド突入時のダークテーマ変化 */
+    .chat-app.cursed-chat {
+      background-color: #14070a;
+    }
+    .chat-app.cursed-chat .chat-header {
+      background-color: #2b060b;
+    }
+    .chat-app.cursed-chat .avatar,
+    .chat-app.cursed-chat .msg-avatar {
+      background-color: #7f1d1d;
+      border-color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-app" id="chat-app">
+  <!-- ヘッダー -->
+  <header class="chat-header">
+    <div class="header-left">
+      <a href="index.html" class="back-link">← 受信トレイ</a>
+      <div class="client-profile">
+        <div class="avatar" id="header-avatar">伊</div>
+        <div class="client-info">
+          <div class="client-name">伊香 麻衣</div>
+          <div class="client-status" id="client-status"><span class="status-dot"></span>オンライン</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button type="button" class="speed-btn" id="speed-btn" onclick="toggleSpeed()">速度: 標準</button>
+      <div class="step-badge" id="step-badge">第1問 / 全12問</div>
+    </div>
+  </header>
+
+  <!-- チャットログ -->
+  <main class="chat-messages" id="chat-messages">
+    <div class="date-divider"><span>調査報告当日</span></div>
+  </main>
+
+  <!-- タイピングインジケーター -->
+  <div class="typing-wrapper">
+    <div class="typing-row" id="typing-row">
+      <div class="msg-avatar">伊</div>
+      <div class="typing-bubble">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 選択問題用ボタンエリア -->
+  <div class="choice-area" id="choice-area"></div>
+
+  <!-- キーワード入力エリア -->
+  <form class="chat-input-area" id="chat-form">
+    <input type="text" id="chat-input" class="chat-input" placeholder="答えとなるキーワードを入力..." autocomplete="off">
+    <button type="submit" id="send-btn" class="send-btn">送信</button>
+  </form>
+</div>
+
+<script>
+  const chatApp = document.getElementById('chat-app');
+  const chatMessages = document.getElementById('chat-messages');
+  const typingRow = document.getElementById('typing-row');
+  const choiceArea = document.getElementById('choice-area');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('send-btn');
+  const stepBadge = document.getElementById('step-badge');
+  const clientStatus = document.getElementById('client-status');
+  const speedBtn = document.getElementById('speed-btn');
+
+  let fastMode = false;
+  let isBusy = false;
+  let wrongCount = 0;
+
+  // 現在の進行状態（"q1", "q1_choice", "q2", ..., "q12", "q12_b_loc", "q12_b_who", "finished"）
+  let state = "q1";
+
+  function toggleSpeed() {
+    fastMode = !fastMode;
+    speedBtn.textContent = fastMode ? "速度: 高速" : "速度: 標準";
+  }
+
+  function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, fastMode ? Math.min(ms * 0.35, 320) : ms));
+  }
+
+  function getTimeStr(customTime) {
+    if (customTime) return customTime;
+    const now = new Date();
+    return String(now.getHours()).padStart(2, '0') + ":" + String(now.getMinutes()).padStart(2, '0');
+  }
+
+  function normalize(str) {
+    return String(str || "")
+      .replace(/[！-～]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+      .replace(/ /g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  function scrollToBottom() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function addDivider(label) {
+    const div = document.createElement('div');
+    div.className = 'date-divider';
+    div.innerHTML = `<span>${label}</span>`;
+    chatMessages.appendChild(div);
+    scrollToBottom();
+  }
+
+  function addMessage(sender, text, options = {}) {
+    const row = document.createElement('div');
+    row.className = 'msg-row ' + sender + (options.isHint ? ' hint' : '');
+
+    const formatted = text
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+
+    if (sender === 'client') {
+      row.innerHTML = `
+        <div class="msg-avatar">伊</div>
+        <div class="msg-content">
+          <div class="msg-sender">伊香 麻衣</div>
+          <div class="bubble">${formatted}</div>
+        </div>
+        <div class="msg-time">${getTimeStr(options.time)}</div>
+      `;
+    } else if (sender === 'player') {
+      row.innerHTML = `
+        <div class="msg-content">
+          <div class="bubble">${formatted}</div>
+        </div>
+        <div class="msg-time">${getTimeStr(options.time)}</div>
+      `;
+    } else if (sender === 'monologue') {
+      row.innerHTML = `
+        <div class="msg-content">
+          <div class="bubble">${formatted}</div>
+        </div>
+      `;
+    }
+
+    chatMessages.appendChild(row);
+    scrollToBottom();
+  }
+
+  // 伊香麻衣のタイピング演出付き送信
+  async function clientSay(text, delay = 1000, options = {}) {
+    isBusy = true;
+    setInputMode("none");
+    typingRow.classList.add('active');
+    scrollToBottom();
+    await wait(delay);
+    typingRow.classList.remove('active');
+    addMessage('client', text, options);
+    isBusy = false;
+  }
+
+  // 主人公（プレイヤー）の自動発言・モノローグ演出
+  async function playerSay(text, delay = 700, options = {}) {
+    isBusy = true;
+    setInputMode("none");
+    await wait(delay);
+    addMessage('player', text, options);
+    isBusy = false;
+  }
+
+  async function showMonologue(text, delay = 1000) {
+    isBusy = true;
+    setInputMode("none");
+    await wait(delay);
+    addMessage('monologue', text);
+    isBusy = false;
+  }
+
+  // 入力モード切り替え（"text" | "choice" | "none"）
+  function setInputMode(mode, choices = []) {
+    if (mode === "text") {
+      choiceArea.classList.remove('active');
+      chatForm.classList.remove('hidden');
+      chatInput.disabled = false;
+      sendBtn.disabled = false;
+      chatInput.focus();
+    } else if (mode === "choice") {
+      chatForm.classList.add('hidden');
+      choiceArea.innerHTML = '<div class="choice-label">▼ 回答を選択してください</div>';
+      choices.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          if (isBusy) return;
+          addMessage('player', c.label);
+          c.action();
+        };
+        choiceArea.appendChild(btn);
+      });
+      choiceArea.classList.add('active');
+    } else {
+      choiceArea.classList.remove('active');
+      chatForm.classList.remove('hidden');
+      chatInput.disabled = true;
+      sendBtn.disabled = true;
+    }
+  }
+
+  // キーワード問題の定義テーブル
+  const keywordQuestions = {
+    q1: {
+      badge: "第1問 / 全12問",
+      keywords: ["はい", "関連", "関係", "ある", "つながり", "繋がり", "そう", "yes"],
+      negativeCheck: ["いいえ", "ない", "無関係", "違う", "no"],
+      negativeReply: "えっ、本当に無関係なのでしょうか……？ もう一度、番組ホームページの「これまでの放送記録」と、行方不明児童データベースを照らし合わせてみてください。",
+      hints: [
+        "すみません、まずは結論からお聞きしたいのですが……あの子供番組と理子ちゃんの失踪は「関連している」のでしょうか？（「はい」または「関連している」でお答えください）",
+        "理子ちゃんが失踪する直前に出演していた深夜番組『クマのサキちゃんとゆめの森』の記録を確認してみてください。関連はありますよね？"
+      ],
+      onCorrect: async () => {
+        await clientSay("やっぱり……！ あの不気味な深夜番組『クマのサキちゃんとゆめの森』と、理子ちゃんの失踪には関連があるのですね。", 950);
+        await clientSay("それはなぜですか？", 800);
+        state = "q1_choice";
+        setInputMode("choice", [
+          {
+            label: "他に番組に参加して失踪者になった子がいるからです。",
+            action: async () => {
+              wrongCount = 0;
+              await clientSay("えっ……理子ちゃんだけじゃなく、他にも番組に出た後にいなくなった子供たちがいるの……！？", 1000);
+              state = "q2";
+              stepBadge.textContent = keywordQuestions.q2.badge;
+              await clientSay("その子たちの共通点が『番組に出た』という決定的な証拠は何でしたか？（放送記録のページに何か不自然な記載がありましたか？）", 1100);
+              setInputMode("text");
+            }
+          },
+          {
+            label: "番組の視聴率が低迷していて話題作りが必要だったからです。",
+            action: async () => {
+              await clientSay("視聴率の話題作りだけで、幼い子供が何年も行方不明になるなんて考えにくいです……。放送記録と行方不明児童リストを比べて、もっと直接的な共通点はありませんでしたか？", 1000, { isHint: true });
+              setInputMode("choice", choiceArea._lastChoices);
+            }
+          },
+          {
+            label: "理子ちゃんのご両親がテレビ局とトラブルを起こしていたからです。",
+            action: async () => {
+              await clientSay("掲示板を見ても、理子ちゃんのお母さんは番組の放送を心待ちにしていた様子でした……。理子ちゃん以外の『行方不明児童データベース』に載っている子供たちと番組の関係を見てみてください！", 1000, { isHint: true });
+              setInputMode("choice", choiceArea._lastChoices);
+            }
+          }
+        ]);
+        // 選択誤答時の再表示用に保持
+        choiceArea._lastChoices = [
+          {
+            label: "他に番組に参加して失踪者になった子がいるからです。",
+            action: async () => {
+              wrongCount = 0;
+              await clientSay("えっ……理子ちゃんだけじゃなく、他にも番組に出た後にいなくなった子供たちがいるの……！？", 1000);
+              state = "q2";
+              stepBadge.textContent = keywordQuestions.q2.badge;
+              await clientSay("その子たちの共通点が『番組に出た』という決定的な証拠は何でしたか？（放送記録のページに何か不自然な記載がありましたか？）", 1100);
+              setInputMode("text");
+            }
+          },
+          {
+            label: "番組の視聴率が低迷していて話題作りが必要だったからです。",
+            action: async () => {
+              await clientSay("視聴率の話題作りだけで、幼い子供が何年も行方不明になるなんて考えにくいです……。放送記録と行方不明児童リストを比べてみてください！", 1000, { isHint: true });
+              setInputMode("choice", choiceArea._lastChoices);
+            }
+          },
+          {
+            label: "理子ちゃんのご両親がテレビ局とトラブルを起こしていたからです。",
+            action: async () => {
+              await clientSay("掲示板を見ても、理子ちゃんのお母さんは放送を楽しみにしていたはずです……。他の失踪児童たちと番組の関わりをもう一度確認してみてください！", 1000, { isHint: true });
+              setInputMode("choice", choiceArea._lastChoices);
+            }
+          }
+        ];
+      }
+    },
+
+    q2: {
+      badge: "第2問 / 全12問",
+      keywords: ["データ破損", "破損", "データ", "壊れ", "消え"],
+      hints: [
+        "うーん、それだと決定的な証拠とは言えないかも……。番組ホームページの「これまでの放送記録」で、失踪した5人の子の放送回だけ赤字で何か書かれていませんでしたか？",
+        "放送記録の一覧を見ると、失踪した子供たちの回だけ映像の欄に「※データ破損」と記載されていたはずです。そのキーワードを教えてください。"
+      ],
+      onCorrect: async () => {
+        await clientSay("『データ破損』……！ 失踪した5人の子供たちが出演した回だけ、ピンポイントで放送データが破損しているなんて、偶然のはずがありません……。", 1050);
+        state = "q3";
+        stepBadge.textContent = keywordQuestions.q3.badge;
+        await clientSay("では、その番組を制作し、子供たちを連れ去った**犯人の名前**もおわかりでしょうか？", 1000);
+        setInputMode("text");
+      }
+    },
+
+    q3: {
+      badge: "第3問 / 全12問",
+      keywords: ["佐久間恒一", "佐久間", "さくま", "サクマ", "sakuma"],
+      hints: [
+        "その名前は記録に見当たらないようです……。番組ホームページの「スタッフ・制作」ページや、一番下の著作権表記に書かれていたプロデューサーの名前を確認してみてください。",
+        "苗字は「佐久間（さくま）」という造形作家兼プロデューサーです。フルネームか苗字を入力してください。"
+      ],
+      onCorrect: async () => {
+        await clientSay("佐久間恒一……。番組の企画から着ぐるみ造形まで一人で手がけていた、あのプロデューサー自身が犯人だったのですね。", 1050);
+        state = "q4";
+        stepBadge.textContent = keywordQuestions.q4.badge;
+        await clientSay("でも、なぜ佐久間はそんな恐ろしい行為をしたのでしょうか？ 5人もの子供を連れ去った**動機**は何だったのでしょう？", 1050);
+        setInputMode("text");
+      }
+    },
+
+    q4: {
+      badge: "第4問 / 全12問",
+      keywords: ["復活", "蘇生", "生き返", "娘", "亜紀", "蘇ら"],
+      hints: [
+        "金銭目的や単なる誘拐では説明がつきません……。埼玉中央日報の過去記事データベースで「佐久間」や「火災」を検索して、2000年11月の記事を読んでみてください。",
+        "2000年11月の自宅火災で亡くした家族——特に幼い**娘を復活させる（生き返らせる）ため**に儀式を行っていたのではないでしょうか？"
+      ],
+      onCorrect: async () => {
+        await clientSay("亡くなった娘さんの復活……！？ 2000年11月の自宅火災で失った娘・佐久間亜紀ちゃんを生き返らせるために、あんな事件を起こしたというの……！？", 1150);
+        state = "q5";
+        stepBadge.textContent = keywordQuestions.q5.badge;
+        await clientSay("いくら悲しみに暮れていたとはいえ、死者を蘇らせるなんて非現実的です。どこから「復活」というでたらめな情報を得たのでしょうか？", 1100);
+        setInputMode("text");
+      }
+    },
+
+    q5: {
+      badge: "第5問 / 全12問",
+      keywords: ["縫魂教", "ほうこん", "ホウコン"],
+      hints: [
+        "その名称では見つかりませんでした。番組HPで「サキちゃんの写真」を5回連続クリックすると背景に浮かび上がる2つのキーワードのうち、**教団の名前**を思い出してください。",
+        "漢字三文字で「縫魂教（ほうこんきょう）」という土着教団のサイトが存在したはずです。入力してみてください。"
+      ],
+      onCorrect: async () => {
+        await clientSay("『縫魂教』……。明治期に取り締まられたはずの土着信仰に、佐久間は手を出してしまったのですね……。", 1000);
+        await playerSay("ああ。その教団のホームページには『復活の唄』という禁呪が記されていた。", 850);
+        await playerSay("死者の肉体が失われている場合、生前の条件と一致する**『五つの属性（背丈・暦・面影・血脈・名の響き）』を持つ5人の子供**を揃えて魂を縫い合わせる必要がある……とね。", 1250);
+        await clientSay("五つの属性を持つ、5人の子供……。だから失踪者は5人だったのですね。", 1050);
+        state = "q6";
+        stepBadge.textContent = keywordQuestions.q6.badge;
+        await clientSay("それでは確認させてください。『復活の唄』に基づいて、ひとつ目の**「背丈」**の器として選ばれたのは誰でしょうか？", 1050);
+        setInputMode("text");
+      }
+    },
+
+    q6: {
+      badge: "第6問 / 全12問",
+      keywords: ["江口理子", "江口", "理子", "えぐち", "りこ"],
+      hints: [
+        "いいえ、その子ではありません。亜紀ちゃんの身長（121.5cm）と同じ「背丈」を持っていた最初の失踪者の名前です。",
+        "私たちが最初に手がかりを追っていた女の子——「江口理子（えぐち りこ）」ちゃんではありませんか？"
+      ],
+      onCorrect: async () => {
+        // 感情的な会話演出：理子ちゃんの死（犠牲）に落ち込む伊香麻衣と、主人公の慰め
+        await clientSay("……理子ちゃん……。", 1100);
+        await clientSay("やっぱり、理子ちゃんが初めての犠牲者だったのね……。あんなに明るくて優しい子だったのに、こんな根拠のない儀式の犠牲になるなんて……。", 1400);
+        await clientSay("ごめんなさい、少しだけ……気持ちの整理がつかなくて……。", 1300);
+        await playerSay("……無理もない。でも、理子ちゃんや他の子たちの無念を晴らすためにも、俺たちが最後まで真実を突き止めよう。", 1150);
+        await wait(900);
+        await clientSay("……ありがとう、瓜江さん。あなたの言う通りだね。私がここで立ち止まったら、理子ちゃんに顔向けできない。", 1200);
+        state = "q7";
+        stepBadge.textContent = keywordQuestions.q7.badge;
+        await clientSay("気を取り直して、次を聞かせてください。ふたつ目の**「暦（誕生日）」**が一致する器として選ばれたのは誰ですか？", 1050);
+        setInputMode("text");
+      }
+    },
+
+    q7: {
+      badge: "第7問 / 全12問",
+      keywords: ["小島直哉", "小島", "直哉", "こじま", "なおや"],
+      hints: [
+        "違うみたいです。亜紀ちゃんと同じ「10月13日生まれ」の男の子を、放送記録と行方不明児童データベースから探してみてください。",
+        "「小島直哉（こじま なおや）」くんが10月13日生まれの該当者です。名前を入力してください。"
+      ],
+      onCorrect: async () => {
+        await clientSay("小島直哉くん……。理子ちゃんと同じ10月13日生まれの男の子ですね。", 950);
+        state = "q8";
+        stepBadge.textContent = keywordQuestions.q8.badge;
+        await clientSay("では、みっつ目の**「面影（顔立ちの特徴）」**が一致する器に選ばれたのは誰ですか？", 950);
+        setInputMode("text");
+      }
+    },
+
+    q8: {
+      badge: "第8問 / 全12問",
+      keywords: ["田辺春奈", "田辺", "春奈", "たなべ", "はるな"],
+      hints: [
+        "その子ではないようです。亜紀ちゃんの顔の特徴——「左目の下のほくろ」と同じ位置にほくろがあった女の子を確認してみてください。",
+        "左目の下にほくろがある女の子、「田辺春奈（たなべ はるな）」ちゃんではありませんか？"
+      ],
+      onCorrect: async () => {
+        await clientSay("田辺春奈ちゃん……。左目の下に同じほくろがあったから、面影の器に選ばれたのね……。", 950);
+        state = "q9";
+        stepBadge.textContent = keywordQuestions.q9.badge;
+        await clientSay("つづいて、よっつ目の**「血脈（血液型）」**が一致する器に選ばれたのは誰ですか？", 950);
+        setInputMode("text");
+      }
+    },
+
+    q9: {
+      badge: "第9問 / 全12問",
+      keywords: ["高橋悠真", "高橋", "悠真", "たかはし", "ゆうま"],
+      hints: [
+        "違うみたいです。亜紀ちゃんと同じ極めて希少な血液型「A型のRhマイナス」を持っていた男の子を探してみてください。",
+        "A型Rhマイナスの男の子、「高橋悠真（たかはし ゆうま）」くんの名前を入力してください。"
+      ],
+      onCorrect: async () => {
+        await clientSay("高橋悠真くん……。希少なA型Rhマイナスまで一致する子を探し出していたなんて、執念が恐ろしいです……。", 1000);
+        state = "q10";
+        stepBadge.textContent = keywordQuestions.q10.badge;
+        await clientSay("そしていつつ目、最後の**「名の響き」**が一致する器として選ばれたのは誰ですか？", 950);
+        setInputMode("text");
+      }
+    },
+
+    q10: {
+      badge: "第10問 / 全12問",
+      keywords: ["北野愛希", "北野", "愛希", "きたの", "あき"],
+      hints: [
+        "その名前ではないようです。亡くなった娘「亜紀（あき）」と同じ音の響きを持つ名前の女の子です。",
+        "読み方が同じ「あき」である「北野愛希（きたの あき）」ちゃんではありませんか？"
+      ],
+      onCorrect: async () => {
+        await clientSay("北野愛希ちゃん……。これで5人全員の役割が繋がりました。", 1000);
+        await clientSay("……あ、ちょっと待ってください。さっき話に出た『佐久間恒一』の名前で、私も今ネットの過去記事を検索してみたのですが……。", 1350);
+        await clientSay("2004年1月の記事が出てきました。佐久間恒一は、すでに自宅の工房で**自殺**していたのですね……。", 1250);
+        state = "q11";
+        stepBadge.textContent = keywordQuestions.q11.badge;
+        await clientSay("記事には作業机の上にメモが残されていたと書かれています。**佐久間恒一が自殺した理由は何ですか？**", 1100);
+        setInputMode("text");
+      }
+    },
+
+    q11: {
+      badge: "第11問 / 全12問",
+      keywords: ["失敗", "戻らなかった", "生き返らなかった", "嘘", "絶望", "できなかった", "蘇らなかった", "叶わなかった"],
+      hints: [
+        "メモに書かれていた言葉に注目してみてください。佐久間は「約束の日を過ぎても、あの子は戻らなかった」「あの儀式も呪文もすべて嘘だったのか」と書き残していました。",
+        "つまり、佐久間自身は**「復活は失敗した」**と思い込んで絶望したのではないでしょうか？ そのように答えてみてください。"
+      ],
+      onCorrect: async () => {
+        await clientSay("『復活は失敗した』……そう思い込んで、絶望のあまり自ら命を絶ったのですね……。", 1100);
+        state = "q12";
+        stepBadge.textContent = "第12問 / 全12問（最終）";
+        await clientSay("では、**「佐久間亜紀」はやっぱり復活できなかったのね。**", 1100);
+
+        // 運命の分岐点（選択問題）
+        setInputMode("choice", [
+          {
+            label: "はい（復活できなかった）",
+            action: () => runNormalEndSequence()
+          },
+          {
+            label: "いいえ（いいえ、佐久間亜紀は生き返っています）",
+            action: () => runTrueBranchSequence()
+          }
+        ]);
+      }
+    },
+
+    q12_b_who: {
+      badge: "最終追及",
+      keywords: ["あなた", "伊香麻衣", "いかまい", "伊香", "麻衣", "目の前", "ここ", "君", "貴方", "お前", "私"],
+      hints: [
+        "えっ……どういうことですか？ 私の周りにそんな人はいませんよ……？ もっとはっきり名前か居場所を教えてください。",
+        "縫魂教の『裏の奥義』には「蘇った者は記憶を失ったまま本来の年齢を重ねた姿で現世に紛れ込み、鏡合わせの印を宿す」と書かれていました。10月13日生まれで、右目の下にほくろがある人物は誰ですか？"
+      ],
+      onCorrect: async () => {
+        await runTrueEndSequence();
+      }
+    }
+  };
+
+  // 初期メッセージ起動
+  window.addEventListener('DOMContentLoaded', async () => {
+    await clientSay("瓜江さん、調査のご連絡ありがとうございます。あの後、私もずっと理子ちゃんのことが気がかりで……。", 800);
+    await clientSay("さっそく調査の結果を聞かせてください。\nまず、**あの子供番組と理子ちゃんの失踪は関連していますか？**", 1000);
+    setInputMode("text");
+  });
+
+  // フォーム送信処理
+  chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (isBusy) return;
+
+    const raw = chatInput.value.trim();
+    if (!raw) return;
+
+    addMessage('player', raw);
+    chatInput.value = "";
+
+    const norm = normalize(raw);
+    const qObj = keywordQuestions[state];
+    if (!qObj) return;
+
+    // 第1問の否定チェック
+    if (qObj.negativeCheck && qObj.negativeCheck.some(nw => norm === normalize(nw) || norm.includes(normalize(nw)))) {
+      await clientSay(qObj.negativeReply, 900, { isHint: true });
+      setInputMode("text");
+      return;
+    }
+
+    const matched = qObj.keywords.some(kw => norm.includes(normalize(kw)));
+    if (matched) {
+      wrongCount = 0;
+      await qObj.onCorrect();
+    } else {
+      const idx = Math.min(wrongCount, qObj.hints.length - 1);
+      wrongCount++;
+      await clientSay(qObj.hints[idx], 950, { isHint: true });
+      setInputMode("text");
+    }
+  });
+
+  // =========================================================
+  // ルートA：ノーマルエンド演出（チャット拡張版）
+  // =========================================================
+  async function runNormalEndSequence() {
+    state = "finished";
+    stepBadge.textContent = "調査完了";
+    await clientSay("……そうよね。死んだ人間が生き返るなんて、やっぱりあり得ない話だものね。", 1100);
+    await clientSay("佐久間恒一は狂気の末に5人の罪のない子供を犠牲にし、最後には儀式が失敗したと絶望して自ら命を絶った……。すべてはただの悲劇だったのね。", 1350);
+    await clientSay("これで私の中のモヤモヤも整理がつきそうです。長い間調査してくださり、本当にありがとうございました。お元気で、瓜江さん。", 1300);
+
+    await wait(1400);
+    addDivider("―― 数ヶ月後 ――");
+    await wait(1100);
+
+    await clientSay("瓜江さん、お久しぶりです。伊香です。突然のご連絡すみません。", 1100, { time: "14:20" });
+    await clientSay("あれから警察の再捜査が入り、佐久間恒一の工房から見つかった**遺書と手帳の内容**が正式に公表されました。", 1300, { time: "14:20" });
+    await clientSay("遺書には、『子供番組を利用して5人の子供を犠牲にし、亡き娘を復活させようとしたが、結局復活はできなかった』という自白と、深い絶望・罪悪感が綴られていたそうです。", 1500, { time: "14:21" });
+    await clientSay("この事件は世間にも大きく報じられ、『偽物のカルト宗教に騙された父親による一連の痛ましい事件』として幕を下ろしました。理子ちゃんたちのご家族も、ようやく現実を受け入れ始めています。", 1500, { time: "14:21" });
+    await clientSay("あの時、あなたが冷静に真実を導き出してくれたおかげです。本当に、ありがとうございました。", 1300, { time: "14:22" });
+
+    await wait(1200);
+    const card = document.createElement('div');
+    card.className = 'ending-card normal';
+    card.innerHTML = `
+      <div class="ending-tag">NORMAL END</div>
+      <h3 class="ending-heading">『偽りの救済と途絶えた糸』</h3>
+      <div class="ending-summary">
+        数ヶ月後、発見された佐久間恒一の遺書により、事件は「カルト教団の妄信に囚われた父親による連続誘拐・殺人および自殺事件」として世間に決着した。<br>
+        理子をはじめとする5人の子供たちの悲劇は明るみに出たものの、依頼人・伊香麻衣がなぜ毎年10月13日に理由のない喪失感を抱くのか、その本当の理由が明かされることは二度となかった。
+      </div>
+      <div class="ending-btns">
+        <button type="button" class="end-btn" onclick="location.reload()">最初からやり直す</button>
+        <a href="index.html" class="end-btn">受信トレイへ戻る</a>
+      </div>
+    `;
+    chatMessages.appendChild(card);
+    scrollToBottom();
+  }
+
+  // =========================================================
+  // ルートB：真実追及分岐（いいえ → 居場所確認）
+  // =========================================================
+  async function runTrueBranchSequence() {
+    stepBadge.textContent = "真実追及";
+    await clientSay("……え？ どういうこと？\nじゃ、佐久間亜紀が今もどこかに生きているっていうことですか？", 1100);
+    await playerSay("そうだと思います。", 850);
+    await clientSay("そ、そんな……だって儀式は失敗したはずなのに……。じゃ、佐久間亜紀の居場所はわかりますか？", 1150);
+
+    setInputMode("choice", [
+      {
+        label: "はい（佐久間亜紀の居場所はわかっています）",
+        action: async () => {
+          wrongCount = 0;
+          state = "q12_b_who";
+          await clientSay("……えっ。では、佐久間亜紀は今どこにいますか？", 1050);
+          setInputMode("text");
+        }
+      },
+      {
+        label: "いいえ（具体的な居場所まではわかりません）",
+        action: async () => {
+          await showMonologue("……いや、冷静に考えれば死者が蘇るなどあり得ない話だ。やはり俺の憶測に過ぎなかったのかもしれない。", 1100);
+          await playerSay("すみません、やはり俺の思い過ごしでした。儀式は失敗に終わったのだと思います。", 1000);
+          await runNormalEndSequence();
+        }
+      }
+    ]);
+  }
+
+  // =========================================================
+  // ルートC：隠しエンド（TRUE END）チャット完全演出
+  // =========================================================
+  async function runTrueEndSequence() {
+    state = "finished";
+    stepBadge.textContent = "TRUE END";
+    chatApp.classList.add('cursed-chat');
+
+    await playerSay("佐久間亜紀は、今俺とやり取りをしている——**あなた自身（伊香麻衣）**だ。", 1050);
+    await playerSay("縫魂教の『裏の奥義』にはこう記されていた。『術者が儀式は失敗したと絶望して自ら命を絶ったとき、最後の仕上げ（魂の点火）が完了し、蘇った者は記憶を失ったまま本来の年齢の姿で現世に紛れ込む』と。", 1500);
+    await playerSay("あなたの誕生日は10月13日。右目の下のほくろは、生前の左目のほくろと鏡合わせの印。そしてあなたの名前『伊香 麻衣（IKA MAI）』を並べ替えると——", 1450);
+
+    // チャット内にアナグラム反転カードを挿入
+    await wait(900);
+    const anaBox = document.createElement('div');
+    anaBox.className = 'inchat-anagram';
+    anaBox.innerHTML = `
+      <div class="anagram-kanji">伊 香 麻 衣</div>
+      <div class="anagram-letters" id="anagram-letters">
+        <span class="letter-tile">I</span>
+        <span class="letter-tile">K</span>
+        <span class="letter-tile">A</span>
+        <span class="letter-tile"> </span>
+        <span class="letter-tile">M</span>
+        <span class="letter-tile">A</span>
+        <span class="letter-tile">I</span>
+      </div>
+      <div class="anagram-sub" id="anagram-sub">1993.10.13 / 2000.11.04 / 2004.01.04</div>
+    `;
+    chatMessages.appendChild(anaBox);
+    scrollToBottom();
+
+    await wait(1400);
+    const targetChars = ["I", "\u00A0", "A", "M", "\u00A0", "A", "K", "I"];
+    const lettersBox = document.getElementById('anagram-letters');
+    lettersBox.innerHTML = "";
+    targetChars.forEach((ch, idx) => {
+      const span = document.createElement('span');
+      span.className = 'letter-tile';
+      span.textContent = ch;
+      lettersBox.appendChild(span);
+      setTimeout(() => span.classList.add('flipped'), idx * 100);
+    });
+    document.getElementById('anagram-sub').textContent = "I AM AKI（私は、亜紀）";
+
+    await wait(1700);
+    await clientSay("…………っ！！", 1000);
+    await clientSay("あ……頭が、割れそう……！ 炎の匂い……焦げたクマのぬいぐるみ……それに、私を呼ぶ優しいお父さんの声……！", 1450);
+    await clientSay("思い出した……私、佐久間亜紀だ……！ すべての記憶が、今、蘇ったわ……！", 1400);
+    await clientSay("瓜江さん、私に本当の私を思い出させてくれて……本当に、本当にありがとう……！", 1350);
+
+    // 数ヶ月後のエピローグ（瓜江の違和感と再連絡）
+    await wait(1800);
+    addDivider("―― 数ヶ月後 ――");
+    clientStatus.innerHTML = '<span style="color:#94a3b8;">最終ログイン: 数ヶ月前</span>';
+    await wait(1200);
+
+    await showMonologue("あれから数ヶ月が経った。\n佐久間恒一の犯行と縫魂教の事件は世間に暴露され、連日ニュースで大きく報じられた。", 1350);
+    await showMonologue("だが世間の人々は、『狂ったカルト信者の父親が5人の子供を犠牲にした末に自殺しただけで、死者の復活などただのでたらめだ』と信じ込んでいた。", 1400);
+    await showMonologue("事件は一件落着したかに見えた。\n——しかし、日常に戻った俺の胸の奥には、ずっと消えない『違和感』が引っかかっていた。", 1450);
+
+    await playerSay("……おかしい。", 1100, { time: "23:41" });
+    await playerSay("縫魂教の『裏の奥義』には、確かにこう書かれていたはずだ。『蘇った者は生前の記憶をすべて失ったまま現世に紛れ込む』と。", 1450, { time: "23:41" });
+    await playerSay("もし本当に記憶がないまま生きていたのだとしたら——なぜ彼女は、わざわざ『I AM AKI（私は亜紀）』のアナグラムである『伊香麻衣（IKA MAI）』という偽名を名乗っていたんだ？", 1650, { time: "23:42" });
+    await playerSay("それに、なぜピンポイントで俺に調査を依頼し、誘導するように質問を投げかけてきた……？", 1500, { time: "23:42" });
+
+    await showMonologue("点と点が、冷たい戦慄とともに繋がった。\n\n『佐久間亜紀』は、最初から記憶を失ってなどいなかった。彼女はとっくに自力で真相に辿り着いていたのだ。\nだが、死者から蘇った異形の存在である彼女には、自分自身の口から真相を世間に広めることができなかった。\n\nだから彼女は、何も知らない被害者遺族のふりをして俺を利用した。\n『佐久間亜紀』は、ただ——「みんなに知られてほしかった」のだ。\n自分がここに生きていることと、狂気の果てに5人の命を奪った、父親の罪を。", 2400);
+
+    await wait(1300);
+    clientStatus.innerHTML = '<span class="status-dot"></span>オンライン';
+    await clientSay("……気づいてしまったのですね、瓜江さん。\nふふ……やっぱり、あなたに頼んで正解でした。", 1600, { time: "23:44" });
+
+    await wait(1200);
+    const card = document.createElement('div');
+    card.className = 'ending-card true';
+    card.innerHTML = `
+      <div class="ending-tag">TRUE END</div>
+      <h3 class="ending-heading">『鏡合わせの罪と魂（I AM AKI）』</h3>
+      <div class="ending-summary">
+        復活の儀式は、術者・佐久間恒一の絶望死をもって密かに成就していた。<br>
+        5人の子供の命を縫い合わせて蘇った少女・佐久間亜紀は、自力で己の正体と父の罪を知りながら、自らの口では世間に訴える術を持たなかった。<br>
+        彼女は「記憶を失った依頼人・伊香麻衣」を演じることで調査員を導き、自らの存在と父親の罪を白日の下に晒すことに成功したのだった。
+      </div>
+      <div class="ending-btns">
+        <button type="button" class="end-btn" onclick="location.reload()">最初からやり直す</button>
+        <a href="index.html" class="end-btn">受信トレイへ戻る</a>
+      </div>
+    `;
+    chatMessages.appendChild(card);
+    scrollToBottom();
+  }
+</script>
+
+</body>
+</html>
