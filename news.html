@@ -19,6 +19,7 @@
       line-height: 1.7;
     }
 
+    /* ヘッダー（報道機関アーカイブ風） */
     .archive-header {
       background-color: #1f2933;
       color: #ffffff;
@@ -68,6 +69,7 @@
       margin-bottom: 18px;
     }
 
+    /* 検索フォーム */
     .search-box {
       background-color: #f3f4f6;
       border: 1px solid #cbd5e1;
@@ -121,6 +123,7 @@
       margin-top: 8px;
     }
 
+    /* 検索結果ステータス */
     .status-bar {
       font-size: 13px;
       font-weight: bold;
@@ -138,6 +141,7 @@
       border: 1px dashed #d1d5db;
     }
 
+    /* 記事一覧リスト */
     .result-list {
       list-style: none;
       padding: 0;
@@ -180,6 +184,7 @@
       margin-top: 4px;
     }
 
+    /* 新聞切り抜きビューア（記事本文＋写真表示エリア） */
     .article-viewer {
       display: none;
       background-color: #fcfbf7;
@@ -215,6 +220,7 @@
       margin: 0;
     }
 
+    /* 新聞紙面風の掲載写真枠 */
     .clipping-photo {
       float: right;
       width: 240px;
@@ -253,6 +259,7 @@
       text-indent: 1em;
     }
 
+    /* 記事内の関連リンクボックス（オカルトサイト誘導用） */
     .related-ref-box {
       clear: both;
       margin-top: 18px;
@@ -308,15 +315,17 @@
     調べたい人名、地名、事件・事故のキーワードを入力して「検索」を押してください。
   </div>
 
+  <!-- 検索フォーム -->
   <div class="search-box">
     <div class="search-row">
-      <input type="text" id="keyword-input" class="search-input" placeholder="キーワードを入力してください">
-      <button type="button" id="search-btn" class="search-btn">検索</button>
-      <button type="button" id="clear-btn" class="clear-btn">クリア</button>
+      <input type="text" id="keyword-input" class="search-input" placeholder="キーワードを入力（例：佐久間、火災、クマのサキちゃん など）" onkeydown="if(event.key==='Enter') executeSearch();">
+      <button type="button" id="search-btn" class="search-btn" onclick="executeSearch()">検索</button>
+      <button type="button" id="clear-btn" class="clear-btn" onclick="clearSearch()">クリア</button>
     </div>
-    <div class="search-hint">※複数語句のスペース区切り検索にも対応しています。</div>
+    <div class="search-hint">※関連語句や複数キーワード（スペース区切り）での検索に対応しています。</div>
   </div>
 
+  <!-- 検索結果エリア -->
   <div class="status-bar" id="status-bar">検索待機中</div>
 
   <div id="empty-state" class="empty-state">
@@ -325,6 +334,7 @@
 
   <ul class="result-list" id="result-list"></ul>
 
+  <!-- 選択した記事の切り抜き本文（写真＋記事内容） -->
   <article class="article-viewer" id="article-viewer">
     <div class="clipping-header">
       <div class="clipping-meta" id="view-meta"></div>
@@ -349,6 +359,8 @@
       snippet: "４日午後１１時２０分ごろ、浦和市桜木町３丁目の造形作家、佐久間恒一さん（当時３４）方から出火、木造２階建て住宅兼工房約１１０平方メートルを全焼した……",
       image: "aki_family.jpg",
       caption: "火災で亡くなった佐久間悦子さん（右）と長女の亜紀ちゃん（親族提供）",
+      // 連想される関連キーワードを網羅
+      tags: "佐久間 恒一 悦子 亜紀 あき 火災 火事 全焼 焼死 死亡 浦和 桜木町 造形 工房 11月4日 11月5日 2000年 平成12年 娘 家族 妻 母親 7歳 10月13日 誕生日 ほくろ 血液型 rh マイナス ぬいぐるみ クマ くま 身長 体重 プロデューサー 制作",
       paragraphs: [
         "４日午後１１時２０分ごろ、浦和市桜木町３丁目の造形作家、佐久間恒一さん（当時３４）方から出火、木造２階建て住宅兼工房約１１０平方メートルを全焼し、約２時間後に消し止められた。",
         "この火事で、２階の寝室から妻の悦子さん（当時３３）と長女の亜紀（あき）ちゃん（当時７＝市立桜木小学校１年）の２人が心肺停止の状態で見つかり、搬送先の病院で死亡が確認された。１階の工房にいた恒一さんは煙を吸うなどして病院に運ばれたが、命に別条はないという。",
@@ -364,6 +376,7 @@
       snippet: "４日夜、さいたま市桜木町３丁目の自宅兼工房で、造形作家の佐久間恒一さん（３７）が首をつって死亡しているのを、訪ねてきたテレビ局関係者が発見した……",
       image: "sakuma_kouichi.jpg",
       caption: "自宅工房で死亡していた佐久間恒一さん（２００２年撮影・番組関係者提供）",
+      tags: "佐久間 恒一 自殺 死亡 首つり さいたま市 桜木町 造形 工房 1月4日 1月5日 2004年 平成16年 クマのサキちゃん ゆめの森 番組 プロデューサー 制作 遺書 メモ 儀式 呪文 手帳 テープ 失踪 事件",
       paragraphs: [
         "４日夜、さいたま市桜木町３丁目の自宅兼工房で、造形作家の佐久間恒一さん（３７）が首をつって死亡しているのを、年賀の挨拶に訪ねてきたローカルテレビ局関係者が発見し、１１０番通報した。",
         "県警の調べでは、玄関や窓に施錠されており争った形跡がないことや、作業机の上に家族宛てとみられるメモが残されていたことから、自殺とみて調べている。",
@@ -377,6 +390,7 @@
       title: "深夜子供番組の公式ＨＰに奇妙な噂 掲示板で「クマの写真５回連続クリック」話題に",
       snippet: "２００３年秋に放送を終了したローカル深夜番組『クマのサキちゃんとゆめの森』の公式ホームページをめぐり、インターネット上のオカルト掲示板で奇妙な噂が広まっている……",
       image: null,
+      tags: "クマのサキちゃん ゆめの森 子供番組 深夜番組 ホームページ hp サイト 噂 都市伝説 掲示板 ネット オカルト 写真 クリック 5回 連続 マスコット 着ぐるみ テレビ武州 番組 佐久間",
       paragraphs: [
         "２００３年秋に放送を終了したローカル深夜番組『クマのサキちゃんとゆめの森』の公式ホームページをめぐり、インターネット上のオカルト掲示板で奇妙な噂が広まっている。",
         "掲示板の書き込みによると、放送終了時のまま放置されている同番組のトップページで、マスコットキャラクターである「クマのサキちゃん」の写真をマウスで５回連続クリックすると、画面全体が赤黒く変質し、亡き娘への執着をうかがわせる不気味なメッセージが浮かび上がるという。",
@@ -390,6 +404,7 @@
       snippet: "明治期の廃仏毀釈や戦後の取り締まりを経て姿を消したとされる県央部の土着信仰「縫魂教（ほうこんきょう）」。早世した幼子を呼び戻す禁呪『復活の唄』の実態とは……",
       image: "tamashi.jpg",
       caption: "研究資料として保存されている『縫魂教』関連の呪具・記録写真（民俗資料室提供）",
+      // ★オカルト記事のみ「縫魂教」または「復活の唄」が含まれる検索でしか出ない厳格制限
       restrictedKeywords: ["縫魂教", "復活の唄"],
       externalLink: {
         label: "参照資料：禁忌民俗学アーカイブ『忘れられた土着呪術と「五ツ縫いの儀」』",
@@ -408,6 +423,7 @@
       title: "浦和駅西口で「秋の市民まつり」 地元小学生の鼓笛隊がパレード",
       snippet: "恒例の「浦和秋の市民まつり」が１７日、ＪＲ浦和駅西口周辺で開かれ、家族連れなど約３万５千人でにぎわった……",
       image: null,
+      tags: "浦和 市民まつり イベント 小学生 パレード 祭り",
       paragraphs: [
         "恒例の「浦和秋の市民まつり」が１７日、ＪＲ浦和駅西口周辺で開かれ、晴天のもと家族連れなど約３万５千人でにぎわった。",
         "メイン会場の目抜き通りでは、市内６小学校の児童による鼓笛隊パレードや郷土芸能の獅子舞が披露され、沿道から大きな拍手が送られた。"
@@ -419,6 +435,7 @@
       title: "人口１００万都市「さいたま市」誕生 浦和・大宮・与野が合併",
       snippet: "浦和、大宮、与野の３市が合併した新市「さいたま市」が１日、発足した。政令指定都市への移行を視野に新たなスタートを切った……",
       image: null,
+      tags: "さいたま市 浦和 大宮 与野 合併 誕生 行政",
       paragraphs: [
         "浦和、大宮、与野の３市が合併した新市「さいたま市」が１日、発足した。人口約１０３万人を擁する県内最大の中核都市として、２００３年度の政令指定都市移行を視野に新たなスタートを切った。",
         "旧浦和市役所で行われた開庁式では、記念のくす玉が割られ、市民代表らが新市の発展を祝った。"
@@ -430,6 +447,7 @@
       title: "県内各地で今年初の真夏日 消防が熱中症への注意呼びかけ",
       snippet: "関東地方は１５日、高気圧に覆われて朝から強い日差しが照りつけ、さいたま市や熊谷市など県内６地点で最高気温が３０度を超える真夏日となった……",
       image: null,
+      tags: "真夏日 猛暑 熱中症 消防 天気 気温 夏",
       paragraphs: [
         "関東地方は１５日、高気圧に覆われて朝から強い日差しが照りつけ、さいたま市や熊谷市など県内６地点で最高気温が３０度を超える真夏日となった。",
         "県内の消防本部では、屋外での運動や作業時のこまめな水分補給と休息を心がけるよう注意を呼びかけている。"
@@ -441,6 +459,7 @@
       title: "商店街の空き店舗で児童向け工作教室 春休みの親子ら参加",
       snippet: "さいたま市内の商店街振興組合が空き店舗を活用した「春休み子ども工作教室」を開き、牛乳パックや折り紙を使った玩具作りに児童らが挑戦した……",
       image: null,
+      tags: "工作 教室 子ども 小学生 商店街 折り紙 牛乳パック",
       paragraphs: [
         "さいたま市内の商店街振興組合が空き店舗を活用した「春休み子ども工作教室」を開き、牛乳パックや折り紙を使った玩具作りに地元の小学生約４０人が挑戦した。",
         "講師を務めたボランティアの退職教員らは「テレビゲームだけでなく、自分の手で物を作る楽しさを知ってほしい」と話していた。"
@@ -452,6 +471,7 @@
       title: "秋の火災予防運動スタート 住宅用警報器の設置を呼びかけ",
       snippet: "秋の全国火災予防運動に合わせ、県内各消防署は住宅火災による死者を減らすため、寝室や階段への住宅用火災警報器の設置を呼びかけている……",
       image: null,
+      tags: "火災 火事 予防 消防 警報器 漏電 住宅",
       paragraphs: [
         "秋の全国火災予防運動に合わせ、県内各消防署は住宅火災による死者を減らすため、寝室や階段への住宅用火災警報器の設置を呼びかけている。",
         "消防局によると、深夜の就寝時間帯に発生した住宅火災は逃げ遅れによる被害が大きく、古い電気コードのトラッキング現象や漏電への点検が重要だという。"
@@ -463,6 +483,7 @@
       title: "県立図書館が郷土資料デジタル化事業 戦後〜平成初期の紙面保存へ",
       snippet: "県立図書館は、劣化が進む戦後から平成初期にかけての地域紙や郷土資料をマイクロフィルムおよび電子データで保存する事業を開始した……",
       image: null,
+      tags: "図書館 資料 デジタル 歴史 郷土 新聞 アーカイブ",
       paragraphs: [
         "県立図書館は、経年劣化が進む戦後から平成初期にかけての地域紙や郷土資料を電子データで保存するデジタルアーカイブ事業を開始した。",
         "まずは１９９５年以降の県央エリア版から順次公開され、報道機関や研究機関の端末からキーワード検索が可能になる。"
@@ -470,15 +491,23 @@
     }
   ];
 
-  const keywordInput = document.getElementById('keyword-input');
-  const searchBtn = document.getElementById('search-btn');
-  const clearBtn = document.getElementById('clear-btn');
-  const statusBar = document.getElementById('status-bar');
-  const emptyState = document.getElementById('empty-state');
-  const resultList = document.getElementById('result-list');
-  const articleViewer = document.getElementById('article-viewer');
+  // 全角英数字・全角スペースを半角に統一して小文字化する正規化関数
+  function normalizeText(str) {
+    return String(str || "")
+      .replace(/[！-～]/g, function(s) {
+        return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+      })
+      .replace(/ /g, " ")
+      .toLowerCase();
+  }
 
   function executeSearch() {
+    const keywordInput = document.getElementById('keyword-input');
+    const statusBar = document.getElementById('status-bar');
+    const emptyState = document.getElementById('empty-state');
+    const resultList = document.getElementById('result-list');
+    const articleViewer = document.getElementById('article-viewer');
+
     const raw = keywordInput.value.trim();
     articleViewer.classList.remove('active');
 
@@ -490,46 +519,60 @@
       return;
     }
 
-    const terms = raw.toLowerCase().split(/\s+/);
+    const normalizedRaw = normalizeText(raw);
+    const terms = normalizedRaw.split(/\s+/).filter(Boolean);
 
-    const matched = articles.filter(art => {
+    const matched = articles.filter(function(art) {
+      // 1. オカルト記事の厳格制限（「縫魂教」または「復活の唄」が入力された場合のみヒット）
       if (art.restrictedKeywords && art.restrictedKeywords.length > 0) {
-        const hasAllowedKeyword = art.restrictedKeywords.some(rk =>
-          terms.some(term => term.includes(rk.toLowerCase()))
-        );
-        if (!hasAllowedKeyword) return false;
+        const hasAllowed = art.restrictedKeywords.some(function(rk) {
+          const normRk = normalizeText(rk);
+          return normalizedRaw.indexOf(normRk) !== -1;
+        });
+        if (!hasAllowed) return false;
       }
 
-      const fullText = (art.date + " " + art.title + " " + art.paragraphs.join(" ")).toLowerCase();
-      return terms.every(term => fullText.includes(term));
+      // 2. 本文・見出し・日付＋関連キーワード（tags）を結合して正規化
+      const searchablePool = normalizeText(
+        art.date + " " + art.title + " " + art.paragraphs.join(" ") + " " + (art.tags || "")
+      );
+
+      // 入力された全語句がいずれかに含まれていればヒット
+      return terms.every(function(term) {
+        return searchablePool.indexOf(term) !== -1;
+      });
     });
 
-    statusBar.textContent = `検索結果：「${raw}」に一致する記事（${matched.length}件）`;
+    statusBar.textContent = "検索結果：「" + raw + "」に一致する記事（" + matched.length + "件）";
     resultList.innerHTML = "";
 
     if (matched.length === 0) {
       emptyState.style.display = "block";
-      emptyState.textContent = `「${raw}」に該当する過去記事は見つかりませんでした。別のキーワードでお試しください。`;
+      emptyState.textContent = "「" + raw + "」に該当する過去記事は見つかりませんでした。別のキーワードでお試しください。";
       return;
     }
 
     emptyState.style.display = "none";
 
-    matched.forEach((art, idx) => {
+    matched.forEach(function(art, idx) {
       const li = document.createElement('li');
       li.className = 'result-item';
-      li.innerHTML = `
-        <div class="result-meta">${art.date} ｜ 記事ID: ${art.id}${art.image ? ' ｜ 📷 写真付' : ''}</div>
-        <div class="result-headline">${art.title}</div>
-        <div class="result-snippet">${art.snippet}</div>
-      `;
-      li.addEventListener('click', () => {
-        document.querySelectorAll('.result-item').forEach(el => el.classList.remove('selected'));
+      li.innerHTML =
+        '<div class="result-meta">' + art.date + ' ｜ 記事ID: ' + art.id + (art.image ? ' ｜ 📷 写真付' : '') + '</div>' +
+        '<div class="result-headline">' + art.title + '</div>' +
+        '<div class="result-snippet">' + art.snippet + '</div>';
+
+      li.onclick = function() {
+        const items = document.querySelectorAll('.result-item');
+        for (let i = 0; i < items.length; i++) {
+          items[i].classList.remove('selected');
+        }
         li.classList.add('selected');
         showArticle(art);
-      });
+      };
       resultList.appendChild(li);
 
+      // 1件のみヒットした場合は自動で本文と写真を展開
       if (matched.length === 1 && idx === 0) {
         li.classList.add('selected');
         showArticle(art);
@@ -537,55 +580,52 @@
     });
   }
 
+  function clearSearch() {
+    document.getElementById('keyword-input').value = "";
+    executeSearch();
+  }
+
   function showArticle(art) {
-    document.getElementById('view-meta').textContent = `${art.date} ／ 埼玉中央日報`;
+    const articleViewer = document.getElementById('article-viewer');
+    document.getElementById('view-meta').textContent = art.date + " ／ 埼玉中央日報";
     document.getElementById('view-title').textContent = art.title;
 
+    // 写真枠
     const photoContainer = document.getElementById('view-photo-container');
     photoContainer.innerHTML = "";
     if (art.image) {
       const figure = document.createElement('figure');
       figure.className = 'clipping-photo';
-      figure.innerHTML = `
-        <img src="${art.image}" alt="${art.caption || art.title}">
-        <figcaption class="clipping-caption">${art.caption || ''}</figcaption>
-      `;
+      figure.innerHTML =
+        '<img src="' + art.image + '" alt="' + (art.caption || art.title) + '">' +
+        '<figcaption class="clipping-caption">' + (art.caption || '') + '</figcaption>';
       photoContainer.appendChild(figure);
     }
 
+    // 本文
     const bodyEl = document.getElementById('view-body');
     bodyEl.innerHTML = "";
-    art.paragraphs.forEach(text => {
+    art.paragraphs.forEach(function(text) {
       const p = document.createElement('p');
       p.textContent = text;
       bodyEl.appendChild(p);
     });
 
+    // 外部関連リンク
     const linkContainer = document.getElementById('view-link-container');
     linkContainer.innerHTML = "";
     if (art.externalLink) {
       const refDiv = document.createElement('div');
       refDiv.className = 'related-ref-box';
-      refDiv.innerHTML = `
-        <div style="font-weight:bold; margin-bottom:4px;">${art.externalLink.label}</div>
-        <a href="${art.externalLink.url}" target="_blank">${art.externalLink.text}</a>
-      `;
+      refDiv.innerHTML =
+        '<div style="font-weight:bold; margin-bottom:4px;">' + art.externalLink.label + '</div>' +
+        '<a href="' + art.externalLink.url + '" target="_blank">' + art.externalLink.text + '</a>';
       linkContainer.appendChild(refDiv);
     }
 
     articleViewer.classList.add('active');
     articleViewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
-
-  searchBtn.addEventListener('click', executeSearch);
-  keywordInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') executeSearch();
-  });
-
-  clearBtn.addEventListener('click', () => {
-    keywordInput.value = "";
-    executeSearch();
-  });
 </script>
 
 </body>
