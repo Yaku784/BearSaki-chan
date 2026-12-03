@@ -259,6 +259,27 @@
       text-indent: 1em;
     }
 
+    /* 記事内の関連リンクボックス（オカルトサイト誘導用） */
+    .related-ref-box {
+      clear: both;
+      margin-top: 18px;
+      padding: 12px 14px;
+      background-color: #f3f1eb;
+      border: 1px solid #b8b2a6;
+      border-left: 4px solid #8b0000;
+      font-family: "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 13px;
+    }
+
+    .related-ref-box a {
+      color: #8b0000;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .related-ref-box a:hover {
+      background-color: #fee2e2;
+    }
+
     .archive-footer {
       text-align: center;
       font-size: 12px;
@@ -297,7 +318,7 @@
   <!-- 検索フォーム -->
   <div class="search-box">
     <div class="search-row">
-      <input type="text" id="keyword-input" class="search-input" placeholder="キーワードを入力">
+      <input type="text" id="keyword-input" class="search-input" placeholder="キーワードを入力してください">
       <button type="button" id="search-btn" class="search-btn">検索</button>
       <button type="button" id="clear-btn" class="clear-btn">クリア</button>
     </div>
@@ -321,6 +342,7 @@
     </div>
     <div id="view-photo-container"></div>
     <div class="clipping-body" id="view-body"></div>
+    <div id="view-link-container"></div>
   </article>
 </main>
 
@@ -360,16 +382,35 @@
       ]
     },
     {
-      id: "ART-20060816-09",
-      date: "2006年（平成18年）8月16日 夕刊 社会・文化面（9面）",
-      title: "放送終了後の深夜番組ＨＰに「呪いの噂」 ネット掲示板で話題に",
-      snippet: "２００３年秋に放送を終了したローカル局の深夜子供番組の公式ホームページをめぐり、インターネット上の匿名掲示板などで奇妙な都市伝説がささやかれている……",
+      id: "ART-20050918-09",
+      date: "2005年（平成17年）9月18日 夕刊 文化・ネット社会面（9面）",
+      title: "深夜子供番組の公式ＨＰに奇妙な噂 掲示板で「クマの写真５回連続クリック」話題に",
+      snippet: "２００３年秋に放送を終了したローカル深夜番組『クマのサキちゃんとゆめの森』の公式ホームページをめぐり、インターネット上のオカルト掲示板で奇妙な噂が広まっている……",
       image: null,
       paragraphs: [
-        "２００３年秋に放送を終了したローカル局の深夜子供番組『クマのサキちゃんとゆめの森』の公式ホームページをめぐり、インターネット上の匿名掲示板やオカルト系サイトで奇妙な都市伝説がささやかれている。",
-        "ネット上の書き込みによると、番組終了後も管理者不在のまま残されている同ホームページで、トップページに掲載されたクマのマスコット「サキちゃん」の写真をマウスで５回連続してクリックすると、画面全体が突然赤黒く変質し、不気味なメッセージとともに「２０００１１０４」という謎の８桁の数字が浮かび上がるという。",
-        "同番組は２００１年から２００３年にかけて毎週金曜深夜に放送されていた低予算の工作番組だが、制作責任者だった男性プロデューサー（当時３７）は２００４年１月に自宅で死亡しており、その後はサーバーの更新も止まった状態になっている。",
-        "情報セキュリティの専門家は「当時の個人制作サイトでは、制作者が遊び心や個人的な記録として簡単なプログラムを仕込むケースは珍しくなかった。噂になっている現象も、制作者本人が残した隠し機能（イースターエッグ）である可能性が高い」と話している。"
+        "２００３年秋に放送を終了したローカル深夜番組『クマのサキちゃんとゆめの森』の公式ホームページをめぐり、インターネット上のオカルト掲示板で奇妙な噂が広まっている。",
+        "掲示板の書き込みによると、放送終了時のまま放置されている同番組のトップページで、マスコットキャラクターである「クマのサキちゃん」の写真をマウスで５回連続クリックすると、画面全体が赤黒く変質し、亡き娘への執着をうかがわせる不気味なメッセージが浮かび上がるという。",
+        "同番組の制作を手がけていた造形作家の男性は昨年１月に自宅で亡くなっているが、一部の好事家の間では、男性が遺した手帳に記されていた土着信仰「縫魂教」や、禁呪とされる「復活の唄」との関連を指摘する声も上がっており、深夜の都市伝説として注目を集めている。"
+      ]
+    },
+    {
+      id: "ART-20061102-10",
+      date: "2006年（平成18年）11月2日 朝刊 地域文化特集（18面）",
+      title: "【県内の闇史を追う】禁呪『復活の唄』と土着教団「縫魂教」の伝承",
+      snippet: "明治期の廃仏毀釈や戦後の取り締まりを経て姿を消したとされる県央部の土着信仰「縫魂教（ほうこんきょう）」。早世した幼子を呼び戻す禁呪『復活の唄』の実態とは……",
+      image: "tamashi.jpg",
+      caption: "研究資料として保存されている『縫魂教』関連の呪具・記録写真（民俗資料室提供）",
+      // ★「縫魂教」または「復活の唄」が含まれる検索でのみヒットさせる制限
+      restrictedKeywords: ["縫魂教", "復活の唄"],
+      externalLink: {
+        label: "参照資料：禁忌民俗学アーカイブ『忘れられた土着呪術と「五ツ縫いの儀」』",
+        url: "occult.html",
+        text: "https://folklore-taboo.example.jp/occult.html （オカルト・民俗研究サイトを開く）"
+      },
+      paragraphs: [
+        "明治期の取り締まりを経て歴史の表舞台から姿を消したとされる土着信仰「縫魂教（ほうこんきょう）」について、近年、個人の民俗学研究者らによる資料収集が進められている。",
+        "同教団の古文書に記された「復活の唄」は、不慮の死を遂げた幼子の魂を現世へ引き戻すための儀式歌とされる。死者の肉体が失われている場合、生前の属性（背丈、誕生日、ほくろの位置、血液型、名前の響き）が一致する５人の子供から断片を縫い合わせることで新たな器を作るという凄惨な伝承が残されている。",
+        "この特異な民間伝承と呪文の全文については、有志の研究者がまとめたインターネット上のアーカイブサイトでも詳細な考察が公開されている。"
       ]
     },
     {
@@ -463,16 +504,19 @@
     const terms = raw.toLowerCase().split(/\s+/);
 
     const matched = articles.filter(art => {
+      // restrictedKeywords が設定されている記事は、指定キーワード（「縫魂教」または「復活の唄」）が含まれる場合のみヒット
+      if (art.restrictedKeywords && art.restrictedKeywords.length > 0) {
+        const hasAllowedKeyword = art.restrictedKeywords.some(rk =>
+          terms.some(term => term.includes(rk.toLowerCase()))
+        );
+        if (!hasAllowedKeyword) return false;
+      }
+
       const fullText = (art.date + " " + art.title + " " + art.paragraphs.join(" ")).toLowerCase();
       return terms.every(term => fullText.includes(term));
     });
 
-    statusBar.textContent = `検索結果：「${raw}」に一致する記事（${matched.length}件）`;
-    resultList.innerHTML = "";
-
-    if (matched.length === 0) {
-      emptyState.style.display = "block";
-      emptyState.textContent = `「${raw}」に該当する過去記事は見つかりませんでした。別のキーワードでお試しください。`;
+    statusBar.textContent = `検索結果：「${raw}」に一致する記事（${matched.length}件）`; resultList.innerHTML = "";  if (matched.length === 0) { emptyState.style.display = "block"; emptyState.textContent = `「${raw}」に該当する過去記事は見つかりませんでした。別のキーワードでお試しください。`;
       return;
     }
 
@@ -504,6 +548,7 @@
     document.getElementById('view-meta').textContent = `${art.date} ／ 埼玉中央日報`;
     document.getElementById('view-title').textContent = art.title;
 
+    // 写真がある記事のみ写真枠を生成して挿入
     const photoContainer = document.getElementById('view-photo-container');
     photoContainer.innerHTML = "";
     if (art.image) {
@@ -516,6 +561,7 @@
       photoContainer.appendChild(figure);
     }
 
+    // 記事本文の挿入
     const bodyEl = document.getElementById('view-body');
     bodyEl.innerHTML = "";
     art.paragraphs.forEach(text => {
@@ -524,20 +570,11 @@
       bodyEl.appendChild(p);
     });
 
-    articleViewer.classList.add('active');
-    articleViewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  searchBtn.addEventListener('click', executeSearch);
-  keywordInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') executeSearch();
-  });
-
-  clearBtn.addEventListener('click', () => {
-    keywordInput.value = "";
-    executeSearch();
-  });
-</script>
-
-</body>
-</html>
+    // 外部関連リンク（occult.htmlなど）がある場合のみ表示
+    const linkContainer = document.getElementById('view-link-container');
+    linkContainer.innerHTML = "";
+    if (art.externalLink) {
+      const refDiv = document.createElement('div');
+      refDiv.className = 'related-ref-box';
+      refDiv.innerHTML = `
+        <div style="font-weight:bold; margin
