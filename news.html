@@ -184,7 +184,7 @@
       margin-top: 4px;
     }
 
-    /* 新聞切り抜きビューア（記事本文表示エリア） */
+    /* 新聞切り抜きビューア（記事本文＋写真表示エリア） */
     .article-viewer {
       display: none;
       background-color: #fcfbf7;
@@ -192,6 +192,7 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
       padding: 24px 28px;
       margin-top: 20px;
+      overflow: hidden;
     }
 
     .article-viewer.active {
@@ -201,7 +202,7 @@
     .clipping-header {
       border-bottom: 2px solid #111827;
       padding-bottom: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .clipping-meta {
@@ -217,6 +218,34 @@
       line-height: 1.4;
       color: #111827;
       margin: 0;
+    }
+
+    /* 新聞紙面風の掲載写真枠 */
+    .clipping-photo {
+      float: right;
+      width: 240px;
+      margin: 4px 0 14px 22px;
+      padding: 6px;
+      background-color: #ffffff;
+      border: 1px solid #b8b8b0;
+    }
+
+    .clipping-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* 新聞アーカイブらしいわずかな経年調（ほくろやリボンは鮮明に見えるよう調整） */
+      filter: contrast(104%) saturate(88%);
+    }
+
+    .clipping-caption {
+      font-family: "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #374151;
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dotted #cbd5e1;
     }
 
     .clipping-body {
@@ -236,6 +265,18 @@
       font-size: 12px;
       color: #6b7280;
       padding: 16px 10px 32px;
+    }
+
+    @media (max-width: 640px) {
+      .article-viewer {
+        padding: 18px 16px;
+      }
+      .clipping-photo {
+        float: none;
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto 16px auto;
+      }
     }
   </style>
 </head>
@@ -273,12 +314,13 @@
 
   <ul class="result-list" id="result-list"></ul>
 
-  <!-- 選択した記事の切り抜き本文 -->
+  <!-- 選択した記事の切り抜き本文（写真＋記事内容） -->
   <article class="article-viewer" id="article-viewer">
     <div class="clipping-header">
       <div class="clipping-meta" id="view-meta"></div>
       <h2 class="clipping-title" id="view-title"></h2>
     </div>
+    <div id="view-photo-container"></div>
     <div class="clipping-body" id="view-body"></div>
   </article>
 </main>
@@ -294,6 +336,8 @@
       date: "2000年（平成12年）11月5日 朝刊 地域社会面（14面）",
       title: "浦和市桜木町で住宅全焼 母娘２人が死亡、父親は重傷",
       snippet: "４日午後１１時２０分ごろ、浦和市桜木町３丁目の造形作家、佐久間恒一さん（当時３４）方から出火、木造２階建て住宅兼工房約１１０平方メートルを全焼した……",
+      image: "aki_family.jpg",
+      caption: "火災で亡くなった佐久間悦子さん（右）と長女の亜紀ちゃん（親族提供）",
       paragraphs: [
         "４日午後１１時２０分ごろ、浦和市桜木町３丁目の造形作家、佐久間恒一さん（当時３４）方から出火、木造２階建て住宅兼工房約１１０平方メートルを全焼し、約２時間後に消し止められた。",
         "この火事で、２階の寝室から妻の悦子さん（当時３３）と長女の亜紀（あき）ちゃん（当時７＝市立桜木小学校１年）の２人が心肺停止の状態で見つかり、搬送先の病院で死亡が確認された。１階の工房にいた恒一さんは煙を吸うなどして病院に運ばれたが、命に別条はないという。",
@@ -307,6 +351,8 @@
       date: "2004年（平成16年）1月5日 朝刊 地域社会面（15面）",
       title: "さいたま市の造形作家が死亡 自宅工房で自殺か",
       snippet: "４日夜、さいたま市桜木町３丁目の自宅兼工房で、造形作家の佐久間恒一さん（３７）が首をつって死亡しているのを、訪ねてきたテレビ局関係者が発見した……",
+      image: "sakuma_kouichi.jpg",
+      caption: "自宅工房で死亡していた佐久間恒一さん（２００２年撮影・番組関係者提供）",
       paragraphs: [
         "４日夜、さいたま市桜木町３丁目の自宅兼工房で、造形作家の佐久間恒一さん（３７）が首をつって死亡しているのを、年賀の挨拶に訪ねてきたローカルテレビ局関係者が発見し、１１０番通報した。",
         "県警の調べでは、玄関や窓に施錠されており争った形跡がないことや、作業机の上に家族宛てとみられるメモが残されていたことから、自殺とみて調べている。",
@@ -319,6 +365,7 @@
       date: "2000年（平成12年）10月18日 朝刊 地域面（12面）",
       title: "浦和駅西口で「秋の市民まつり」 地元小学生の鼓笛隊がパレード",
       snippet: "恒例の「浦和秋の市民まつり」が１７日、ＪＲ浦和駅西口周辺で開かれ、家族連れなど約３万５千人でにぎわった……",
+      image: null,
       paragraphs: [
         "恒例の「浦和秋の市民まつり」が１７日、ＪＲ浦和駅西口周辺で開かれ、晴天のもと家族連れなど約３万５千人でにぎわった。",
         "メイン会場の目抜き通りでは、市内６小学校の児童による鼓笛隊パレードや郷土芸能の獅子舞が披露され、沿道から大きな拍手が送られた。"
@@ -329,6 +376,7 @@
       date: "2001年（平成13年）5月2日 朝刊 1面",
       title: "人口１００万都市「さいたま市」誕生 浦和・大宮・与野が合併",
       snippet: "浦和、大宮、与野の３市が合併した新市「さいたま市」が１日、発足した。政令指定都市への移行を視野に新たなスタートを切った……",
+      image: null,
       paragraphs: [
         "浦和、大宮、与野の３市が合併した新市「さいたま市」が１日、発足した。人口約１０３万人を擁する県内最大の中核都市として、２００３年度の政令指定都市移行を視野に新たなスタートを切った。",
         "旧浦和市役所で行われた開庁式では、記念のくす玉が割られ、市民代表らが新市の発展を祝った。"
@@ -339,6 +387,7 @@
       date: "2002年（平成14年）6月15日 夕刊 社会面（7面）",
       title: "県内各地で今年初の真夏日 消防が熱中症への注意呼びかけ",
       snippet: "関東地方は１５日、高気圧に覆われて朝から強い日差しが照りつけ、さいたま市や熊谷市など県内６地点で最高気温が３０度を超える真夏日となった……",
+      image: null,
       paragraphs: [
         "関東地方は１５日、高気圧に覆われて朝から強い日差しが照りつけ、さいたま市や熊谷市など県内６地点で最高気温が３０度を超える真夏日となった。",
         "県内の消防本部では、屋外での運動や作業時のこまめな水分補給と休息を心がけるよう注意を呼びかけている。"
@@ -349,6 +398,7 @@
       date: "2003年（平成15年）3月22日 朝刊 地域面（13面）",
       title: "商店街の空き店舗で児童向け工作教室 春休みの親子ら参加",
       snippet: "さいたま市内の商店街振興組合が空き店舗を活用した「春休み子ども工作教室」を開き、牛乳パックや折り紙を使った玩具作りに児童らが挑戦した……",
+      image: null,
       paragraphs: [
         "さいたま市内の商店街振興組合が空き店舗を活用した「春休み子ども工作教室」を開き、牛乳パックや折り紙を使った玩具作りに地元の小学生約４０人が挑戦した。",
         "講師を務めたボランティアの退職教員らは「テレビゲームだけでなく、自分の手で物を作る楽しさを知ってほしい」と話していた。"
@@ -359,6 +409,7 @@
       date: "2003年（平成15年）11月12日 朝刊 地域社会面（14面）",
       title: "秋の火災予防運動スタート 住宅用警報器の設置を呼びかけ",
       snippet: "秋の全国火災予防運動に合わせ、県内各消防署は住宅火災による死者を減らすため、寝室や階段への住宅用火災警報器の設置を呼びかけている……",
+      image: null,
       paragraphs: [
         "秋の全国火災予防運動に合わせ、県内各消防署は住宅火災による死者を減らすため、寝室や階段への住宅用火災警報器の設置を呼びかけている。",
         "消防局によると、深夜の就寝時間帯に発生した住宅火災は逃げ遅れによる被害が大きく、古い電気コードのトラッキング現象や漏電への点検が重要だという。"
@@ -369,6 +420,7 @@
       date: "2004年（平成16年）8月19日 朝刊 文化・地域面（11面）",
       title: "県立図書館が郷土資料デジタル化事業 戦後〜平成初期の紙面保存へ",
       snippet: "県立図書館は、劣化が進む戦後から平成初期にかけての地域紙や郷土資料をマイクロフィルムおよび電子データで保存する事業を開始した……",
+      image: null,
       paragraphs: [
         "県立図書館は、経年劣化が進む戦後から平成初期にかけての地域紙や郷土資料を電子データで保存するデジタルアーカイブ事業を開始した。",
         "まずは１９９５年以降の県央エリア版から順次公開され、報道機関や研究機関の端末からキーワード検索が可能になる。"
@@ -396,7 +448,6 @@
       return;
     }
 
-    // スペース区切りのAND検索に対応
     const terms = raw.toLowerCase().split(/\s+/);
 
     const matched = articles.filter(art => {
@@ -419,7 +470,7 @@
       const li = document.createElement('li');
       li.className = 'result-item';
       li.innerHTML = `
-        <div class="result-meta">${art.date} ｜ 記事ID: ${art.id}</div>
+        <div class="result-meta">${art.date} ｜ 記事ID: ${art.id}${art.image ? ' ｜ 📷 写真付' : ''}</div>
         <div class="result-headline">${art.title}</div>
         <div class="result-snippet">${art.snippet}</div>
       `;
@@ -430,7 +481,6 @@
       });
       resultList.appendChild(li);
 
-      // 1件だけヒットした場合は自動で記事本文を展開する
       if (matched.length === 1 && idx === 0) {
         li.classList.add('selected');
         showArticle(art);
@@ -441,6 +491,19 @@
   function showArticle(art) {
     document.getElementById('view-meta').textContent = `${art.date} ／ 埼玉中央日報`;
     document.getElementById('view-title').textContent = art.title;
+
+    // 写真がある記事のみ写真枠を生成して挿入
+    const photoContainer = document.getElementById('view-photo-container');
+    photoContainer.innerHTML = "";
+    if (art.image) {
+      const figure = document.createElement('figure');
+      figure.className = 'clipping-photo';
+      figure.innerHTML = `
+        <img src="${art.image}" alt="${art.caption || art.title}">
+        <figcaption class="clipping-caption">${art.caption || ''}</figcaption>
+      `;
+      photoContainer.appendChild(figure);
+    }
 
     const bodyEl = document.getElementById('view-body');
     bodyEl.innerHTML = "";
