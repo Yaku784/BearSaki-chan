@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>おたより掲示板 - ★クマのサキちゃんとゆめの森★</title>
+  <style>
+    /* index.html / archive.html と共通の2000年代レトロWeb風スタイル */
+    body {
+      background-color: #fff8dc;
+      background-image: radial-gradient(#f0d890 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: #4a2e1b;
+      font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 16px;
+    }
+
+    a {
+      color: #cc3300;
+      text-decoration: underline;
+    }
+    a:hover {
+      background-color: #ffeb99;
+    }
+
+    .main-table {
+      width: 720px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 3px double #d2691e;
+      border-collapse: collapse;
+    }
+
+    .header-cell {
+      background-color: #ffcc66;
+      border-bottom: 2px dashed #d2691e;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .program-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #8b2500;
+      text-shadow: 2px 2px 0px #ffffff;
+      margin: 4px 0;
+    }
+
+    .sub-title {
+      font-size: 12px;
+      color: #5c3a21;
+    }
+
+    .menu-cell {
+      width: 170px;
+      vertical-align: top;
+      background-color: #fff3d1;
+      border-right: 2px dashed #d2691e;
+      padding: 12px;
+    }
+
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu-list li {
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dotted #c99e67;
+    }
+
+    .content-cell {
+      vertical-align: top;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .section-box {
+      border: 1px solid #d2691e;
+      background-color: #fffdf7;
+      padding: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      background-color: #ffe0a3;
+      color: #7a2000;
+      font-weight: bold;
+      padding: 4px 8px;
+      margin: -10px -10px 10px -10px;
+      border-bottom: 1px solid #d2691e;
+    }
+
+    .new-badge {
+      color: #ff0000;
+      font-weight: bold;
+      font-size: 11px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* 掲示板投稿フォーム（アーカイブ停止中） */
+    .bbs-form-box {
+      background-color: #fff5e6;
+      border: 1px dashed #c99e67;
+      padding: 8px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+    /* 掲示板スレッド・記事カード */
+    .bbs-post {
+      border: 1px solid #c99e67;
+      background-color: #ffffff;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .bbs-post-header {
+      border-bottom: 1px dotted #d9b88c;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .post-no {
+      font-weight: bold;
+      color: #8b2500;
+    }
+
+    .post-title {
+      font-weight: bold;
+      color: #cc3300;
+      margin-left: 6px;
+    }
+
+    .post-author {
+      color: #2e5c2e;
+      font-weight: bold;
+    }
+
+    .post-date {
+      color: #777777;
+      font-size: 11px;
+      margin-left: 8px;
+    }
+
+    .bbs-post-body {
+      margin: 6px 0;
+      line-height: 1.65;
+    }
+
+    .staff-reply {
+      margin-top: 8px;
+      margin-left: 14px;
+      padding: 6px 8px;
+      background-color: #fff6e5;
+      border-left: 3px solid #d2691e;
+      font-size: 12px;
+      color: #5c3a21;
+    }
+
+    .deleted-post {
+      border: 1px dotted #999999;
+      background-color: #f7f7f7;
+      color: #888888;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .banner-box {
+      margin-top: 20px;
+      padding: 6px;
+      border: 1px solid #999999;
+      background-color: #f4f4f4;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .footer-cell {
+      background-color: #f5deb3;
+      border-top: 1px solid #d2691e;
+      padding: 8px;
+      text-align: center;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<!--
+  ===================================================================
+  [掲示板管理ログ - 2003.09.19]
+  一部保護者からの不適切な書き込み（放送後の所在確認・捜索依頼等）を
+  管理人権限で非表示化しました。
+  ※対象記事番号：No.042, No.035, No.027, No.018, No.009
+  ===================================================================
+-->
+
+<table class="main-table">
+  <tr>
+    <td colspan="2" class="header-cell">
+      <div class="sub-title">テレビ武州 深夜のおやすみ番組</div>
+      <div class="program-title">★ クマのサキちゃんとゆめの森 ★</div>
+      <div style="font-size:12px; margin-top:4px;">
+        ～ みんなのおたより掲示板（BBS） ～
+      </div>
+    </td>
+  </tr>
+
+  <tr>
+    <!-- 左メニュー -->
+    <td class="menu-cell">
+      <ul class="menu-list">
+        <li>🐻 <a href="sakichan.html">トップページ</a></li>
+        <li>📺 <a href="sakichan.html#about">サキちゃんとは？</a></li>
+        <li>📅 <a href="archive.html">これまでの放送記録</a> <span class="new-badge">NEW!</span></li>
+        <li>✉️ <a href="bbs.html">おたより掲示板</a></li>
+        <li>🎬 <a href="staff.html">スタッフ・制作</a></li>
+      </ul>
+
+      <div class="banner-box">
+        当サイトはリンクフリーです<br>
+        <div style="width:88px; height:31px; margin:6px auto; background:#ffcc66; border:1px solid #8b2500; line-height:31px; font-weight:bold; color:#8b2500;">
+          クマのサキちゃん
+        </div>
+        ※無断転載禁止
+      </div>
+    </td>
+
+    <!-- メインコンテンツ -->
+    <td class="content-cell">
+      <div class="section-box">
+        <div class="section-heading">■ おたより掲示板（番組へのご感想・出演記念メッセージ）</div>
+
+        <div class="bbs-form-box">
+          <strong>【新規投稿フォーム】</strong><br>
+          <span style="color:#cc0000;">※2003年9月の番組終了に伴い、新しい書き込みの受付は終了しました。</span><br>
+          おなまえ：<input type="text" size="16" disabled value="（受付終了）">
+          タイトル：<input type="text" size="24" disabled><br>
+          <button type="button" onclick="alert('番組は終了しました。もう新しいおともだちは必要ありません。')" style="margin-top:4px; font-size:11px;">書き込む</button>
+        </div>
+
+        <!-- No.043 最終回感想 -->
+        <div class="bbs-post">
+          <div class="bbs-post-header">
+            <span class="post-no">[No.043]</span>
+            <span class="post-title">最終回さみしいです！</span><br>
+            投稿者：<span class="post-author">ゆめの森ファン</span>
+            <span class="post-date">2003/09/27 (Sat) 02:14</span>
+          </div>
+          <div class="bbs-post-body">
+            毎週金曜日の深夜、サキちゃんの優しい声に癒やされていました。<br>
+            最後の放送、サキちゃんがいつもよりずっと嬉しそうに笑っていたのが印象的でした。2年半ありがとうございました！
+          </div>
+        </div>
+
+        <!-- 削除ログ（北野愛希の放送後） -->
+        <div class="deleted-post">
+          [No.042] ※この記事は管理人（佐久間）により削除されました。（2003/09/19）
+        </div>
+
+        <!-- ★失踪者5：北野 愛希（7歳・O型・名前の読み「あき」） -->
+        <div class="bbs-post">
+          <div class="bbs-post-header">
+            <span class="post-no">[No.041]</span>
+            <span class="post-title">第121回に出演させていただきました！</span><br>
+            投稿者：<span class="post-author">愛希（あき）の母</span>
+            <span class="post-date">2003/09/06 (Sat) 11:30</span>
+          </div>
+          <div class="bbs-post-body">
+            昨日の放送でお世話になった北野愛希（7歳・O型）の母です。<br>
+            「愛希」と書いて<strong>「あき」</strong>と読むのですが、お絵かき歌のコーナーでサキちゃんが何度も「あきちゃん、あきちゃん」と優しく名前を呼んでくれて、娘も大喜びでした！<br>
+            放送の最後にサキちゃんと指切りした約束、今でもずっと口ずさんでいます。
+          </div>
+          <div class="staff-reply">
+            <strong>＞ 愛希（あき）の母 様（制作・佐久間）</strong><br>
+            ご出演ありがとうございました。「あき」というお名前を呼ぶたび、サキちゃんも本当のお姉ちゃんに戻ったように喜んでいました。
+          </div>
+        </div>
+
+        <!-- 一般投稿 -->
+        <div class="bbs-post">
+          <div class="bbs-post-header">
+            <span class="post-no">[No.038]</span>
+            <span class="post-title">ペットボトル水族館作りました</span><br>
+            投稿者：<span class="post-author">陽向パパ</span>
+            <span class="post-date">2003/07/13 (Sun) 15:42</span>
+          </div>
+          <div class="bbs-post-body">
+            先日の第115回に出た木村陽向の父です。録画したビデオを家族みんなで何度も見返しています。夏休みの自由研究にもぴったりですね！
+          </div>
+        </div>
+
+        <!-- 削除ログ（高橋悠真の放送後） -->
+        <div class="deleted-post">
+          [No.035] ※この記事は管理人（佐久間）により削除されました。（2003/03/10）
+        </div>
+
+        <!-- ★失踪者4：高橋 悠真（8歳・A型 Rhマイナス） -->
+        <div class="bbs-post">
+          <div class="bbs-post-header">
+            <span class="post-no">[No.034]</span>
+            <span class="post-title">第95回の赤い毛糸の工作、ありがとうございました</span><br>
+            投稿者：<span class="post-author">悠真の父</span>
+            <span class="post-date">2003/02/22 (Sat) 10:05</span>
+          </div>
+          <div class="bbs-post-body">
+            昨日放送された第95回にゲスト出演した高橋悠真（8歳）の父親です。<br>
+            息子は少し珍しい<strong>A型のRhマイナス</strong>で、普段は怪我などしないよう慎重に過ごしているのですが、収録前にスタッフさんから「うちのサキちゃんと同じ血液型だね、特別なご縁だよ」と声をかけていただき、息子もすっかり緊張がほぐれたようです。
+          </div>
+          <div class="staff-reply">
+            <strong>＞ 悠真の父 様（制作・佐久間）</strong><br>
+            こちらこそありがとうございました。同じ血のつながりを感じられて、大変貴重な収録になりました。
+          </div>
+        </div>
+
+        <!-- 削除ログ（田辺春奈の放送後） -->
+        <div class="deleted-post">
+          [No.027] ※この記事は管理人（佐久間）により削除されました。（2002/08/25）
+        </div>
+
+        <!-- ★失踪者3：田辺 春奈（9歳・AB型・左目下の大きなほくろ） -->
+        <div class="bbs-post">
+          <div class="bbs-post-header">
+            <span class="post-no">[No.026]</span>
+            <span class="post-title">サキちゃんとおそろいの似顔絵！</span><br>
+            投稿者：<span class="post-author">はるなママ</span>
+            <span class="post-date">2002/08/10 (Sat) 14:18</span>
+          </div>
+          <div class="bbs-post-body">
+            第68回にお邪魔した田辺春奈（9歳・AB型）の母です！<br>
+            鏡を見ながらの似顔絵コーナー、春奈のチャームポイントである<strong>左目の下の大きなほくろ</strong>まで上手に描けていてびっくりしました。本人も「サキちゃんの左目の下とまったく同じ場所にある！」と大はしゃぎでした。
+          </div>
+          <div class="staff-reply">
+            <strong>＞ はるなママ 様（制作・佐久間）</strong><br>
+            素敵な似顔絵をありがとうございました。おそろいの印、大切にお預かりいたします。
+          </div>
+        </div>
+
+        <!-- 一般投稿 -->
+        <div class="bbs-post">
+          <div class="bbs-post-header">
+            <span class="post-no">[No.021]</span>
+            <span class="post-title">おひなさま飾りました</span><br>
+            投稿者：<span class="post-author">彩乃の母</span>
+            <span class="post-date">2002/02/24 (Sun) 19:20</span>
+          </div>
+          <div class="bbs-post-body">
+            第45回で折り紙を教えていただいた中村彩乃の母です。スタジオで作ったおひなさま、さっそく玄関に飾っています。
+          </div>
+        </div>
+
+        <!-- 削除ログ（小島直哉の放送後） -->
+        <div class="deleted-post">
+          [No.018] ※この記事は管理人（佐久間）により削除されました。（2002/01/28）
+        </div>
+
+        <!-- ★失踪者2：小島 直哉（7歳・B型・10月13日生まれ） -->
+        <div class="bbs-post">
+          <div class="bbs-post-header">
+            <span class="post-no">[No.017]</span>
+            <span class="post-title">1月なのに誕生日ケーキが作れて大満足です</span><br>
+            投稿者：<span class="post-author">直哉の母</span>
+            <span class="post-date">2002/01/12 (Sat) 09:50</span>
+          </div>
+          <div class="bbs-post-body">
+            昨日の第39回に出演した小島直哉（7歳・B型）の母親です。<br>
+            うちの子は<strong>10月13日生まれ</strong>なので1月の誕生日企画に応募してよいか迷っていたのですが、プロデューサーさんから「10月13日生まれのおともだちをずっと探していました」と特別に選んでいただきました。粘土のケーキ、宝物にします！
+          </div>
+          <div class="staff-reply">
+            <strong>＞ 直哉の母 様（制作・佐久間）</strong><br>
+            10月13日は私どもにとっても決して忘れられない大切な日です。お祝いできて本当によかったです。
+          </div>
+        </div>
+
+        <!-- 削除ログ（江口理子の放送後） -->
+        <div class="deleted-post">
+          [No.009] ※この記事は管理人（佐久間）により削除されました。（2001/07/04）
+        </div>
+
+        <!-- ★失踪者1：江口 理子（7歳・A型・身長121.5cm / 体重22.8kg） -->
+        <div class="bbs-post">
+          <div class="bbs-post-header">
+            <span class="post-no">[No.008]</span>
+            <span class="post-title">第12回の背くらべ・体重測定の記念カード！</span><br>
+            投稿者：<span class="post-author">理子のママ</span>
+            <span class="post-date">2001/06/23 (Sat) 13:15</span>
+          </div>
+          <div class="bbs-post-body">
+            昨日放送の第12回に出させていただいた江口理子（小学2年生・7歳・A型）の母です。<br>
+            番組の企画でサキちゃんと背くらべと体重測定をしていただき、<strong>身長121.5cm・体重22.8kg</strong>の記録カードをもらって帰ってきました！<br>
+            スタッフさんが「数字まで1ミリも狂わずぴったりだ」と何度も測り直していたのが面白かったです（笑）。また遊びに行きたいです！
+          </div>
+          <div class="staff-reply">
+            <strong>＞ 理子のママ 様（制作・佐久間）</strong><br>
+            ご出演ありがとうございました。まったく同じ大きさの器が見つかり、サキちゃんも大変喜んでおります。
+          </div>
+        </div>
+
+        <!-- No.001 開設挨拶 -->
+        <div class="bbs-post">
+          <div class="bbs-post-header">
+            <span class="post-no">[No.001]</span>
+            <span class="post-title">おたより掲示板オープン！</span><br>
+            投稿者：<span class="post-author">制作担当・佐久間</span>
+            <span class="post-date">2001/04/06 (Fri) 25:45</span>
+          </div>
+          <div class="bbs-post-body">
+            『クマのサキちゃんとゆめの森』公式掲示板へようこそ！<br>
+            番組を見たおともだちや、おうちの方からのメッセージを待っています。
+          </div>
+        </div>
+
+      </div>
+    </td>
+  </tr>
+
+  <tr>
+    <td colspan="2" class="footer-cell">
+      Copyright (C) 2001-2003 テレビ武州 / 制作・著作：佐久間 恒一 All Rights Reserved.
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
