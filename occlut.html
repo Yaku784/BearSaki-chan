@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>禁忌民俗学アーカイブ - 忘れられた土着呪術と「五ツ縫いの儀」</title>
+  <style>
+    body {
+      background-color: #0b0b0f;
+      background-image: radial-gradient(#1c1c28 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #d4d4dc;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+      font-size: 15px;
+      line-height: 1.85;
+      margin: 0;
+      padding: 20px 14px;
+    }
+
+    a {
+      color: #b8860b;
+      text-decoration: underline;
+    }
+    a:hover {
+      color: #ff4444;
+    }
+
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      background-color: #121218;
+      border: 1px solid #3a3a4a;
+      padding: 24px 28px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .site-header {
+      text-align: center;
+      border-bottom: 1px double #554444;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .site-sub {
+      font-size: 12px;
+      color: #888899;
+      letter-spacing: 0.15em;
+    }
+
+    .site-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #e6d5b8;
+      letter-spacing: 0.1em;
+      margin: 6px 0;
+    }
+
+    .counter-area {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      color: #888888;
+      margin-top: 8px;
+    }
+
+    .counter-num {
+      background-color: #000000;
+      color: #cc3333;
+      padding: 2px 6px;
+      border: 1px solid #442222;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #e0c394;
+      border-left: 4px solid #8b0000;
+      border-bottom: 1px solid #2e2e3a;
+      padding: 4px 10px;
+      margin: 28px 0 14px 0;
+      background-color: #181822;
+    }
+
+    p {
+      margin: 0 0 14px 0;
+    }
+
+    /* 教団マーク（logo.jpg）エリア */
+    .emblem-box {
+      text-align: center;
+      background-color: #0d0d12;
+      border: 1px solid #332929;
+      padding: 20px;
+      margin: 18px 0;
+    }
+
+    .cult-logo {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      border: 1px solid #4a3b32;
+      background-color: #08080b;
+      padding: 6px;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.4s ease, border-color 0.4s ease;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .cult-logo:hover {
+      transform: scale(1.03);
+    }
+
+    .cult-logo:active {
+      transform: scale(0.98);
+    }
+
+    /* 5回クリック完了時の画像変質エフェクト */
+    .cult-logo.awakened {
+      border-color: #cc0000;
+      filter: contrast(165%) sepia(100%) hue-rotate(-50deg) saturate(420%) drop-shadow(0 0 12px rgba(220, 0, 0, 0.75));
+    }
+
+    /* 5つの結び目インジケーター */
+    .knot-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .knot-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #262020;
+      border: 1px solid #7a6248;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .knot-dot.active {
+      background-color: #cc0000;
+      border-color: #ff5555;
+      box-shadow: 0 0 6px #ff2222;
+    }
+
+    .emblem-caption {
+      font-size: 12px;
+      color: #998888;
+      margin-top: 10px;
+    }
+
+    .stitch-status {
+      font-family: "MS PGothic", sans-serif;
+      font-size: 12px;
+      color: #aa4444;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    /* 復活の儀式の唄ボックス */
+    .song-box {
+      background-color: #161318;
+      border: 1px dashed #664444;
+      padding: 18px 22px;
+      margin: 16px 0;
+      color: #eadbc8;
+      font-size: 15px;
+      line-height: 2.1;
+    }
+
+    .song-title {
+      font-weight: bold;
+      color: #d98a6c;
+      margin-bottom: 10px;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 0.1em;
+    }
+
+    .chant-phrase {
+      display: block;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dotted #443333;
+      color: #ff9988;
+      font-weight: bold;
+    }
+
+    /* 隠しギミック発動後に現れる裏文献セクション */
+    .secret-revelation {
+      display: none;
+      margin-top: 28px;
+      padding: 20px 22px;
+      background-color: #1f0808;
+      border: 2px solid #990000;
+      box-shadow: 0 0 18px rgba(180, 0, 0, 0.35);
+      color: #ffcccc;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .secret-revelation.unlocked {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .secret-heading {
+      font-size: 17px;
+      font-weight: bold;
+      color: #ff4444;
+      border-bottom: 1px solid #880000;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    .secret-highlight {
+      background-color: #330000;
+      border-left: 3px solid #ff3333;
+      padding: 10px 14px;
+      margin: 14px 0;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      padding-top: 12px;
+      border-top: 1px solid #2e2e3a;
+      text-align: center;
+      font-size: 12px;
+      color: #666677;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+  <header class="site-header">
+    <div class="site-sub">― 民間伝承・土着信仰資料室 ―</div>
+    <h1 class="site-title">禁忌民俗学アーカイブ</h1>
+    <div class="counter-area">
+      VISITOR COUNT : <span class="counter-num">013942</span> ／ 最終更新：2005年11月
+    </div>
+  </header>
+
+  <main>
+    <p>
+      本サイトでは、明治期以降に弾圧・解体されたとされる地方の土着信仰および、禁呪とされた蘇生術の断片資料を個人研究として記録しています。
+    </p>
+
+    <h2>■ 教団の紋章『五ツ縫いの印（いつつぬいのいん）』</h2>
+    <p>
+      かつて関東北部の山間部から県央部にかけて密かに信仰されていた<strong>「縫魂教（ほうこんきょう）」</strong>（別名：黒糸の民）の古文書に描かれていた幾何学紋章である。
+    </p>
+    <p>
+      外周の五つの結び目は「人間の肉体と魂を構成する五つの要素」を象徴し、中央の瞳は「死者の視線（現世への未練）」を表している。伝承によれば、この紋章は<strong>五つの結び目すべてに針を通す（五度触れる）</strong>ことで初めて呪術的な効力を帯びると記されている。
+    </p>
+
+    <!-- 教団マーク（logo.jpg・5回クリックで裏文献が解放される） -->
+    <div class="emblem-box">
+      <img id="cult-emblem" class="cult-logo" src="logo.jpg" alt="縫魂教の紋章" title="縫魂教の紋章">
+      <div class="knot-dots">
+        <span class="knot-dot"></span>
+        <span class="knot-dot"></span>
+        <span class="knot-dot"></span>
+        <span class="knot-dot"></span>
+        <span class="knot-dot"></span>
+      </div>
+      <div class="emblem-caption">▲ 古手帳より転写した『五ツ縫いの印』</div>
+      <div class="stitch-status" id="stitch-status"></div>
+    </div>
+
+    <h2>■ 蘇生の禁呪と『五ツ縫いの数え唄』</h2>
+    <p>
+      同教団の最奥に伝わる儀式は、不慮の事故や病で早世した幼子を現世へ呼び戻すための禁呪である。死者の肉体が失われている場合、<strong>「死者とまったく同じ属性を持つ五人の子供」</strong>を生贄として選び出し、それぞれの身体と魂の断片を縫い合わせて新たな器を作るという。
+    </p>
+    <p>
+      儀式を進める際、術者は対象となる子供に以下の数え唄を聞かせ、最後に「承諾の言葉」を引き出さなければならないとされている。
+    </p>
+
+    <div class="song-box">
+      <div class="song-title">【伝承歌：五ツ縫いの数え唄】</div>
+      ひとつ、ひとりの おなじ背丈（せたけ）の からっぽの器（うつわ）<br>
+      ふたつ、ふたりの おなじ日（ひ）に咲く いのちの暦（こよみ）<br>
+      みっつ、みぎひだり 目の下（めのした）に刻む 黒きほくろの印（しるし）<br>
+      よっつ、よるべなき おなじ赤き血（ち）を ひとしずく<br>
+      いつつ、いつまでも おなじ名（な）を呼ぶ たましいの糸<br>
+      <span class="chant-phrase">
+        「いちばん大切なもの、わけてね」<br>
+        五つの糸を縫い合わせ、約束の日まで待つがよい。
+      </span>
+    </div>
+
+    <p>
+      ※なお、この文献の末尾には「裏の奥義」とされる一節が存在したらしいが、発見された写本では黒く塗りつぶされており、通常の手段では判読不能となっている。
+    </p>
+
+    <!-- 隠しギミック発動時に出現する決定的な伏線 -->
+    <section class="secret-revelation" id="secret-revelation">
+      <div class="secret-heading">【解読済・裏文書】第六の糸：魂の点火と代償</div>
+      <p>
+        五つの器を縫い合わせただけでは、人形はただの空箱に過ぎず、約束の日が過ぎても死者が目を覚ますことはない。なぜなら、この儀式には術者自身にも伏せられた<strong>「最後の工程」</strong>が存在するためである。
+      </p>
+      <div class="secret-highlight">
+        術者が『儀式は失敗した』と絶望して自ら命を絶ったとき、最後の仕上げ（親の執念の移し替え）が完全に成就する。
+      </div>
+      <p>
+        術者の絶命と同時に、縫い合わされた五つの断片はひとつの肉体へと融合し、蘇生は密かに完了する。
+      </p>
+      <p>
+        ただし、蘇った者は<strong>生前の記憶をすべて失ったまま、本来の年齢を重ねた人間の姿となって現世に紛れ込む</strong>。自らが何者であるかも知らず、ただその「名」と「生を受けた日」の奥底に、かつての自分の痕跡（鏡合わせの印）だけを宿して――。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    ※当サイト内の資料・図像の無断転載を禁じます。／ 管理人：民俗学研究ノート
+  </footer>
+</div>
+
+<script>
+  let stitchCount = 0;
+  const emblem = document.getElementById('cult-emblem');
+  const dots = document.querySelectorAll('.knot-dot');
+  const statusEl = document.getElementById('stitch-status');
+  const secretSection = document.getElementById('secret-revelation');
+
+  emblem.addEventListener('click', () => {
+    if (stitchCount >= 5) return;
+
+    dots[stitchCount].classList.add('active');
+    stitchCount++;
+
+    if (stitchCount < 5) {
+      statusEl.textContent = `……糸を通した（${stitchCount} / 5）`;
+    } else {
+      statusEl.textContent = "……五つの糸が縫い合わされた。封印が解除されました。";
+      emblem.classList.add('awakened');
+      secretSection.classList.add('unlocked');
+      secretSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+</script>
+
+</body>
+</html>
