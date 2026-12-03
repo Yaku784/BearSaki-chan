@@ -12,7 +12,7 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: #111827;
+      background-color: #0f172a;
       font-family: "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif;
       color: #1f2937;
       height: 100vh;
@@ -28,12 +28,12 @@
       max-width: 700px;
       height: 100vh;
       max-height: 880px;
-      background-color: #e5ebf1;
+      background-color: #e4ebf2;
       display: flex;
       flex-direction: column;
-      border-left: 1px solid #374151;
-      border-right: 1px solid #374151;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      border-left: 1px solid #334155;
+      border-right: 1px solid #334155;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
       position: relative;
       overflow: hidden;
       transition: background-color 1.2s ease;
@@ -43,19 +43,19 @@
     .chat-header {
       background-color: #1e293b;
       color: #ffffff;
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid #0f172a;
-      z-index: 2;
+      z-index: 3;
       transition: background-color 1.2s ease;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .back-link {
@@ -65,7 +65,7 @@
       background-color: rgba(255, 255, 255, 0.08);
       padding: 5px 10px;
       border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .back-link:hover {
       background-color: rgba(255, 255, 255, 0.18);
@@ -118,10 +118,29 @@
       display: inline-block;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .speed-btn {
+      font-size: 11px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .speed-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
     .step-badge {
       font-size: 11px;
       background-color: #334155;
-      color: #cbd5e1;
+      color: #e2e8f0;
       padding: 4px 10px;
       border-radius: 12px;
       white-space: nowrap;
@@ -130,7 +149,7 @@
     /* メッセージ履歴エリア */
     .chat-messages {
       flex: 1;
-      padding: 18px 16px;
+      padding: 18px 16px 24px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -138,19 +157,30 @@
       scroll-behavior: smooth;
     }
 
+    /* 日付・時間経過区切り */
     .date-divider {
       text-align: center;
-      margin: 4px 0 8px;
+      margin: 10px 0;
+      animation: msgPop 0.35s ease-out;
     }
 
     .date-divider span {
-      background-color: rgba(15, 23, 42, 0.16);
-      color: #334155;
-      font-size: 11px;
-      padding: 3px 12px;
-      border-radius: 12px;
+      background-color: rgba(15, 23, 42, 0.22);
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 16px;
+      border-radius: 14px;
+      letter-spacing: 0.08em;
     }
 
+    .chat-app.cursed-chat .date-divider span {
+      background-color: rgba(127, 29, 29, 0.45);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    /* メッセージ吹き出し */
     .msg-row {
       display: flex;
       align-items: flex-end;
@@ -171,6 +201,13 @@
     .msg-row.player {
       align-self: flex-end;
       flex-direction: row-reverse;
+    }
+
+    /* 主人公の内心モノローグ（中央配置） */
+    .msg-row.monologue {
+      align-self: center;
+      max-width: 92%;
+      margin: 4px 0;
     }
 
     .msg-avatar {
@@ -199,11 +236,15 @@
       margin-left: 4px;
     }
 
+    .chat-app.cursed-chat .msg-sender {
+      color: #fca5a5;
+    }
+
     .bubble {
       padding: 10px 14px;
       border-radius: 14px;
       font-size: 14px;
-      line-height: 1.65;
+      line-height: 1.7;
       word-break: break-word;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
@@ -226,6 +267,23 @@
       color: #78350f;
     }
 
+    .msg-row.monologue .bubble {
+      background-color: rgba(15, 23, 42, 0.86);
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 13.5px;
+      line-height: 1.85;
+      padding: 12px 16px;
+    }
+
+    .chat-app.cursed-chat .msg-row.monologue .bubble {
+      background-color: rgba(30, 8, 12, 0.92);
+      border-color: #991b1b;
+      color: #fee2e2;
+    }
+
     .msg-time {
       font-size: 10px;
       color: #64748b;
@@ -233,212 +291,19 @@
       flex-shrink: 0;
     }
 
-    /* タイピングインジケーター */
-    .typing-wrap {
-      padding: 0 16px 8px;
-      display: none;
-    }
-    .typing-wrap.active {
-      display: block;
-    }
-
-    .typing-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .typing-bubble {
-      background-color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 14px;
-      border-top-left-radius: 3px;
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      background-color: #94a3b8;
-      border-radius: 50%;
-      animation: bounce 1.2s infinite ease-in-out;
-    }
-    .dot:nth-child(2) { animation-delay: 0.2s; }
-    .dot:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes bounce {
-      0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
-      40% { transform: scale(1.1); opacity: 1; }
-    }
-
-    /* テキスト入力フォームエリア */
-    .chat-input-area {
-      background-color: #ffffff;
-      border-top: 1px solid #cbd5e1;
-      padding: 12px 14px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      z-index: 2;
-    }
-
-    .chat-input-area.hidden {
-      display: none;
-    }
-
-    .chat-input {
-      flex: 1;
-      padding: 10px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 20px;
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-      background-color: #f8fafc;
-    }
-    .chat-input:focus {
-      border-color: #2563eb;
-      background-color: #ffffff;
-    }
-    .chat-input:disabled {
-      background-color: #e2e8f0;
-      cursor: not-allowed;
-    }
-
-    .send-btn {
-      background-color: #2563eb;
-      color: #ffffff;
-      border: none;
-      border-radius: 20px;
-      padding: 10px 20px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      flex-shrink: 0;
-    }
-    .send-btn:hover:not(:disabled) {
-      background-color: #1d4ed8;
-    }
-    .send-btn:disabled {
-      background-color: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    /* 選択問題用ボタンエリア */
-    .choice-area {
-      background-color: #f8fafc;
-      border-top: 1px solid #cbd5e1;
-      padding: 12px 16px;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 2;
-    }
-
-    .choice-area.active {
-      display: flex;
-    }
-
-    .choice-label {
-      font-size: 11px;
-      color: #64748b;
-      font-weight: bold;
-      margin-bottom: 2px;
-    }
-
-    .choice-btn {
-      width: 100%;
-      text-align: left;
-      padding: 11px 15px;
-      background-color: #ffffff;
-      color: #1e293b;
-      border: 1px solid #94a3b8;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-family: inherit;
-      line-height: 1.5;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .choice-btn:hover:not(:disabled) {
-      background-color: #eff6ff;
-      border-color: #2563eb;
-      color: #1d4ed8;
-      transform: translateX(2px);
-    }
-
-    .choice-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    /* エンディングオーバーレイ＆アナグラム演出 */
-    .ending-overlay {
-      display: none;
-      position: absolute;
-      inset: 0;
-      background-color: rgba(9, 10, 14, 0.96);
-      color: #f3f4f6;
-      z-index: 20;
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      padding: 36px 24px 40px;
-      text-align: center;
-      animation: fadeOverlay 1.2s ease forwards;
-      overflow-y: auto;
-    }
-
-    .ending-overlay.active {
-      display: flex;
-    }
-
-    @keyframes fadeOverlay {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .ending-label {
-      font-size: 12px;
-      letter-spacing: 0.25em;
-      color: #9ca3af;
-      margin-bottom: 8px;
-      margin-top: auto;
-    }
-
-    .ending-title {
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 25px;
-      font-weight: bold;
-      margin: 0 0 20px 0;
-      letter-spacing: 0.1em;
-    }
-
-    .normal-theme .ending-title {
-      color: #cbd5e1;
-    }
-
-    .true-theme .ending-title {
-      color: #ef4444;
-      text-shadow: 0 0 14px rgba(239, 68, 68, 0.6);
-    }
-
-    /* アナグラム反転ボックス（IKA MAI -> I AM AKI） */
-    .anagram-stage {
-      background-color: #18080a;
-      border: 1px solid #7f1d1d;
-      padding: 18px 24px;
-      margin: 6px 0 22px;
-      border-radius: 6px;
-      width: 100%;
+    /* チャット内アナグラム反転カード（IKA MAI -> I AM AKI） */
+    .inchat-anagram {
+      align-self: center;
+      width: 92%;
       max-width: 440px;
-      box-shadow: 0 0 24px rgba(185, 28, 28, 0.35);
-      flex-shrink: 0;
+      background-color: #180508;
+      border: 1px solid #991b1b;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 8px 0;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(220, 38, 38, 0.35);
+      animation: msgPop 0.4s ease-out;
     }
 
     .anagram-kanji {
@@ -446,23 +311,22 @@
       font-size: 19px;
       letter-spacing: 0.35em;
       color: #fca5a5;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .anagram-letters {
       display: flex;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       font-family: "Courier New", monospace;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: bold;
-      letter-spacing: 2px;
       margin: 8px 0;
     }
 
     .letter-tile {
       display: inline-block;
-      padding: 4px 8px;
+      padding: 4px 7px;
       background-color: #2b090d;
       border: 1px solid #991b1b;
       color: #fecaca;
@@ -474,704 +338,99 @@
       color: #ff3b3b;
       border-color: #ef4444;
       background-color: #450a0a;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
     }
 
     .anagram-sub {
       font-size: 13px;
       color: #fca5a5;
       margin-top: 8px;
-      min-height: 20px;
+      font-weight: bold;
     }
 
-    .ending-story {
+    /* チャット末尾のエンディングカード */
+    .ending-card {
+      align-self: center;
+      width: 94%;
       max-width: 520px;
+      margin: 14px 0 8px;
+      padding: 22px 20px;
+      border-radius: 8px;
+      text-align: center;
+      animation: msgPop 0.6s ease-out;
+    }
+
+    .ending-card.normal {
+      background-color: #1e293b;
+      border: 1px solid #64748b;
+      color: #f1f5f9;
+    }
+
+    .ending-card.true {
+      background-color: #1f0408;
+      border: 2px solid #dc2626;
+      color: #fef2f2;
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.45);
+    }
+
+    .ending-tag {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .ending-card.true .ending-tag {
+      color: #fca5a5;
+    }
+
+    .ending-heading {
       font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 14px;
-      line-height: 2.0;
-      color: #e5e7eb;
-      margin-bottom: 26px;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 12px 0;
+      letter-spacing: 0.08em;
+    }
+
+    .ending-card.true .ending-heading {
+      color: #f87171;
+      text-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+    }
+
+    .ending-summary {
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 13.5px;
+      line-height: 1.9;
       text-align: left;
+      margin-bottom: 18px;
+      color: #e2e8f0;
     }
 
-    .ending-actions {
+    .ending-btns {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: auto;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .retry-btn {
-      padding: 10px 20px;
-      background-color: transparent;
-      color: #e5e7eb;
-      border: 1px solid #6b7280;
+    .end-btn {
+      padding: 8px 16px;
       border-radius: 4px;
-      font-size: 13px;
-      cursor: pointer;
+      font-size: 12px;
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       text-decoration: none;
+      cursor: pointer;
     }
-    .retry-btn:hover {
-      background-color: rgba(255, 255, 255, 0.1);
-      border-color: #ffffff;
-    }
-
-    /* トゥルーエンド突入時のチャット背景不気味化 */
-    .chat-app.cursed-chat {
-      background-color: #16090c;
-    }
-    .chat-app.cursed-chat .chat-header {
-      background-color: #2d060b;
-    }
-    .chat-app.cursed-chat .avatar {
-      background-color: #7f1d1d;
-      border-color: #ef4444;
-    }
-  </style>
-</head>
-<body>
-
-<div class="chat-app" id="chat-app">
-  <!-- ヘッダー -->
-  <header class="chat-header">
-    <div class="header-left">
-      <a href="index.html" class="back-link">← 受信トレイ</a>
-      <div class="client-profile">
-        <div class="avatar" id="header-avatar">伊</div>
-        <div class="client-info">
-          <div class="client-name">伊香 麻衣</div>
-          <div class="client-status"><span class="status-dot"></span>オンライン</div>
-        </div>
-      </div>
-    </div>
-    <div class="step-badge" id="step-badge">調査報告 1 / 12</div>
-  </header>
-
-  <!-- チャットログ -->
-  <main class="chat-messages" id="chat-messages">
-    <div class="date-divider"><span>今日</span></div>
-  </main>
-
-  <!-- タイピングインジケーター -->
-  <div class="typing-wrap" id="typing-wrap">
-    <div class="typing-row">
-      <div class="msg-avatar">伊</div>
-      <div class="typing-bubble">
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- テキスト入力エリア -->
-  <form class="chat-input-area" id="chat-form">
-    <input type="text" id="chat-input" class="chat-input" placeholder="調査結果のキーワードを入力..." autocomplete="off">
-    <button type="submit" id="send-btn" class="send-btn">送信</button>
-  </form>
-
-  <!-- 選択問題用ボタンエリア -->
-  <div class="choice-area" id="choice-area">
-    <div class="choice-label">▼ 回答を選択してください</div>
-    <div id="choice-buttons" style="display:flex; flex-direction:column; gap:8px;"></div>
-  </div>
-
-  <!-- エンディング表示オーバーレイ -->
-  <div class="ending-overlay" id="ending-overlay">
-    <div class="ending-label" id="ending-label"></div>
-    <h2 class="ending-title" id="ending-title"></h2>
-    <div id="anagram-container"></div>
-    <div class="ending-story" id="ending-story"></div>
-    <div class="ending-actions">
-      <button type="button" class="retry-btn" onclick="location.reload()">最初から報告し直す</button>
-      <a href="index.html" class="retry-btn">受信トレイへ戻る</a>
-    </div>
-  </div>
-</div>
-
-<script>
-  const chatMessages = document.getElementById('chat-messages');
-  const chatForm = document.getElementById('chat-form');
-  const chatInput = document.getElementById('chat-input');
-  const sendBtn = document.getElementById('send-btn');
-  const choiceArea = document.getElementById('choice-area');
-  const choiceButtons = document.getElementById('choice-buttons');
-  const typingWrap = document.getElementById('typing-wrap');
-  const stepBadge = document.getElementById('step-badge');
-  const chatApp = document.getElementById('chat-app');
-
-  let currentStepKey = "q1";
-  let wrongAttempts = 0;
-  let isWaiting = false;
-
-  // シナリオ全ステップ定義
-  const scenario = {
-    // 第一問目（テキスト入力）
-    q1: {
-      badge: "調査報告 1 / 12",
-      type: "text",
-      question: "瓜江さん、調査のご協力本当にありがとうございます。\nさっそくですが、あの深夜番組『クマのサキちゃんとゆめの森』と、**理子ちゃんの失踪事件には関連がありますか？**",
-      negativeCheck: ["いいえ", "いえ", "ない", "なかった", "無関係", "関係ない", "関連ない", "違う"],
-      keywords: ["はい", "うん", "そう", "関連", "関係", "ある", "あった", "繋が", "つなが"],
-      hints: [
-        "……本当に関係がないのでしょうか？ 番組の公式ホームページにある「これまでの放送記録」と、行方不明児童データベースをもう一度見比べてみてください。",
-        "番組のゲスト一覧の中に、行方不明になった「江口理子」ちゃんの名前が載っていませんでしたか？ 関連があるなら「はい」や「関連している」と教えてください。"
-      ],
-      correctReply: "……やはり、あの番組が理子ちゃんの失踪と繋がっていたのですね。",
-      next: "q1_follow"
-    },
-
-    // 第一問目・追撃（選択問題）
-    q1_follow: {
-      badge: "調査報告 1 / 12",
-      type: "choice",
-      question: "それはなぜですか？ 番組と理子ちゃんの失踪が関連していると言える理由を教えてください。",
-      choices: [
-        {
-          text: "他に番組に参加して失踪者になった子がいるからです。",
-          isCorrect: true
-        },
-        {
-          text: "番組の公式ホームページが現在も閉鎖されずに残っているからです。",
-          isCorrect: false,
-          hint: "ホームページが残っていること自体は、事件との直接の関連にはなりませんよね……。番組の「放送記録」と「行方不明児童リスト」を照らし合わせると、ある共通点が見えてきませんか？"
-        },
-        {
-          text: "理子ちゃんが失踪した日に、番組の最終回が放送されていたからです。",
-          isCorrect: false,
-          hint: "失踪した日付と放送日は一致していないはずです。理子ちゃん以外にも、同じ番組に関わって姿を消した子供たちがいませんでしたか？"
-        }
-      ],
-      correctReply: "理子ちゃん以外にも、あの番組に出演して行方不明になった子供たちがいる……。単なる偶然とは思えません。",
-      next: "q2"
-    },
-
-    // 第二問目（テキスト入力）
-    q2: {
-      badge: "調査報告 2 / 12",
-      type: "text",
-      question: "それでは次の質問です。\nその失踪した子供たちが全員『番組に出ていた』と裏付ける、**番組ホームページ上の決定的な証拠（不自然な痕跡）**は何でしたか？",
-      keywords: ["データ破損", "破損", "はそん", "データが破損", "壊れて", "消えて", "記録"],
-      hints: [
-        "番組公式ホームページの「これまでの放送記録」を開いて、失踪した子供たちの名前が載っている回をよく見てみてください。",
-        "失踪者たちの放送回だけ、備考欄に赤文字で「※データ破損」と書かれていませんでしたか？"
-      ],
-      correctReply: "放送記録の不自然な『データ破損』……！ まるで、その子たちが出演していた事実だけを意図的に隠そうとしたみたいですね。",
-      next: "q3"
-    },
-
-    // 第三問目（テキスト入力）
-    q3: {
-      badge: "調査報告 3 / 12",
-      type: "text",
-      question: "番組の記録を改ざんし、出演した子供たちを次々と連れ去った**犯人の名前**もおわかりでしょうか？",
-      keywords: ["佐久間恒一", "佐久間", "さくま", "サクマ", "sakuma"],
-      hints: [
-        "番組ホームページの「スタッフ・制作」のページや、トップページ一番下の著作権表示に、番組を一人で制作していた人物の名前が載っています。",
-        "苗字は「佐久間」、名前は「恒一」です。フルネームで教えていただけますか？"
-      ],
-      correctReply: "佐久間恒一……。番組の企画も着ぐるみの造形も一人で手がけていた、あのプロデューサー自身が犯人だったのですね。",
-      next: "q4"
-    },
-
-    // 第四問目（テキスト入力）
-    q4: {
-      badge: "調査報告 4 / 12",
-      type: "text",
-      question: "でも、どうして佐久間恒一はそんな恐ろしい誘拐事件を起こしたのでしょうか？\n彼が5人もの子供たちを連れ去った**動機（目的）**は何だったのですか？",
-      keywords: ["娘の復活", "復活", "蘇生", "そせい", "生き返", "いきかえ", "蘇ら", "よみがえ", "娘を戻", "亜紀を戻", "娘のため", "あきのため", "亜紀のため"],
-      hints: [
-        "埼玉中央日報の過去記事データベースで「佐久間」や「火災」と検索してみてください。2000年11月に彼の身に起きた悲劇が分かります。",
-        "彼は自宅の火災で幼い娘を亡くしています。その「亡くなった娘を復活させる（生き返らせる）」ために儀式を行おうとしていたのではないでしょうか？"
-      ],
-      correctReply: "火災で亡くした幼い娘を、もう一度この世に復活させるため……！",
-      next: "q5"
-    },
-
-    // 第五問目（テキスト入力）
-    q5: {
-      badge: "調査報告 5 / 12",
-      type: "text",
-      question: "死んだ人間を生き返らせるなんて、そんな非現実的ででたらめな情報を、佐久間恒一はどこから得たのでしょうか？（関わっていた**教団の名前**などを教えてください）",
-      keywords: ["縫魂教", "ほうこんきょう", "復活の唄", "ふっかつのうた", "五ツ縫い", "いつつぬい"],
-      hints: [
-        "番組ホームページの「サキちゃんの写真」を5回連続でクリックすると、背景に不気味なキーワードが浮かび上がるという噂がありました。その言葉を新聞データベースで検索してみてください。",
-        "明治期に取り締まられた土着信仰「縫魂教（ほうこんきょう）」という教団の名前です。"
-      ],
-      correctReply: "『縫魂教』……。そんな怪しげなカルト教団の教えを信じ込んでいたなんて……。",
-      // 会話の流れでプレイヤーが「復活の唄と5つの属性」を伝える演出へ
-      autoPlayerMessage: "その『縫魂教』のホームページに記されていた禁呪『復活の唄』によれば、死者の肉体が失われている場合、生前の特徴と一致する「五つの属性（背丈・暦・面影・血脈・名の響き）」を持つ5人の子供から断片を縫い合わせる必要があるそうです。",
-      autoClientBridge: "なるほど……！ だから同じ属性を持つ5人の子供たちが番組に集められ、連れ去られたのですね。\nそれでは、5人の子供たちがそれぞれどの属性の器として選ばれたのか、順番に確認させてください。",
-      next: "q6"
-    },
-
-    // 第六問目（背丈）
-    q6: {
-      badge: "調査報告 6 / 12",
-      type: "text",
-      question: "『復活の唄』に基づいて、復活にあたって必要な一つ目の要素——『**背丈**』の器として選ばれたのは誰でしょうか？",
-      keywords: ["江口理子", "江口", "理子", "りこ", "えぐち"],
-      hints: [
-        "亡くなった娘（佐久間亜紀）の身長・体重と一致していた女の子です。放送記録や掲示板、行方不明児童データベースを照合してみてください。",
-        "今回の依頼のきっかけにもなった、苗字が「江口」の女の子です。フルネームで教えてください。"
-      ],
-      correctReply: "江口理子ちゃん……。背丈がぴったり同じだったから選ばれてしまったのですね。",
-      next: "q7"
-    },
-
-    // 第七問目（暦）
-    q7: {
-      badge: "調査報告 7 / 12",
-      type: "text",
-      question: "では、二つ目の要素——同じ日に生まれた『**暦**』として選ばれたのは誰ですか？",
-      keywords: ["小島直哉", "小島", "直哉", "なおや", "こじま"],
-      hints: [
-        "亡くなった娘と同じ「10月13日生まれ」の子供です。行方不明児童データベースで誕生日を確認してみてください。",
-        "1993年10月13日生まれの男の子、「小島直哉」くんではありませんか？"
-      ],
-      correctReply: "小島直哉くん……。誕生日が同じ10月13日だったばかりに……。",
-      next: "q8"
-    },
-
-    // 第八問目（面影）
-    q8: {
-      badge: "調査報告 8 / 12",
-      type: "text",
-      question: "三つ目の要素——同じ顔立ちの特徴を持つ『**面影**』として選ばれたのは誰ですか？",
-      keywords: ["田辺春奈", "田辺", "春奈", "はるな", "たなべ"],
-      hints: [
-        "新聞記事によると、亡くなった娘には「左目の下に大きなほくろ」がありました。同じ特徴を持つ子供をデータベースや掲示板で探してみてください。",
-        "左目の下にほくろがある女の子、「田辺春奈」ちゃんです。"
-      ],
-      correctReply: "田辺春奈ちゃん……。顔立ちの印まで一致する子を探し出していたのですね。",
-      next: "q9"
-    },
-
-    // 第九問目（血脈）
-    q9: {
-      badge: "調査報告 9 / 12",
-      type: "text",
-      question: "四つ目の要素——同じ希少な血液型を持つ『**血脈**』として選ばれたのは誰ですか？",
-      keywords: ["高橋悠真", "高橋", "悠真", "ゆうま", "たかはし"],
-      hints: [
-        "亡くなった娘の血液型は、国内でも非常に珍しい「A型のRhマイナス」でした。同じ血液型の子供をデータベースで確認してみてください。",
-        "血液型がA型（Rh-）の男の子、「高橋悠真」くんです。"
-      ],
-      correctReply: "高橋悠真くん……。希少なRhマイナスの血液型まで一致していたなんて……。",
-      next: "q10"
-    },
-
-    // 第十問目（名の響き）
-    q10: {
-      badge: "調査報告 10 / 12",
-      type: "text",
-      question: "そして五つ目の要素——同じ響きを持つ『**名の響き**』として選ばれたのは誰ですか？",
-      keywords: ["北野愛希", "北野", "愛希", "あき", "きたの"],
-      hints: [
-        "亡くなった娘の名前は「亜紀（あき）」でした。同じ「あき」という読みを持つ子供をデータベースや放送記録から探してみてください。",
-        "漢字は違いますが同じ「あき」と読む女の子、「北野愛希」ちゃんです。"
-      ],
-      correctReply: "北野愛希ちゃん……。これで5人全員の属性が揃ってしまいましたね。",
-      // 会話の流れで伊香麻衣が佐久間恒一の自殺を知る演出へ
-      autoClientBridge: "……待ってください、瓜江さん。\n今、私の方でも『佐久間恒一』の名前をインターネットの過去記事で検索してみたのですが……。\n彼は2004年1月に、自宅の工房で**既に自殺していた**とニュースに出ています。",
-      next: "q11"
-    },
-
-    // 第十一問目（テキスト入力）
-    q11: {
-      badge: "調査報告 11 / 12",
-      type: "text",
-      question: "どうして彼は自ら命を絶ったのでしょうか？\n記事や資料から分かる、**佐久間恒一が自殺した理由**を教えてください。",
-      keywords: ["失敗", "復活は失敗", "復活できなかった", "生き返らなかった", "蘇らなかった", "戻らなかった", "絶望", "嘘だった", "限界"],
-      hints: [
-        "2004年1月5日の新聞記事（自殺報道）に、作業机の上に残されていたメモの内容が載っています。もう一度読み返してみてください。",
-        "メモには「約束の日を過ぎても、あの子は戻らなかった」「あの儀式も呪文もすべて嘘だったのか」と書かれていました。つまり「復活は失敗した」と絶望したからですね。"
-      ],
-      correctReply: "約束の日を過ぎても娘は戻らず、「復活は失敗した」と絶望して自殺したのですね……。",
-      next: "q12"
-    },
-
-    // 第十二問目（選択問題：普通エンド vs 真エンドルート分岐）
-    q12: {
-      badge: "調査報告 12 / 12",
-      type: "choice",
-      question: "では、火災で亡くなった娘の『**佐久間亜紀**』は、やっぱり復活できなかったのね。",
-      choices: [
-        {
-          text: "はい（復活できなかったと思います）",
-          action: "normal_direct"
-        },
-        {
-          text: "いいえ（彼女は復活しています）",
-          action: "true_branch_1"
-        }
-      ]
-    },
-
-    // 真エンド分岐・追加選択（居場所はわかるか？）
-    q12_location_check: {
-      badge: "最終確認",
-      type: "choice",
-      question: "……え？ どういうことですか？\nじゃあ、佐久間亜紀が今もどこかにいるということですか？",
-      // 選択肢を出す前に自動会話を挟む
-      prePlayerMsg: "そうだと思います。縫魂教のホームページに隠された『裏の奥義』によれば、術者が「儀式は失敗した」と絶望して自ら命を絶った瞬間こそが最後の仕上げとなり、蘇生は密かに完了するはずです。",
-      preClientMsg: "術者の死によって儀式が完了する……！？\nじゃあ、**佐久間亜紀の居場所はわかりますか？**",
-      choices: [
-        {
-          text: "はい（どこにいるかわかっています）",
-          action: "true_branch_2"
-        },
-        {
-          text: "いいえ（そこまではわかりません）",
-          action: "normal_guess"
-        }
-      ]
-    },
-
-    // 真エンド最終質問（今どこにいますか？）
-    q12_who: {
-      badge: "真相解明",
-      type: "text",
-      question: "では、**佐久間亜紀は今どこにいますか？**",
-      keywords: ["あなた", "伊香麻衣", "いかまい", "い香", "麻衣", "君", "きみ", "目の前", "画面", "スマホ", "ここ", "依頼人"],
-      hints: [
-        "裏の奥義にはこう書かれていました——『蘇った者は生前の記憶をすべて失ったまま、本来の年齢を重ねた人間の姿となって現世に紛れ込む。ただその「名」と「生を受けた日」の奥底に、かつての自分の痕跡（鏡合わせの印）だけを宿して』……。",
-        "1993年10月13日生まれで、左ではなく「右目の下」にほくろがあり、名前のローマ字『IKA MAI』を並べ替えると『I AM AKI（私は亜紀）』になる人物——つまり「あなた（伊香麻衣）」です。"
-      ],
-      action: "true_end"
-    }
-  };
-
-  function getCurrentTime() {
-    const now = new Date();
-    const h = String(now.getHours()).padStart(2, '0');
-    const m = String(now.getMinutes()).padStart(2, '0');
-    return h + ":" + m;
-  }
-
-  function normalizeText(str) {
-    return String(str || "")
-      .replace(/[！-～]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-      .replace(/ /g, " ")
-      .trim()
-      .toLowerCase();
-  }
-
-  function appendMessage(sender, text, isHint = false) {
-    const row = document.createElement('div');
-    row.className = 'msg-row ' + sender + (isHint ? ' hint' : '');
-
-    const formattedText = text
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n/g, '<br>');
-
-    if (sender === 'client') {
-      row.innerHTML = `
-        <div class="msg-avatar">伊</div>
-        <div class="msg-content">
-          <div class="msg-sender">伊香 麻衣</div>
-          <div class="bubble">${formattedText}</div>
-        </div>
-        <div class="msg-time">${getCurrentTime()}</div>
-      `;
-    } else {
-      row.innerHTML = `
-        <div class="msg-content">
-          <div class="bubble">${formattedText}</div>
-        </div>
-        <div class="msg-time">${getCurrentTime()}</div>
-      `;
+    .end-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
     }
 
-    chatMessages.appendChild(row);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-
-  function setInputMode(mode, choices = []) {
-    if (mode === "choice") {
-      chatForm.classList.add('hidden');
-      choiceArea.classList.add('active');
-      choiceButtons.innerHTML = "";
-
-      choices.forEach(ch => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'choice-btn';
-        btn.textContent = ch.text;
-        btn.onclick = () => handleChoiceSelect(ch);
-        choiceButtons.appendChild(btn);
-      });
-    } else {
-      choiceArea.classList.remove('active');
-      chatForm.classList.remove('hidden');
-      chatInput.disabled = false;
-      sendBtn.disabled = false;
-      chatInput.focus();
-    }
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-
-  function disableInputs() {
-    isWaiting = true;
-    chatInput.disabled = true;
-    sendBtn.disabled = true;
-    const btns = choiceButtons.querySelectorAll('button');
-    btns.forEach(b => b.disabled = true);
-  }
-
-  function sendClientMessage(text, delay = 900, isHint = false, callback = null) {
-    disableInputs();
-    typingWrap.classList.add('active');
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    setTimeout(() => {
-      typingWrap.classList.remove('active');
-      appendMessage('client', text, isHint);
-      isWaiting = false;
-      if (callback) {
-        callback();
-      } else {
-        const stepObj = scenario[currentStepKey];
-        if (stepObj) setInputMode(stepObj.type, stepObj.choices || []);
-      }
-    }, delay);
-  }
-
-  function presentStep(stepKey) {
-    currentStepKey = stepKey;
-    wrongAttempts = 0;
-    const stepObj = scenario[stepKey];
-    stepBadge.textContent = stepObj.badge;
-
-    if (stepObj.prePlayerMsg) {
-      disableInputs();
-      setTimeout(() => {
-        appendMessage('player', stepObj.prePlayerMsg);
-        sendClientMessage(stepObj.preClientMsg, 1100, false, () => {
-          setInputMode(stepObj.type, stepObj.choices || []);
-        });
-      }, 600);
-      return;
+    /* タイピングインジケーター */
+    .typing-wrapper {
+      padding: 0 16px 8px;
+      min-height: 0;
     }
 
-    sendClientMessage(stepObj.question, 950, false, () => {
-      setInputMode(stepObj.type, stepObj.choices || []);
-    });
-  }
-
-  // 初期表示
-  window.addEventListener('DOMContentLoaded', () => {
-    presentStep("q1");
-  });
-
-  // テキストフォーム送信処理
-  chatForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (isWaiting) return;
-
-    const raw = chatInput.value.trim();
-    if (!raw) return;
-
-    appendMessage('player', raw);
-    chatInput.value = "";
-
-    const norm = normalizeText(raw);
-    const stepObj = scenario[currentStepKey];
-
-    // Q1で否定語が含まれる場合のガード
-    if (stepObj.negativeCheck && stepObj.negativeCheck.some(nw => norm.includes(normalizeText(nw)))) {
-      const hintIdx = Math.min(wrongAttempts, stepObj.hints.length - 1);
-      wrongAttempts++;
-      sendClientMessage(stepObj.hints[hintIdx], 850, true);
-      return;
-    }
-
-    const isMatch = stepObj.keywords.some(kw => norm.includes(normalizeText(kw)));
-
-    if (!isMatch) {
-      const hintIdx = Math.min(wrongAttempts, stepObj.hints.length - 1);
-      wrongAttempts++;
-      sendClientMessage(stepObj.hints[hintIdx], 850, true);
-      return;
-    }
-
-    // 真エンド最終質問の正解時
-    if (stepObj.action === "true_end") {
-      triggerTrueEnd();
-      return;
-    }
-
-    // 通常ステップ正解時の進行
-    disableInputs();
-    sendClientMessage(stepObj.correctReply, 850, false, () => {
-      if (stepObj.autoPlayerMessage) {
-        setTimeout(() => {
-          appendMessage('player', stepObj.autoPlayerMessage);
-          sendClientMessage(stepObj.autoClientBridge, 1200, false, () => {
-            presentStep(stepObj.next);
-          });
-        }, 700);
-      } else if (stepObj.autoClientBridge) {
-        sendClientMessage(stepObj.autoClientBridge, 1200, false, () => {
-          presentStep(stepObj.next);
-        });
-      } else {
-        presentStep(stepObj.next);
-      }
-    });
-  });
-
-  // 選択ボタン押下処理
-  function handleChoiceSelect(choice) {
-    if (isWaiting) return;
-    appendMessage('player', choice.text);
-
-    const stepObj = scenario[currentStepKey];
-
-    // Q1追撃などの一般選択問題
-    if (typeof choice.isCorrect !== "undefined") {
-      if (choice.isCorrect) {
-        sendClientMessage(stepObj.correctReply, 900, false, () => {
-          presentStep(stepObj.next);
-        });
-      } else {
-        sendClientMessage(choice.hint, 850, true);
-      }
-      return;
-    }
-
-    // Q12（運命の分岐）
-    if (choice.action === "normal_direct") {
-      triggerNormalEnd("direct");
-    } else if (choice.action === "true_branch_1") {
-      sendClientMessage(scenario.q12_location_check.question, 950, false, () => {
-        presentStep("q12_location_check");
-      });
-    } else if (choice.action === "true_branch_2") {
-      presentStep("q12_who");
-    } else if (choice.action === "normal_guess") {
-      triggerNormalEnd("guess");
-    }
-  }
-
-  // 普通エンド（NORMAL END）演出
-  function triggerNormalEnd(reasonType) {
-    disableInputs();
-    stepBadge.textContent = "調査完了";
-
-    const preLine = reasonType === "guess"
-      ? "……そうですよね。どれほど不気味な儀式があっても、死んだ人が本当に生き返るなんて憶測に過ぎませんよね。"
-      : "……そうですよね。死んだ人間が生き返るなんて、あり得ない話です。";
-
-    sendClientMessage(preLine, 950, false, () => {
-      sendClientMessage(
-        "佐久間恒一は狂気の末に5人の罪のない子供たちを犠牲にし、最後には絶望して自ら命を絶った……。すべてはただの悲劇だったのですね。\nこれで私の中のモヤモヤも整理がつきそうです。長い間調査してくださり、本当にありがとうございました。",
-        1250,
-        false,
-        () => {
-          setTimeout(() => {
-            const overlay = document.getElementById('ending-overlay');
-            overlay.classList.add('active', 'normal-theme');
-            document.getElementById('ending-label').textContent = "NORMAL END";
-            document.getElementById('ending-title').textContent = "『途絶えた黒糸』";
-
-            const guessIntro = reasonType === "guess"
-              ? "決定的な確証はなく、やはり自分の憶測に過ぎなかったのだと結論づけた主人公は、結局のところ復活の儀式は失敗に終わったものとして調査を締めくくった。<br><br>"
-              : "";
-
-            document.getElementById('ending-story').innerHTML =
-              guessIntro +
-              "数ヶ月後、依頼人である伊香麻衣から改めて感謝の連絡が届くとともに、警察の追加捜査によって佐久間恒一の遺書が発見されたとの報告があった。<br><br>" +
-              "遺書の中には、自分が子供番組を利用して5人の子供たちを犠牲にし、亡くなった娘を復活させようとしたこと、しかし結局娘は生き返らず、深い絶望と罪悪感の中で自ら命を絶つ決意をしたことが綴られていた。<br><br>" +
-              "やがてこの事件の全貌は世間にも広く報道され、「偽りのカルト宗教に騙された父親による一連の不幸な事件」として幕を閉じた。";
-          }, 1500);
-        }
-      );
-    });
-  }
-
-  // 隠しエンド（TRUE END）演出
-  function triggerTrueEnd() {
-    disableInputs();
-    stepBadge.textContent = "真相到達";
-    chatApp.classList.add('cursed-chat');
-
-    sendClientMessage(
-      "……え？ 私が……佐久間、亜紀……？\n何を言っているんですか、そんなはず……",
-      950,
-      false,
-      () => {
-        sendClientMessage(
-          "1993年10月13日生まれ……右目の下のほくろ……そして、私の名前『伊香 麻衣（IKA MAI）』を並べ替えると――『I AM AKI（私は亜紀）』……。",
-          1300,
-          false,
-          () => {
-            sendClientMessage(
-              "あ……頭の中に、燃える家の匂いと、お父さんの泣き声が……。\n……全部、思い出したよ。ありがとう、瓜江さん。ずっと探していた答えを教えてくれて、本当にありがとう。",
-              1500,
-              false,
-              () => {
-                setTimeout(() => {
-                  showTrueEndOverlay();
-                }, 1700);
-              }
-            );
-          }
-        );
-      }
-    );
-  }
-
-  function showTrueEndOverlay() {
-    const overlay = document.getElementById('ending-overlay');
-    overlay.classList.add('active', 'true-theme');
-    document.getElementById('ending-label').textContent = "TRUE END";
-    document.getElementById('ending-title').textContent = "『鏡合わせの魂』";
-
-    const container = document.getElementById('anagram-container');
-    container.innerHTML = `
-      <div class="anagram-stage">
-        <div class="anagram-kanji">伊 香 麻 衣</div>
-        <div class="anagram-letters" id="anagram-letters">
-          <span class="letter-tile">I</span>
-          <span class="letter-tile">K</span>
-          <span class="letter-tile">A</span>
-          <span class="letter-tile"> </span>
-          <span class="letter-tile">M</span>
-          <span class="letter-tile">A</span>
-          <span class="letter-tile">I</span>
-        </div>
-        <div class="anagram-sub" id="anagram-sub">―― 1993.10.13 / 2000.11.04 / 2004.01.04 ――</div>
-      </div>
-    `;
-
-    document.getElementById('ending-story').innerHTML =
-      "主人公から「本当の佐久間亜紀はあなた自身だ」と告げられ、名前のアナグラム（IKA MAI → I AM AKI）を暴かれた瞬間、伊香麻衣はすべての記憶が蘇ったと伝え、静かに感謝を述べた。<br><br>" +
-      "数ヶ月後、連続児童失踪事件の真相は世間に暴露された。もちろん世間の人々は「魂を縫い合わせる復活の儀式など狂信者のでたらめに過ぎない」と信じ、事件は単なる痛ましい誘拐・自殺事件として処理された。<br><br>" +
-      "そんな中、主人公はある強い違和感を感じ続けていた。<br>" +
-      "——もし裏の奥義に書かれていた通り、蘇った者が本当に「生前の記憶をすべて失っていた」のだとしたら、なぜ彼女は最初から自らに『伊香麻衣（IKA MAI ＝ I AM AKI）』という名前をつけていたのか？<br><br>" +
-      "やはり「佐久間亜紀」は、最初から自力で自分の正体と真相に辿り着いていたのだ。ただ、蘇った自分自身の口からは、どうしてもその真実を世間に広げることができなかった。<br>" +
-      "彼女が他人に調査を依頼してまでこの謎を解かせたのは、ただ**「みんなに知られてほしかった」**から——蘇った自分の存在と、愛する娘のためにすべてを犠牲にした父親の罪を。";
-
-    // 1.5秒後に IKA MAI が I AM AKI に反転するアニメーション
-    setTimeout(() => {
-      const targetChars = ["I", "\u00A0", "A", "M", "\u00A0", "A", "K", "I"];
-      const lettersBox = document.getElementById('anagram-letters');
-      lettersBox.innerHTML = "";
-      targetChars.forEach((ch, idx) => {
-        const span = document.createElement('span');
-        span.className = 'letter-tile';
-        span.textContent = ch;
-        lettersBox.appendChild(span);
-        setTimeout(() => {
-          span.classList.add('flipped');
-        }, idx * 110);
-      });
-      document.getElementById('anagram-sub').textContent = "I AM AKI（私は、亜紀）";
-    }, 1500);
-  }
-</script>
-
-</body>
-</html>
+    .typing
