@@ -20,6 +20,7 @@
       font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
       font-size: 14px;
       line-height: 1.85;
+      position: relative;
       transition: background-color 0.9s ease, color 0.9s ease;
     }
 
@@ -31,13 +32,55 @@
       color: #b45309;
     }
 
+    /* 3分後に背景をじわじわ埋め尽くすホラー文字レイヤー */
+    #regret-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1.65;
+      letter-spacing: 0.12em;
+      word-break: break-all;
+      padding: 8px;
+    }
+
+    body.haunted-bg #regret-bg {
+      display: block;
+    }
+
+    .regret-word {
+      display: inline-block;
+      margin: 0 8px 4px 0;
+      color: #6e0d0d;
+      opacity: 0;
+      transition: opacity 2.2s ease;
+    }
+
+    .regret-word.strong {
+      color: #b81414;
+      text-shadow: 0 0 6px rgba(180, 0, 0, 0.45);
+    }
+
+    .regret-word.visible {
+      opacity: 0.85;
+    }
+
     .blog-container {
       max-width: 880px;
       margin: 0 auto;
       background-color: #ffffff;
       border: 1px solid #cfc4b2;
       box-shadow: 0 2px 10px rgba(60, 45, 25, 0.08);
-      transition: background-color 0.9s ease, border-color 0.9s ease;
+      position: relative;
+      z-index: 1;
+      transition: background-color 1.2s ease, border-color 1.2s ease;
     }
 
     /* ヘッダー */
@@ -332,23 +375,23 @@
       background-image: none;
     }
     body.unlocked-mode .blog-container {
-      background-color: #1c1718;
+      background-color: rgba(28, 23, 24, 0.94);
       border-color: #542225;
       color: #d6caca;
     }
     body.unlocked-mode .blog-header {
-      background: #2b0d10;
+      background: rgba(43, 13, 16, 0.95);
       border-bottom-color: #8c1414;
     }
     body.unlocked-mode .toolbar,
     body.unlocked-mode .sidebar-col {
-      background-color: #171213;
+      background-color: rgba(23, 18, 19, 0.92);
       border-color: #3d2426;
       color: #c2b2b2;
     }
     body.unlocked-mode .side-box,
     body.unlocked-mode .lock-box {
-      background-color: #22191a;
+      background-color: rgba(34, 25, 26, 0.92);
       border-color: #4f2c2f;
       color: #d6caca;
     }
@@ -378,6 +421,14 @@
       border-color: #b31b1b;
     }
 
+    /* 3分後の怪異演出中はコンテナ背景を少し透かして背後の文字が滲み見えるようにする */
+    body.haunted-bg {
+      background-color: #090203;
+    }
+    body.haunted-bg .blog-container {
+      background-color: rgba(24, 15, 17, 0.85);
+    }
+
     .blog-footer {
       text-align: center;
       padding: 14px;
@@ -403,6 +454,9 @@
 </head>
 <body>
 
+<!-- 3分経過後にじわじわ文字で埋まる背景レイヤー -->
+<div id="regret-bg" aria-hidden="true"></div>
+
 <div class="blog-container">
   <header class="blog-header">
     <h1 class="blog-title">恒一の制作日誌 〜テレビの向こう側と我が家の記録〜</h1>
@@ -422,7 +476,7 @@
     <!-- 左：メイン記事カラム -->
     <main class="entries-col">
 
-      <!-- 鍵解除後に現れる8編の隠し日誌（砕けた本音の独白トーン） -->
+      <!-- 鍵解除後に現れる8編の隠し日誌 -->
       <section class="secret-diary-section" id="secret-diary">
         <div class="secret-header">
           <h2>【下書き・非公開メモ】ロック解除済（全8件）</h2>
@@ -459,7 +513,7 @@
         <article class="secret-entry">
           <div class="secret-date">2001/02/20 00:51</div>
           復活は本当だった。間違いなく、この目で見たんだ。<br>
-          今日の集会に、この前会ったあの夫婦の旦那の方が来てた。奥さんの方は姿を見せてなかったけど、旦那の隣には、確かに数ヶ月前に死んだはずの娘が立ってたんだ。少しぼんやりした目をしてたけど、ちゃんと息をして、父親の手を握ってた。<br>
+          今日の集会に、この前会ったあの夫婦の旦那の方が来てた。奥さんの方は姿を見せてなかったけど、旦那の隣には、確かに数ヶ月前に死んだはずの娘が立ってたんだ。少しぼんやりした目をしてたけど、確かに息をして、父親の手を握ってた。<br>
           ただ、教団の人の話では「魂が定着しやすい子供しか復活させることはできない」らしい。悦子を戻すことは無理だ……それでもいい。せめて「亜紀」だけは、絶対にこの手に取り戻す。
         </article>
 
@@ -539,7 +593,6 @@
 </div>
 
 <script>
-  // 表の日誌データ（生活感・等身大の口調で12本収録）
   const publicEntries = [
     {
       date: "2003/09/27",
@@ -549,7 +602,7 @@
       paragraphs: [
         "昨夜のオンエアをもって、約2年半続いた『クマのサキちゃんとゆめの森』が無事に最終回を迎えました。",
         "深夜25時半っていうだいぶ遅い時間帯の番組でしたが、スタジオに遊びに来てくれた子たちや、毎週はがきやメールをくれたお母さん方、それに少ない予算の中で文句も言わず付き合ってくれたテレビ武州の技術スタッフには本当に感謝してます。",
-        "手作りしたサキちゃんの着ぐるみも、長い収録でだいぶくたびれましたが、今は工房の隅でゆっくり休ませてます。俺自身もしばらくは現場を離れて、少し休養を取ろうと思います。"
+        "手作りしたサキちゃんの着ぐるみも、長い収録でだいぶくたびれてきましたが、今は工房の片隅でゆっくり休ませてます。俺自身もしばらくは現場を離れて、少し休養を取ろうと思います。"
       ]
     },
     {
@@ -588,7 +641,7 @@
       categoryLabel: "クマのサキちゃん",
       title: "初回放送なんとか終了！",
       paragraphs: [
-        "新番組『クマのサキちゃんとゆめの森』、なんとか初回のオンエアが終わりました。深夜25時30分なのでリアルタイムで観てる子はほとんどいないと思いますが、ビデオに録画して朝ご飯のときに観てくれたご家庭もあるみたいです。",
+        "新番組『クマのサキちゃんとゆめの森』、なんとか初回のオンエアが終わりました。深夜25時30分なのでリアルタイムで観てる子はほとんどいないと思いますが、ビデオに録画して朝ご飯のときに観てくださったご家庭もあるみたいです。",
         "番組の公式ホームページとおたより掲示板も自分で作りました。HTMLを手打ちするのは久しぶりなので、表示が崩れてたらご愛嬌ということで。"
       ]
     },
@@ -669,6 +722,7 @@
 
   let currentFilter = 'all';
   let sortDesc = true;
+  let hauntTimerStarted = false;
 
   function renderEntries() {
     const container = document.getElementById('entries-list');
@@ -718,7 +772,54 @@
     renderEntries();
   }
 
-  // パスワード解除処理（20001104 / 全角や区切り文字にも対応）
+  // 3分後に背景を「俺のせいだ」「亜紀ちゃん」などの文字で少しずつ埋めていく演出
+  function startCreepingRegretBackground() {
+    const bgEl = document.getElementById('regret-bg');
+    document.body.classList.add('haunted-bg');
+
+    const phrases = [
+      "俺のせいだ",
+      "亜紀ちゃん",
+      "俺が殺した",
+      "ごめんなさい",
+      "亜紀、返して",
+      "俺のせいだ",
+      "亜紀ちゃん",
+      "なんで目を覚まさない"
+    ];
+
+    const totalSpans = 340;
+    const spans = [];
+
+    for (let i = 0; i < totalSpans; i++) {
+      const span = document.createElement('span');
+      span.className = 'regret-word' + (i % 5 === 0 ? ' strong' : '');
+      span.textContent = phrases[i % phrases.length];
+      bgEl.appendChild(span);
+      spans.push(span);
+    }
+
+    // ランダムな順番で1つずつじわじわと浮かび上がらせる（約45秒かけて画面全体が埋まる）
+    const shuffled = spans.slice().sort(function() {
+      return Math.random() - 0.5;
+    });
+
+    let index = 0;
+    const revealInterval = setInterval(function() {
+      // 1回あたり3〜4語ずつゆっくり表示
+      for (let k = 0; k < 4; k++) {
+        if (index < shuffled.length) {
+          shuffled[index].classList.add('visible');
+          index++;
+        }
+      }
+      if (index >= shuffled.length) {
+        clearInterval(revealInterval);
+      }
+    }, 450);
+  }
+
+  // パスワード解除処理（20001104）
   function unlockDiary() {
     const inputEl = document.getElementById('lock-password');
     const errorEl = document.getElementById('lock-error');
@@ -735,6 +836,12 @@
       document.body.classList.add('unlocked-mode');
       secretEl.classList.add('unlocked');
       secretEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // 未公開記事が表示されてから3分（180,000ミリ秒）後に背景の侵食演出を開始
+      if (!hauntTimerStarted) {
+        hauntTimerStarted = true;
+        setTimeout(startCreepingRegretBackground, 180000);
+      }
     } else {
       errorEl.textContent = "パスワードが違います。（ヒント：「あの日」を8桁の数字で入力）";
     }
