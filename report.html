@@ -74,11 +74,18 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+    .client-profile:hover {
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
     .avatar {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background-color: #475569;
       color: #f8fafc;
@@ -89,7 +96,16 @@
       font-size: 15px;
       border: 2px solid #94a3b8;
       flex-shrink: 0;
+      overflow: hidden;
       transition: all 1s ease;
+    }
+
+    .avatar img,
+    .msg-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .client-info {
@@ -99,6 +115,15 @@
     .client-name {
       font-weight: bold;
       font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .profile-zoom-hint {
+      font-size: 10px;
+      font-weight: normal;
+      color: #94a3b8;
     }
 
     .client-status {
@@ -143,6 +168,77 @@
       padding: 4px 10px;
       border-radius: 12px;
       white-space: nowrap;
+    }
+
+    /* プロフィール写真拡大モーダル */
+    .profile-modal {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background-color: rgba(10, 15, 28, 0.85);
+      z-index: 30;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeModal 0.2s ease-out;
+    }
+
+    .profile-modal.open {
+      display: flex;
+    }
+
+    @keyframes fadeModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .profile-modal-card {
+      background-color: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      color: #f8fafc;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .profile-modal-photo {
+      width: 240px;
+      height: 240px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #94a3b8;
+      margin: 0 auto 12px;
+      display: block;
+      background-color: #334155;
+    }
+
+    .profile-modal-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .profile-modal-id {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+      font-family: "Courier New", monospace;
+    }
+
+    .profile-modal-close {
+      padding: 7px 20px;
+      background-color: #334155;
+      color: #ffffff;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .profile-modal-close:hover {
+      background-color: #475569;
     }
 
     /* メッセージ履歴エリア */
@@ -207,8 +303,8 @@
     }
 
     .msg-avatar {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background-color: #475569;
       color: #ffffff;
@@ -218,6 +314,9 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid #94a3b8;
+      cursor: pointer;
     }
 
     .msg-content {
@@ -568,7 +667,6 @@
     }
     .chat-app.cursed-chat .avatar,
     .chat-app.cursed-chat .msg-avatar {
-      background-color: #7f1d1d;
       border-color: #ef4444;
     }
   </style>
@@ -579,10 +677,12 @@
   <header class="chat-header">
     <div class="header-left">
       <a href="index.html" class="back-link">← 受信トレイ</a>
-      <div class="client-profile">
-        <div class="avatar" id="header-avatar">伊</div>
+      <div class="client-profile" onclick="openProfileModal()" title="クリックしてプロフィール写真を拡大">
+        <div class="avatar" id="header-avatar">
+          <img src="ika_mai.jpg" alt="伊香 麻衣" onerror="this.style.display='none'; this.parentNode.textContent='伊';">
+        </div>
         <div class="client-info">
-          <div class="client-name">伊香 麻衣</div>
+          <div class="client-name">伊香 麻衣 <span class="profile-zoom-hint">🔍</span></div>
           <div class="client-status" id="client-status"><span class="status-dot"></span>オンライン</div>
         </div>
       </div>
@@ -593,13 +693,25 @@
     </div>
   </header>
 
+  <!-- プロフィール写真拡大モーダル -->
+  <div class="profile-modal" id="profile-modal" onclick="if(event.target===this) closeProfileModal();">
+    <div class="profile-modal-card">
+      <img src="ika_mai.jpg" alt="伊香 麻衣のプロフィール写真" class="profile-modal-photo">
+      <div class="profile-modal-name">伊香 麻衣</div>
+      <div class="profile-modal-id">ID: ikamai</div>
+      <button type="button" class="profile-modal-close" onclick="closeProfileModal()">閉じる</button>
+    </div>
+  </div>
+
   <main class="chat-messages" id="chat-messages">
     <div class="date-divider"><span>調査報告当日</span></div>
   </main>
 
   <div class="typing-wrapper">
     <div class="typing-row" id="typing-row">
-      <div class="msg-avatar">伊</div>
+      <div class="msg-avatar" onclick="openProfileModal()">
+        <img src="ika_mai.jpg" alt="伊香 麻衣" onerror="this.style.display='none'; this.parentNode.textContent='伊';">
+      </div>
       <div class="typing-bubble">
         <span class="dot"></span>
         <span class="dot"></span>
@@ -627,11 +739,20 @@
   const stepBadge = document.getElementById('step-badge');
   const clientStatus = document.getElementById('client-status');
   const speedBtn = document.getElementById('speed-btn');
+  const profileModal = document.getElementById('profile-modal');
 
   let fastMode = false;
   let isBusy = false;
   let wrongCount = 0;
   let state = "q1";
+
+  function openProfileModal() {
+    profileModal.classList.add('open');
+  }
+
+  function closeProfileModal() {
+    profileModal.classList.remove('open');
+  }
 
   function toggleSpeed() {
     fastMode = !fastMode;
@@ -678,7 +799,9 @@
 
     if (sender === 'client') {
       row.innerHTML = `
-        <div class="msg-avatar">伊</div>
+        <div class="msg-avatar" onclick="openProfileModal()" title="写真を拡大">
+          <img src="ika_mai.jpg" alt="伊香 麻衣" onerror="this.style.display='none'; this.parentNode.textContent='伊';">
+        </div>
         <div class="msg-content">
           <div class="msg-sender">伊香 麻衣</div>
           <div class="bubble">${formatted}</div>
@@ -762,7 +885,7 @@
     }
   }
 
-  // 全12ステップ＋分岐ロジック（自然な会話フロー）
+  // 全12問＋分岐定義
   const keywordQuestions = {
     q1: {
       badge: "調査報告 1 / 12",
@@ -853,7 +976,8 @@
       ],
       onCorrect: async () => {
         await clientSay("亡くなった娘さんの……復活……！？", 950);
-        await clientSay("2000年11月の交通事故で、奥さんと当時7歳だった娘の亜紀ちゃんを亡くしていたんですよね……。徹夜明けの家族旅行だったなんて、あまりにも痛ましいですけど……だからって、死んだ人を生き返らせるなんて。", 1450);
+        await playerSay("ええ。2000年11月4日、徹夜明けの家族旅行中に起こした交通事故で、佐久間は妻と当時7歳だった長女・佐久間亜紀ちゃんを亡くしていました。", 1250);
+        await clientSay("そんな事故があったなんて……。あまりにも痛ましいですけど……だからって、死んだ人を生き返らせるなんて。", 1200);
         state = "q5";
         stepBadge.textContent = keywordQuestions.q5.badge;
         await clientSay("そんなでたらめみたいな話、佐久間さんは**どこから吹き込まれた**んでしょう？ 何か怪しい団体とかが裏にいたんですか？", 1100);
@@ -885,13 +1009,15 @@
       badge: "調査報告 6 / 12",
       keywords: ["江口理子", "江口", "理子", "えぐち", "りこ"],
       hints: [
-        "いいえ、その子ではないみたいです。亜紀ちゃんと同じ身長（121.5cm）だった、一番最初の失踪者の名前です。",
-        "私たちが最初に手がかりを追っていた女の子——「江口理子（えぐち りこ）」ちゃんではありませんか？"
+        "うーん、その子じゃないみたいです……。『背丈』ということは、亡くなった亜紀ちゃんと同じ身長の子が行方不明児童のリストに載っていませんか？",
+        "一番最初に失踪した女の子……私たちが最初に手がかりを追っていた子の記録をもう一度確認してみてください。"
       ],
       onCorrect: async () => {
+        // 主人公から犠牲者の特徴を伝える
+        await playerSay("理子ちゃんの身長は121.5cm。事故で亡くなった佐久間亜紀ちゃんと、まったく同じ背丈だったんです。", 1050);
         await clientSay("…………。", 1050);
         await clientSay("やっぱり……理子ちゃんだったんですね……。", 1150);
-        await clientSay("一番最初の犠牲者が、理子ちゃんだったなんて……。あんなに明るくて優しかったのに、こんな何の根拠もない物の犠牲にされるなんて……あんまりです……。", 1550);
+        await clientSay("一番最初の犠牲者が、理子ちゃんだったなんて……。ただ背丈が同じだったっていうだけで、こんな何の根拠もない物の犠牲にされるなんて……あんまりです……。", 1550);
         await clientSay("ごめんなさい、瓜江さん……ちょっと、頭が真っ白になっちゃって……。", 1350);
         await playerSay("……無理もないですよ。少し休憩しましょうか？ 急がなくて大丈夫ですから。", 1100);
         await wait(1000);
@@ -908,11 +1034,13 @@
       badge: "調査報告 7 / 12",
       keywords: ["小島直哉", "小島", "直哉", "こじま", "なおや"],
       hints: [
-        "違うみたいです。亜紀ちゃんと同じ「10月13日生まれ」の男の子を、放送記録と行方不明児童リストから探してみてください。",
-        "「小島直哉（こじま なおや）」くんが10月13日生まれの該当者です。名前を教えてください。"
+        "違うみたいです。『暦』っていうのは誕生日のことですよね？ 新聞に載っていた亜紀ちゃんの誕生日と、同じ日に生まれた子を探してみてください。",
+        "行方不明児童リストの中に、亜紀ちゃんとまったく同じ誕生日の男の子が載っているはずです。名前を教えてください。"
       ],
       onCorrect: async () => {
-        await clientSay("小島直哉くん……。亜紀ちゃんと同じ10月13日生まれの男の子だったんですね。", 1000);
+        // 主人公から犠牲者の特徴を伝える
+        await playerSay("直哉くんの誕生日は10月13日。事故で亡くなった亜紀ちゃんと同じ誕生日だったんです。", 1000);
+        await clientSay("10月13日……同じ誕生日っていうだけで狙われたなんて……。", 1050);
         state = "q8";
         stepBadge.textContent = keywordQuestions.q8.badge;
         await clientSay("じゃあ、みっつ目の**「面影（顔立ちの特徴）」**が一致する子に選ばれたのは誰ですか？", 950);
@@ -924,11 +1052,13 @@
       badge: "調査報告 8 / 12",
       keywords: ["田辺春奈", "田辺", "春奈", "たなべ", "はるな"],
       hints: [
-        "その子ではないみたいです。亜紀ちゃんの顔の特徴——「左目の下のほくろ」と同じ位置にほくろがあった女の子を確認してみてください。",
-        "左目の下にほくろがある女の子、「田辺春奈（たなべ はるな）」ちゃんではありませんか？"
+        "その子ではないみたいです。『面影』ということは、顔の特徴が亜紀ちゃんと一致している子じゃないでしょうか？ 記事とリストを照らし合わせてみてください。",
+        "新聞記事に書かれていた亜紀ちゃんの顔の特徴と同じ特徴を持つ女の子がリストにいるはずです。名前を確認してみてください。"
       ],
       onCorrect: async () => {
-        await clientSay("田辺春奈ちゃん……。左目の下に同じほくろがあったから、面影の器に選ばれたなんて……本当にやりきれないです。", 1050);
+        // 主人公から犠牲者の特徴を伝える
+        await playerSay("春奈ちゃんには『左目の下のほくろ』がありました。生前の亜紀ちゃんと同じ位置にあった顔の特徴です。", 1050);
+        await clientSay("左目の下のほくろ……。そんな小さな顔の特徴まで一致する子を探し出していたなんて、ぞっとしますね……。", 1100);
         state = "q9";
         stepBadge.textContent = keywordQuestions.q9.badge;
         await clientSay("つづいて、よっつ目の**「血脈（血液型）」**が一致する器にされたのは誰ですか？", 950);
@@ -940,11 +1070,13 @@
       badge: "調査報告 9 / 12",
       keywords: ["高橋悠真", "高橋", "悠真", "たかはし", "ゆうま"],
       hints: [
-        "違うみたいです。亜紀ちゃんと同じ極めて希少な血液型「A型のRhマイナス」を持っていた男の子を探してみてください。",
-        "A型Rhマイナスの男の子、「高橋悠真（たかはし ゆうま）」くんの名前を教えてください。"
+        "違うみたいです。『血脈』は血液型のことですよね。亜紀ちゃんの事故の記事に書かれていた血液型と、同じ血液型の子を探してみてください。",
+        "かなり珍しい血液型が亜紀ちゃんと一致している男の子がリストに載っているはずです。名前を教えてもらえますか？"
       ],
       onCorrect: async () => {
-        await clientSay("高橋悠真くん……。そんな珍しいA型Rhマイナスの子まで探し出していたなんて、執念が恐ろしすぎますね……。", 1050);
+        // 主人公から犠牲者の特徴を伝える
+        await playerSay("悠真くんの血液型は『A型のRhマイナス』でした。事故のとき、亜紀ちゃんの輸血が間に合わなかった原因でもある極めて希少な血液型です。", 1150);
+        await clientSay("A型のRhマイナスまで……。そこまで条件に執着するなんて、もう正気の沙汰じゃないですね……。", 1100);
         state = "q10";
         stepBadge.textContent = keywordQuestions.q10.badge;
         await clientSay("そして最後、いつつ目の**「名の響き」**が一致する器として連れ去られたのは誰ですか？", 950);
@@ -956,11 +1088,13 @@
       badge: "調査報告 10 / 12",
       keywords: ["北野愛希", "北野", "愛希", "きたの", "あき"],
       hints: [
-        "その名前ではないようです。亡くなった娘「亜紀（あき）」と同じ音の響きを持つ名前の女の子です。",
-        "読み方が同じ「あき」である「北野愛希（きたの あき）」ちゃんではありませんか？"
+        "その名前ではないようです。『名の響き』ということは、亡くなった『亜紀（あき）』ちゃんと同じ読み方の名前の子じゃないでしょうか？",
+        "漢字は違っても、読み方が『あき』になる女の子が5人の中にいるはずです。確認してみてください。"
       ],
       onCorrect: async () => {
-        await clientSay("北野愛希ちゃん……。読み方が同じ『あき』だから……。これで5人全員の線が繋がりましたね。", 1050);
+        // 主人公から犠牲者の特徴を伝える
+        await playerSay("愛希（あき）ちゃんです。漢字は違いますが、名前の読み方が亜紀ちゃんと同じ『あき』なんです。", 1000);
+        await clientSay("読み方が同じ『あき』……。これで5人全員の役割が繋がりましたね。", 1050);
         await clientSay("……あ、ちょっと待ってください。さっきから気になって、私の方でも『佐久間恒一』の名前で昔の新聞記事を検索してみたんですけど……。", 1400);
         await clientSay("2004年の1月に、自宅の工房で亡くなっていたんですね……。しかも、**自殺**だったなんて。", 1250);
         await clientSay("記事には遺書はなかったって書いてありましたけど、瓜江さんは佐久間さんの非公開メモまで読んだんですよね？", 1100);
@@ -1002,8 +1136,8 @@
       badge: "最終追及",
       keywords: ["あなた", "伊香麻衣", "いかまい", "伊香", "麻衣", "目の前", "ここ", "君", "貴方", "お前", "私", "依頼人", "ika"],
       hints: [
-        "えっ……どういうことですか？ 私の周りにそんな人はいませんよ……？ もっとはっきり名前か居場所を教えてください。",
-        "縫魂教の『裏の奥義』には「蘇った者は記憶を失ったまま本来の年齢を重ねた姿で現世に紛れ込み、鏡合わせの印を宿す」と書かれていました。10月13日生まれで、右目の下にほくろがある人物は誰ですか？"
+        "えっ……どういうことですか？ 私の知る限り、そんな人はいませんよ……？ もっとはっきり名前か居場所を教えてください。",
+        "縫魂教の『裏の奥義』には『蘇った者は記憶を失ったまま現世に紛れ込み、鏡合わせの印を宿す』とありましたよね。もう一度よく見てみてください……。"
       ],
       onCorrect: async () => {
         await runTrueEndSequence();
@@ -1124,7 +1258,7 @@
   }
 
   // =========================================================
-  // ルートC：トゥルーエンド演出＋数ヶ月後の違和感チャット
+  // ルートC：トゥルーエンド演出（誕生日を知らない前提＋アイコン写真の伏線）
   // =========================================================
   async function runTrueEndSequence() {
     state = "finished";
@@ -1132,8 +1266,9 @@
     chatApp.classList.add('cursed-chat');
 
     await playerSay("佐久間亜紀は、今俺とやり取りをしている——**あなた自身（伊香麻衣）**だ。", 1050);
-    await playerSay("縫魂教の『裏の奥義』にはこう書かれていた。『術者が儀式は失敗したと絶望して自ら命を絶ったとき、最後の仕上げが完了し、蘇った者は記憶を失ったまま現世に紛れ込む』と。", 1550);
-    await playerSay("あなたの誕生日は10月13日。右目の下のほくろは、生前の左目のほくろと鏡合わせの印。そしてあなたの名前『伊香 麻衣（IKA MAI）』の文字を並べ替えると——", 1500);
+    await playerSay("縫魂教の『裏の奥義』にはこう書かれていた。『術者が儀式は失敗したと絶望して自ら命を絶ったとき、最後の仕上げが完了し、蘇った者は記憶を失ったまま現世に紛れ込む。その身には鏡合わせの印が宿る』と。", 1550);
+    await playerSay("このチャットアプリのアイコン写真を見たときから、ずっと引っかかっていたんだ。あなたの**左目の下にあるほくろ**——生前の亜紀ちゃんの『左目の下のほくろ』と、ちょうど同じの位置にある。", 1550);
+    await playerSay("それに、あなたの名前『伊香 麻衣（IKA MAI）』の文字を並べ替えると——", 1300);
 
     await wait(900);
     const anaBox = document.createElement('div');
@@ -1149,7 +1284,7 @@
         <span class="letter-tile">A</span>
         <span class="letter-tile">I</span>
       </div>
-      <div class="anagram-sub" id="anagram-sub">1993.10.13 / 2000.11.04 / 2004.01.04</div>
+      <div class="anagram-sub" id="anagram-sub">IKA MAI → ？？？</div>
     `;
     chatMessages.appendChild(anaBox);
     scrollToBottom();
@@ -1170,6 +1305,7 @@
     await wait(1750);
     await clientSay("…………っ！！", 1000);
     await clientSay("あ……頭が、割れそう……！ ブレーキの音……ガラスが砕ける衝撃……それに、私を呼ぶお父さんの声……！", 1500);
+    await clientSay("……そういえば、私の誕生日も……10月13日だ……！", 1300);
     await clientSay("思い出した……私、佐久間亜紀だ……！ すべての記憶が、今、蘇ったわ……！", 1400);
     await clientSay("瓜江さん、私に本当の私を思い出させてくれて……本当に、本当にありがとう……！", 1350);
 
@@ -1181,7 +1317,7 @@
 
     await showMonologue("あれから数ヶ月が経った。\n佐久間恒一の犯行と縫魂教の存在は世間に暴露され、連日ニュースで大きく報じられた。だが世間の人々は、復活の儀式などただのでたらめだと信じていた。", 1500);
     await showMonologue("平穏な日常に戻ったある夜、俺はふと、ずっと胸の奥に引っかかっていた『違和感』の正体に気づいてしまった。", 1450);
-    await showMonologue("——もし本当に記憶を失っていたのなら、なぜ彼女はわざわざ『I AM AKI』のアナグラムである『伊香麻衣』という名前にしたのか。\nそういえば、当時の失踪記事で取材を受けていた理子ちゃんの『小学校の親友』の名前も、彼女とは別人だった。", 1850);
+    await showMonologue("——もし本当に記憶を失っていたのなら、なぜ彼女はわざわざ『I AM AKI』のアナグラムである『伊香麻衣』という名前にしたのか。\nそういえば、当時の失踪記事で取材を受けていた理子ちゃんの『小学校の親友』も、彼女とは別人だった。", 1850);
     await showMonologue("やっぱり、『佐久間亜紀』は最初から自力で真相に辿り着いていたのだ。けれど、自分自身の口からは真相を世間に広げることができなかった。\n『佐久間亜紀』は、ただ——「みんなに知られてほしかった」のだ。自分の、父親の罪を。", 2150);
 
     await playerSay("……伊香さん。いや、佐久間亜紀さん。", 1150, { time: "22:18" });
