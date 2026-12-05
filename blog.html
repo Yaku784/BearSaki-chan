@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>恒一の制作日誌 〜テレビの向こう側と我が家の記録〜</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px 12px 40px;
+      background-color: #f3efe6;
+      background-image: linear-gradient(90deg, rgba(190, 175, 150, 0.14) 1px, transparent 1px),
+                        linear-gradient(rgba(190, 175, 150, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #332c25;
+      font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      font-size: 14px;
+      line-height: 1.85;
+      transition: background-color 0.9s ease, color 0.9s ease;
+    }
+
+    a {
+      color: #7c4a1e;
+      text-decoration: underline;
+    }
+    a:hover {
+      color: #b45309;
+    }
+
+    .blog-container {
+      max-width: 880px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #cfc4b2;
+      box-shadow: 0 2px 10px rgba(60, 45, 25, 0.08);
+      transition: background-color 0.9s ease, border-color 0.9s ease;
+    }
+
+    /* ヘッダー */
+    .blog-header {
+      background-color: #5c4938;
+      background-image: linear-gradient(135deg, #5c4938 0%, #785f47 100%);
+      color: #fdf8f0;
+      padding: 24px 26px 18px;
+      border-bottom: 4px solid #b89872;
+      transition: background 0.9s ease, border-color 0.9s ease;
+    }
+
+    .blog-title {
+      margin: 0;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+    }
+
+    .blog-desc {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: #e6dac8;
+    }
+
+    /* フィルタ・並び替えバー */
+    .toolbar {
+      background-color: #f8f5ef;
+      border-bottom: 1px solid #ddd3c3;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 4px 10px;
+      background-color: #ffffff;
+      border: 1px solid #bfb29d;
+      color: #4a3d31;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background-color: #5c4938;
+      color: #ffffff;
+      border-color: #5c4938;
+      font-weight: bold;
+    }
+
+    /* メイン2カラム */
+    .blog-layout {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .entries-col {
+      flex: 1;
+      padding: 22px 24px;
+      border-right: 1px solid #e6dfd3;
+      min-width: 0;
+    }
+
+    .sidebar-col {
+      width: 255px;
+      padding: 20px 16px;
+      background-color: #fbf9f5;
+      flex-shrink: 0;
+    }
+
+    /* 記事カード */
+    .entry {
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed #d6cab8;
+    }
+    .entry:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .entry-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #7a6d5d;
+      margin-bottom: 4px;
+    }
+
+    .entry-cat {
+      background-color: #efe7d8;
+      color: #6b4e2e;
+      padding: 1px 7px;
+      border-radius: 2px;
+      font-size: 11px;
+    }
+
+    .entry-title {
+      margin: 0 0 10px 0;
+      font-size: 17px;
+      font-weight: bold;
+      color: #3f2f21;
+      border-left: 4px solid #b89872;
+      padding-left: 10px;
+    }
+
+    .entry-body p {
+      margin: 0 0 10px 0;
+    }
+    .entry-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* サイドバー部品 */
+    .side-box {
+      margin-bottom: 20px;
+      background-color: #ffffff;
+      border: 1px solid #ded5c5;
+      padding: 12px;
+    }
+
+    .side-heading {
+      font-size: 13px;
+      font-weight: bold;
+      color: #5c4938;
+      border-bottom: 1px solid #d9cebc;
+      padding-bottom: 4px;
+      margin: 0 0 10px 0;
+    }
+
+    .profile-photo {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border: 1px solid #c4b7a3;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .profile-text {
+      font-size: 12px;
+      line-height: 1.65;
+      color: #52473c;
+    }
+
+    .archive-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .archive-list li {
+      padding: 3px 0;
+      border-bottom: 1px dotted #e6dfd3;
+    }
+
+    /* パスワード付き非公開メモボックス */
+    .lock-box {
+      background-color: #f4f1eb;
+      border: 1px solid #a89b88;
+      padding: 12px;
+    }
+
+    .lock-hint {
+      font-size: 12px;
+      color: #6b3b2a;
+      background-color: #fff8f0;
+      border: 1px dashed #c29b82;
+      padding: 6px 8px;
+      margin: 8px 0 10px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid #9c8f7d;
+      font-size: 13px;
+      margin-bottom: 8px;
+      background-color: #ffffff;
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 7px 10px;
+      background-color: #4a3d31;
+      color: #ffffff;
+      border: none;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .lock-btn:hover {
+      background-color: #2f261e;
+    }
+
+    .lock-error {
+      font-size: 11px;
+      color: #b91c1c;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
+    /* 解放される隠し日誌エリア */
+    .secret-diary-section {
+      display: none;
+      margin-bottom: 28px;
+      padding: 20px 22px;
+      background-color: #16090b;
+      border: 2px solid #8c1414;
+      color: #e8d8d8;
+      box-shadow: 0 0 22px rgba(140, 20, 20, 0.35);
+      animation: revealDiary 0.8s ease forwards;
+    }
+
+    .secret-diary-section.unlocked {
+      display: block;
+    }
+
+    @keyframes revealDiary {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .secret-header {
+      border-bottom: 1px solid #7a1c1c;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .secret-header h2 {
+      margin: 0;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 18px;
+      color: #ff4d4d;
+      letter-spacing: 0.08em;
+    }
+
+    .secret-header p {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: #b58989;
+    }
+
+    .secret-entry {
+      margin-bottom: 18px;
+      padding: 13px 15px;
+      background-color: #200d10;
+      border-left: 3px solid #a81c1c;
+      font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .secret-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .secret-date {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      color: #e07070;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .secret-memo-note {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 10px;
+      background-color: #330c10;
+      border: 1px dashed #cc3333;
+      color: #ffcccc;
+      font-family: "MS PGothic", sans-serif;
+      font-size: 12px;
+    }
+
+    /* パスワード解除後のページ暗転演出 */
+    body.unlocked-mode {
+      background-color: #120c0d;
+      background-image: none;
+    }
+    body.unlocked-mode .blog-container {
+      background-color: #1c1718;
+      border-color: #542225;
+      color: #d6caca;
+    }
+    body.unlocked-mode .blog-header {
+      background: #2b0d10;
+      border-bottom-color: #8c1414;
+    }
+    body.unlocked-mode .toolbar,
+    body.unlocked-mode .sidebar-col {
+      background-color: #171213;
+      border-color: #3d2426;
+      color: #c2b2b2;
+    }
+    body.unlocked-mode .side-box,
+    body.unlocked-mode .lock-box {
+      background-color: #22191a;
+      border-color: #4f2c2f;
+      color: #d6caca;
+    }
+    body.unlocked-mode .side-heading,
+    body.unlocked-mode .entry-title {
+      color: #e8c5c5;
+      border-color: #7a282c;
+    }
+    body.unlocked-mode .profile-text,
+    body.unlocked-mode .entry-meta {
+      color: #a89595;
+    }
+    body.unlocked-mode .entry {
+      border-bottom-color: #3d2426;
+    }
+    body.unlocked-mode .entry-cat {
+      background-color: #381c1f;
+      color: #e6b3b3;
+    }
+    body.unlocked-mode .filter-btn {
+      background-color: #261a1c;
+      border-color: #5c3236;
+      color: #d6caca;
+    }
+    body.unlocked-mode .filter-btn.active {
+      background-color: #8c1414;
+      border-color: #b31b1b;
+    }
+
+    .blog-footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 11px;
+      color: #8c7f70;
+      border-top: 1px solid #e6dfd3;
+    }
+
+    @media (max-width: 720px) {
+      .blog-layout {
+        flex-direction: column;
+      }
+      .entries-col {
+        border-right: none;
+        border-bottom: 1px solid #e6dfd3;
+        width: 100%;
+      }
+      .sidebar-col {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blog-container">
+  <header class="blog-header">
+    <h1 class="blog-title">恒一の制作日誌 〜テレビの向こう側と我が家の記録〜</h1>
+    <p class="blog-desc">ローカル局ディレクター兼造形屋・佐久間恒一の雑記帳。仕事のこととか家のこととか。</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="filter-group">
+      <button type="button" class="filter-btn active" onclick="filterEntries('all', this)">すべての記事（12）</button>
+      <button type="button" class="filter-btn" onclick="filterEntries('kids', this)">子供番組（2001〜2003）</button>
+      <button type="button" class="filter-btn" onclick="filterEntries('variety', this)">バラエティー・家族（1999〜2000）</button>
+    </div>
+    <button type="button" class="filter-btn" id="sort-btn" onclick="toggleSort()">並び順：新しい順</button>
+  </div>
+
+  <div class="blog-layout">
+    <!-- 左：メイン記事カラム -->
+    <main class="entries-col">
+
+      <!-- 鍵解除後に現れる8編の隠し日誌（砕けた本音の独白トーン） -->
+      <section class="secret-diary-section" id="secret-diary">
+        <div class="secret-header">
+          <h2>【下書き・非公開メモ】ロック解除済（全8件）</h2>
+          <p>パスワード認証：20001104 ／ 公開設定：自分のみ</p>
+        </div>
+
+        <article class="secret-entry">
+          <div class="secret-date">2000/11/10 02:14</div>
+          最愛の娘と妻が死んだ。なんで俺だけ無傷なんだよ。俺が死ねばよかったんだ。<br>
+          葬式が終わってから家の中が静かすぎて狂いそうだ。前の晩に徹夜してフラフラだったのに、どうしてあの朝ハンドルを握ったんだ。悦子は助手席で即死、亜紀はお腹から血が止まらないのに「A型のRhマイナスなんて珍しい血はすぐには揃わない」って医者に言われて、処置室のカーテンの向こうでどんどん冷たくなっていった。<br>
+          「お父さん、紅葉楽しみだね」って笑ってた顔が頭から離れない。俺が二人の命を奪ったんだ。
+        </article>
+
+        <article class="secret-entry">
+          <div class="secret-date">2000/11/24 23:48</div>
+          偶然なのか、首のむち打ちを診てもらいに通ってた病院の待合室で、喪服みたいな黒い服を着たおばあさんから『あの教団』の話を聞いた。<br>
+          昔からの秘儀を使えば、死んだ人間をもう一度生き返らせられるらしい。普段の俺なら「怪しい新興宗教の詐欺だ」って鼻で笑ってたはずだ。でも今の俺にはもうそれしか縋るものがなかった。家に戻ってすぐパソコンを開いて、検索サイトに思いつく言葉を片っ端から打ち込んだけど、表のネットには何一つ出てこなかった。
+        </article>
+
+        <article class="secret-entry">
+          <div class="secret-date">2000/12/08 01:32</div>
+          何日も徹夜で過去の書き込みを漁り続けて、ようやく地元の掲示板『さいたま街角BBS』の奥の方で、あの教団の書き込みとホームページのリンクを見つけた。<br>
+          手が震えてマウスがうまく動かなかった。ページの隅から隅まで何度も読み返した。本当に復活の方法があったんだ。でたらめなんかじゃない、ちゃんと手順がある。<br>
+          <span class="secret-memo-note">※忘れそうだからメモ：さいたま街角BBS ID「<strong>saki</strong>」／ パスワードはいつも通り「<strong>あの日</strong>」</span>
+        </article>
+
+        <article class="secret-entry">
+          <div class="secret-date">2001/01/15 03:05</div>
+          案内の通りに連絡を取って、最近ついに教団の集会に参加した。<br>
+          古い民家の奥で線香の煙が立ち込める中、そこには俺と同じように「事故で亡くした幼い娘を生き返らせたい」っていう夫婦がいた。話を聞くと、あいつらはすでに教えに従って着々と準備を進めていて、必要な『生贄』も順調に集まりつつあるらしい。<br>
+          まともな人間がやることじゃないのは分かってる。でも、もう一度あの子の温かい手に触れられるなら、俺は地獄に落ちても構わない。
+        </article>
+
+        <article class="secret-entry">
+          <div class="secret-date">2001/02/20 00:51</div>
+          復活は本当だった。間違いなく、この目で見たんだ。<br>
+          今日の集会に、この前会ったあの夫婦の旦那の方が来てた。奥さんの方は姿を見せてなかったけど、旦那の隣には、確かに数ヶ月前に死んだはずの娘が立ってたんだ。少しぼんやりした目をしてたけど、ちゃんと息をして、父親の手を握ってた。<br>
+          ただ、教団の人の話では「魂が定着しやすい子供しか復活させることはできない」らしい。悦子を戻すことは無理だ……それでもいい。せめて「亜紀」だけは、絶対にこの手に取り戻す。
+        </article>
+
+        <article class="secret-entry">
+          <div class="secret-date">2001/03/05 04:10</div>
+          『生贄』が必要だ。亜紀が再びこの世に蘇るための生贄が……。<br>
+          でも俺にはあの夫婦みたいなツテも人脈もない。どうやって条件に合う子供を誰にも怪しまれずに集めればいいのか、何日も頭を抱えてた。<br>
+          そんなとき、ふと亜紀の机の上に置きっぱなしだった茶色いクマのぬいぐるみと目が合って、一個いい案を思いついた。俺はテレビ番組のプロデューサーじゃないか。深夜の子供番組を企画して、着ぐるみのクマを入り口にすれば、子供たちのほうからスタジオへやって来る。
+        </article>
+
+        <article class="secret-entry">
+          <div class="secret-date">2003/08/10 22:19</div>
+          番組を始めてから2年以上かかったけど、『生贄』集めは思ったよりずっと順調だった。<br>
+          深夜の子供番組なんて誰も本気で疑わないし、放送記録の機材トラブルに見せかければ足もつかない。今日ようやく、儀式に必要な最後のピースが揃った。<br>
+          もう少しだ。もう少しであの子が蘇る。あと少しで、また亜紀に会える。
+        </article>
+
+        <article class="secret-entry">
+          <div class="secret-date">2003/12/28 03:44</div>
+          儀式は失敗した。<br>
+          俺は教典に書かれてた手順通りにやったはずだ。集めたものも、唱えた唄も、約束の言葉も、一つも間違えてない。なのに、約束の日を過ぎても亜紀は帰ってこない。<br>
+          なぜだ？ あの男は娘を連れて帰れたのに、どうして俺の亜紀だけは目を覚まさないんだよ。俺は一体、何のために5人もの子供を……。
+        </article>
+      </section>
+
+      <!-- 通常記事一覧（JSで描画・フィルタリング） -->
+      <div id="entries-list"></div>
+    </main>
+
+    <!-- 右：サイドバー -->
+    <aside class="sidebar-col">
+      <div class="side-box">
+        <h3 class="side-heading">管理人プロフィール</h3>
+        <img src="sakuma_kouichi.jpg" alt="佐久間恒一" class="profile-photo" onerror="this.style.display='none'">
+        <div class="profile-text">
+          <strong>佐久間 恒一（さくま こういち）</strong><br>
+          テレビ武州で深夜番組の制作とか着ぐるみ造形をやってます。さいたま市在住。<br>
+          趣味は廃墟めぐりと古本屋漁り。最近は娘の工作に付き合わされるのが日課。
+        </div>
+      </div>
+
+      <!-- パスワードロック領域 -->
+      <div class="side-box lock-box">
+        <h3 class="side-heading">🔒 非公開メモ（鍵付き）</h3>
+        <div style="font-size:12px; color:#52473c;">
+          管理者用の下書き・非公開日誌です。読むにはパスワードを入れてください。
+        </div>
+        <div class="lock-hint">
+          パスワードのヒント：<strong>「あの日」</strong>
+        </div>
+        <input type="password" id="lock-password" class="lock-input" placeholder="半角数字8桁を入力" onkeydown="if(event.key==='Enter') unlockDiary();">
+        <button type="button" class="lock-btn" onclick="unlockDiary()">ロックを解除する</button>
+        <div class="lock-error" id="lock-error"></div>
+      </div>
+
+      <div class="side-box">
+        <h3 class="side-heading">過去ログ（月別）</h3>
+        <ul class="archive-list">
+          <li>2003年09月 (1)</li>
+          <li>2003年02月 (1)</li>
+          <li>2002年08月 (1)</li>
+          <li>2002年05月 (1)</li>
+          <li>2001年04月 (2)</li>
+          <li>2000年11月 (1)</li>
+          <li>2000年10月 (2)</li>
+          <li>2000年07月 (1)</li>
+          <li>2000年04月 (1)</li>
+          <li>1999年11月 (1)</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="blog-footer">
+    Copyright (C) 1999-2003 Sakuma Kouichi's Personal Diary. All Rights Reserved.
+  </footer>
+</div>
+
+<script>
+  // 表の日誌データ（生活感・等身大の口調で12本収録）
+  const publicEntries = [
+    {
+      date: "2003/09/27",
+      category: "kids",
+      categoryLabel: "クマのサキちゃん",
+      title: "『クマのサキちゃんとゆめの森』最終回が終わりました",
+      paragraphs: [
+        "昨夜のオンエアをもって、約2年半続いた『クマのサキちゃんとゆめの森』が無事に最終回を迎えました。",
+        "深夜25時半っていうだいぶ遅い時間帯の番組でしたが、スタジオに遊びに来てくれた子たちや、毎週はがきやメールをくれたお母さん方、それに少ない予算の中で文句も言わず付き合ってくれたテレビ武州の技術スタッフには本当に感謝してます。",
+        "手作りしたサキちゃんの着ぐるみも、長い収録でだいぶくたびれましたが、今は工房の隅でゆっくり休ませてます。俺自身もしばらくは現場を離れて、少し休養を取ろうと思います。"
+      ]
+    },
+    {
+      date: "2003/02/14",
+      category: "kids",
+      categoryLabel: "クマのサキちゃん",
+      title: "放送100回突破と、深夜の編集室",
+      paragraphs: [
+        "気づいたら『ゆめの森』も放送100回を超えてました。最初は半年くらいで終わるかなと思ってたので、我ながらよく続いてるなあと感心してます。",
+        "ただ、最近また深夜の編集作業が多くて、気がつくとスタジオのソファで朝を迎えてることが増えました。自販機の缶コーヒーばっかり飲んでるので、そろそろ胃薬が手放せない年齢になってきたみたいです。"
+      ]
+    },
+    {
+      date: "2002/08/24",
+      category: "kids",
+      categoryLabel: "クマのサキちゃん",
+      title: "夏場の着ぐるみはサウナ状態",
+      paragraphs: [
+        "8月も後半ですが、スタジオの照明の下で着ぐるみを着て動くと、5分で汗だくになります。中のウレタンが熱を吸うので、まさに移動式サウナ状態。",
+        "それでもカメラが回って「サキちゃーん！」って呼ばれると、不思議と体が動いちゃうんですよね。来週は夏休み最後の工作回、画用紙とモールで森の動物を作る予定です。"
+      ]
+    },
+    {
+      date: "2002/05/18",
+      category: "kids",
+      categoryLabel: "クマのサキちゃん",
+      title: "着ぐるみのほつれ直し",
+      paragraphs: [
+        "今日は収録の合間に、サキちゃんの着ぐるみの腕と耳のほつれを太い針と糸でチクチク縫い直しました。収録中に子供たちが思いきり抱きついてくれるので、どうしても脇の下とか縫い目が傷みやすいんですよね。",
+        "最初は大きな着ぐるみを前に固まってた子も、一緒に手遊び歌を歌ってるうちにすぐ打ち解けてくれます。来週の収録も滞りなく進められそうです。"
+      ]
+    },
+    {
+      date: "2001/04/12",
+      category: "kids",
+      categoryLabel: "クマのサキちゃん",
+      title: "初回放送なんとか終了！",
+      paragraphs: [
+        "新番組『クマのサキちゃんとゆめの森』、なんとか初回のオンエアが終わりました。深夜25時30分なのでリアルタイムで観てる子はほとんどいないと思いますが、ビデオに録画して朝ご飯のときに観てくれたご家庭もあるみたいです。",
+        "番組の公式ホームページとおたより掲示板も自分で作りました。HTMLを手打ちするのは久しぶりなので、表示が崩れてたらご愛嬌ということで。"
+      ]
+    },
+    {
+      date: "2001/04/02",
+      category: "kids",
+      categoryLabel: "クマのサキちゃん",
+      title: "お久しぶりです。新しい番組を始めます",
+      paragraphs: [
+        "ずいぶん長いあいだ更新が止まってしまって、心配してメールをくれた方々には本当に申し訳ありませんでした。",
+        "この春から、長年担当してた心霊バラエティー枠を離れて、テレビ武州で新しい子供向け番組『クマのサキちゃんとゆめの森』を立ち上げることになりました。",
+        "メインキャラクターのクマの着ぐるみも、自宅の工房で一から手作りしました。今週金曜から放送開始です。気持ちを切り替えて、また一から仕事に向き合っていこうと思います。"
+      ]
+    },
+    {
+      date: "2000/11/03",
+      category: "variety",
+      categoryLabel: "家族・日常",
+      title: "徹夜明け、明日はいよいよ家族旅行！",
+      paragraphs: [
+        "『真夜中の怪異ファイル』の秋の特番編集がギリギリまで長引き、今日も結局局の編集室で徹夜してしまった。熱い缶コーヒーを何本も空けて頭はちょっとボーッとしてるけど、なんとかテープの納品は完了！",
+        "でも、明日（11月4日）はわざわざ有休を取って、悦子と亜紀を連れて秩父へ一泊の家族旅行に行くと約束してるんだ。亜紀が「お父さんの運転で真っ赤な紅葉を見に行きたい！」って先月からカレンダーに丸をつけて楽しみにしてたからね。",
+        "帰って少し仮眠を取ったら、明日の朝一番で出発しよう。戻ってきたら、また旅行の写真をここにアップします。"
+      ]
+    },
+    {
+      date: "2000/10/25",
+      category: "variety",
+      categoryLabel: "家族・日常",
+      title: "娘からの手厳しい一言",
+      paragraphs: [
+        "昨夜久しぶりに日付が変わる前に帰宅したら、まだ起きてた亜紀に開口一番「お父さん、タバコとコーヒーの匂いがする！」と鼻をつままれてしまいました。",
+        "編集室にこもりきりだとどうしても本数が増えるんですよね……。悦子にも「旅行の前くらい少し体調を整えてよ」と釘を刺されたので、今週はなるべく早く寝るようにします。"
+      ]
+    },
+    {
+      date: "2000/10/13",
+      category: "variety",
+      categoryLabel: "家族・日常",
+      title: "亜紀、7歳の誕生日",
+      paragraphs: [
+        "今日は娘の亜紀の7歳の誕生日。普段は編集作業で帰りが遅くなりがちなので、今日ばかりは夕方に仕事を切り上げて、駅前のケーキ屋でイチゴのショートケーキを買って帰りました。",
+        "プレゼントに渡した茶色いクマのぬいぐるみをすごく気に入ってくれて、夕飯のときも寝るときもずっと離さずに抱きしめてます。小学校に上がってから背もずいぶん伸びて、最近は笑ったときの目元が悦子にそっくりになってきました。",
+        "この笑顔を守るためにも、父親としてもっと仕事を頑張らないとな。"
+      ]
+    },
+    {
+      date: "2000/07/22",
+      category: "variety",
+      categoryLabel: "番組制作",
+      title: "『真夜中の怪異ファイル』夏休みロケの裏話",
+      paragraphs: [
+        "昨夜は県北部の旧道沿いにある廃トンネルで心霊バラエティーの深夜ロケ。撮影中にカメラのバッテリーが急に落ちたり、音声に謎の低いノイズが乗ったりして新人のADが真っ青になってましたが、撤収後に機材を点検したら単なるケーブルの接触不良でした。",
+        "うちは低予算のローカル局なので、派手なCGや特殊効果は使えません。そのぶん古い郷土資料を図書館でめくったり、地元の古老に昔ながらの怪談や民間伝承を聞き歩いたりするのが一番面白いんです。来週の放送もお楽しみに。"
+      ]
+    },
+    {
+      date: "2000/04/09",
+      category: "variety",
+      categoryLabel: "家族・日常",
+      title: "桜木小学校の入学式",
+      paragraphs: [
+        "今週は亜紀の小学校の入学式でした。ブカブカの赤いランドセルを背負って校門の前でピースする姿を見て、悦子と二人でなんだか感慨深くなってしまいました。",
+        "家から学校まで歩いて15分ほどですが、初日は心配で途中までこっそり後ろをついて行ったのは内緒です。"
+      ]
+    },
+    {
+      date: "1999/11/08",
+      category: "variety",
+      categoryLabel: "番組制作",
+      title: "新聞の取材と個人ブログ開設",
+      paragraphs: [
+        "先月、埼玉中央日報さんの「地元テレビ人列伝」というコーナーで取材していただきました。記事が出たおかげか、この個人ブログにも少しずつアクセスが増えてるみたいです。",
+        "バラエティー番組『真夜中の怪異ファイル』の制作裏話はもちろん、妻や娘との他愛ない日常も気ままに残していくつもりですので、暇つぶしに覗いてやってください。"
+      ]
+    }
+  ];
+
+  let currentFilter = 'all';
+  let sortDesc = true;
+
+  function renderEntries() {
+    const container = document.getElementById('entries-list');
+    let filtered = publicEntries.filter(function(item) {
+      if (currentFilter === 'all') return true;
+      return item.category === currentFilter;
+    });
+
+    filtered.sort(function(a, b) {
+      return sortDesc ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+    });
+
+    container.innerHTML = "";
+    filtered.forEach(function(item) {
+      const article = document.createElement('article');
+      article.className = 'entry';
+
+      const bodyHtml = item.paragraphs.map(function(p) {
+        return '<p>' + p + '</p>';
+      }).join('');
+
+      article.innerHTML =
+        '<div class="entry-meta">' +
+          '<span>' + item.date + '</span>' +
+          '<span class="entry-cat">' + item.categoryLabel + '</span>' +
+        '</div>' +
+        '<h2 class="entry-title">' + item.title + '</h2>' +
+        '<div class="entry-body">' + bodyHtml + '</div>';
+
+      container.appendChild(article);
+    });
+  }
+
+  function filterEntries(cat, btnEl) {
+    currentFilter = cat;
+    const btns = document.querySelectorAll('.filter-group .filter-btn');
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].classList.remove('active');
+    }
+    if (btnEl) btnEl.classList.add('active');
+    renderEntries();
+  }
+
+  function toggleSort() {
+    sortDesc = !sortDesc;
+    document.getElementById('sort-btn').textContent = sortDesc ? "並び順：新しい順" : "並び順：古い順";
+    renderEntries();
+  }
+
+  // パスワード解除処理（20001104 / 全角や区切り文字にも対応）
+  function unlockDiary() {
+    const inputEl = document.getElementById('lock-password');
+    const errorEl = document.getElementById('lock-error');
+    const secretEl = document.getElementById('secret-diary');
+
+    const normalized = String(inputEl.value || "")
+      .replace(/[０-９]/g, function(s) {
+        return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+      })
+      .replace(/[^0-9]/g, "");
+
+    if (normalized === "20001104") {
+      errorEl.textContent = "";
+      document.body.classList.add('unlocked-mode');
+      secretEl.classList.add('unlocked');
+      secretEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      errorEl.textContent = "パスワードが違います。（ヒント：「あの日」を8桁の数字で入力）";
+    }
+  }
+
+  renderEntries();
+</script>
+
+</body>
+</html>
