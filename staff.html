@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <title>スタッフ・制作 - ★クマのサキちゃんとゆめの森★</title>
   <style>
-    /* sakichan.html / archive.html / bbs.html と共通の2000年代レトロWeb風スタイル */
     body {
       background-color: #fff8dc;
       background-image: radial-gradient(#f0d890 1px, transparent 1px);
@@ -40,7 +39,7 @@
     }
 
     .program-title {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: bold;
       color: #8b2500;
       text-shadow: 2px 2px 0px #ffffff;
@@ -75,13 +74,13 @@
     .content-cell {
       vertical-align: top;
       padding: 16px;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .section-box {
       border: 1px solid #d2691e;
       background-color: #fffdf7;
-      padding: 10px;
+      padding: 10px 12px;
       margin-bottom: 16px;
     }
 
@@ -90,74 +89,42 @@
       color: #7a2000;
       font-weight: bold;
       padding: 4px 8px;
-      margin: -10px -10px 10px -10px;
+      margin: -10px -12px 10px -12px;
       border-bottom: 1px solid #d2691e;
     }
 
-    .new-badge {
-      color: #ff0000;
-      font-weight: bold;
-      font-size: 11px;
-      animation: blink 1s step-end infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    /* スタッフ一覧テーブル */
-    .staff-table {
+    .credit-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      background-color: #ffffff;
+      margin-top: 6px;
     }
 
-    .staff-table th {
-      width: 190px;
-      background-color: #f5deb3;
-      border: 1px solid #c99e67;
-      padding: 7px 8px;
+    .credit-table th,
+    .credit-table td {
+      border: 1px solid #d2691e;
+      padding: 6px 10px;
       text-align: left;
-      color: #4a2e1b;
     }
 
-    .staff-table td {
-      border: 1px solid #d9b88c;
-      padding: 7px 10px;
+    .credit-table th {
+      width: 150px;
+      background-color: #fff3d1;
+      color: #6b3510;
     }
 
-    /* プロデューサー挨拶枠 */
-    .message-box {
+    .producer-note {
       background-color: #ffffff;
-      border: 1px dashed #c99e67;
-      padding: 12px 14px;
+      border: 1px inset #cccccc;
+      padding: 10px;
       font-size: 13px;
-      line-height: 1.8;
+      color: #3d2817;
     }
 
-    .signature {
-      text-align: right;
-      font-weight: bold;
-      margin-top: 10px;
-      color: #5c3a21;
-    }
-
-    .archive-note-box {
-      background-color: #f4f4f4;
-      border: 1px solid #bbbbbb;
-      padding: 8px 10px;
+    .small-note {
       font-size: 12px;
-      color: #444444;
-    }
-
-    .banner-box {
-      margin-top: 20px;
-      padding: 6px;
-      border: 1px solid #999999;
-      background-color: #f4f4f4;
-      font-size: 11px;
-      text-align: center;
+      color: #666666;
+      margin-top: 12px;
     }
 
     .footer-cell {
@@ -173,11 +140,9 @@
 
 <!--
   ===================================================================
-  [制作メモ - 2001.03.28]
-  深夜25時30分の穴埋め番組として、スポンサーもつかず企画が通った。
-  他のスタッフは収録の立ち会いだけで、人形の管理も編集もすべて私一人に任されている。
-  それでいい。誰にも邪魔されずに進められる。
-  あの日、炎の中で失われたものを、必ずこの手で取り戻す。
+  [制作控え]
+  どんなに形を整えても、失われたものはそのままでは戻らない。
+  だからこそ、欠けた部分を補い、糸を通し続けなければならない。
   ===================================================================
 -->
 
@@ -186,9 +151,7 @@
     <td colspan="2" class="header-cell">
       <div class="sub-title">テレビ武州 深夜のおやすみ番組</div>
       <div class="program-title">★ クマのサキちゃんとゆめの森 ★</div>
-      <div style="font-size:12px; margin-top:4px;">
-        ～ スタッフ・制作クレジット ～
-      </div>
+      <div style="font-size:13px; font-weight:bold; color:#7a2000;">〜 スタッフ・制作紹介 〜</div>
     </td>
   </tr>
 
@@ -198,21 +161,12 @@
       <ul class="menu-list">
         <li>🐻 <a href="sakichan.html">トップページ</a></li>
         <li>📺 <a href="sakichan.html#about">サキちゃんとは？</a></li>
-        <li>📅 <a href="archive.html">これまでの放送記録</a> <span class="new-badge">NEW!</span></li>
+        <li>📅 <a href="archive.html">これまでの放送記録</a></li>
         <li>✉️ <a href="bbs.html">おたより掲示板</a></li>
         <li>🎬 <a href="staff.html">スタッフ・制作</a></li>
       </ul>
-
-      <div class="banner-box">
-        当サイトはリンクフリーです<br>
-        <div style="width:88px; height:31px; margin:6px auto; background:#ffcc66; border:1px solid #8b2500; line-height:31px; font-weight:bold; color:#8b2500;">
-          クマのサキちゃん
-        </div>
-        ※無断転載禁止
-      </div>
     </td>
-
-    <!-- メインコンテンツ -->
+       <!-- メインコンテンツ -->
     <td class="content-cell">
       <div class="section-box">
         <div class="section-heading">■ 番組制作スタッフ</div>
@@ -249,32 +203,17 @@
       </div>
 
       <div class="section-box">
-        <div class="section-heading">■ 番組開始にあたってのごあいさつ</div>
-        <div class="message-box">
-          『クマのサキちゃんとゆめの森』のホームページへお越しいただき、ありがとうございます。<br><br>
-          私事ではございますが、<strong>2000年の秋（11月）</strong>、私はかけがえのない家族を一度に失うという大きな出来事を経験いたしました。<br>
-          深い失意の底にいた私を支えてくれたのが、かつて娘のために縫い上げた一体のクマのぬいぐるみでした。<br><br>
-          「この子をテレビの中で動かして、たくさんのおともだちと遊ばせてあげたい」——そんな想いから、深夜の小さな枠をお借りしてこの番組を立ち上げました。<br>
-          毎週金曜日の深夜、スタジオに遊びに来てくれる純粋なおともだちと触れ合うことが、今の私にとって唯一の生きがいであり、希望です。<br><br>
-          どうか最終回まで、サキちゃんの成長を温かく見守っていただけますと幸いです。
-          <div class="signature">
-            企画・プロデューサー 佐久間 恒一（2001年4月記）
-          </div>
+        <div class="section-heading">■ 制作者よりごあいさつ</div>
+        <div class="producer-note">
+          『クマのサキちゃんとゆめの森』をご覧いただき、本当にありがとうございます。<br><br>
+          以前はローカル局の深夜バラエティー番組を中心に手がけておりましたが、2001年4月より、自宅の工房で手作りした着ぐるみと小さなセットを使って、この子供向け番組を立ち上げました。<br><br>
+          小さな番組ではありますが、スタジオに来てくれたおともだちや、おたよりを送ってくださったご家族の皆さまのおかげで、2003年9月の最終回まで続けることができました。心よりお礼申し上げます。
         </div>
       </div>
 
-      <div class="section-box">
-        <div class="section-heading">■ お問い合わせ先</div>
-        <div style="font-size:12px;">
-          <strong>造形工房 アトリエ・サキ（『クマのサキちゃんとゆめの森』制作室）</strong><br>
-          所在地：埼玉県さいたま市見沼区緑丘 2-14-8（※2004年1月閉鎖）<br>
-          ※番組終了に伴い、電話・郵便での受付はすべて終了いたしました。
-        </div>
-      </div>
-
-      <div class="archive-note-box">
-        <strong>【Webアーカイブ保存注記】</strong><br>
-        当時の番組関係者および過去の報道記録については、<a href="news.html" target="_blank">地域新聞デジタルアーカイブ（過去記事検索）</a> にて関連キーワード（氏名・出来事など）から照会可能です。
+      <div class="small-note">
+        ※2003年9月の番組終了時点の情報をそのまま掲載しています。<br>
+        ※過去の放送記録については「<a href="archive.html">これまでの放送記録</a>」をご覧ください。
       </div>
     </td>
   </tr>
