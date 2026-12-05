@@ -2,501 +2,430 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>クマのサキちゃんとゆめの森 公式ホームページ</title>
+  <title>★クマのサキちゃんとゆめの森★ 公式ホームページ</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    /* 2000年代初期のレトロWeb風スタイル */
     body {
-      margin: 0;
-      padding: 16px 10px 40px;
-      background-color: #fff9db;
-      color: #3b2f26;
-      font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background-color: #fff8dc;
+      background-image: radial-gradient(#f0d890 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: #4a2e1b;
+      font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif;
       font-size: 14px;
-      line-height: 1.75;
+      margin: 0;
+      padding: 16px;
       position: relative;
-      transition: background-color 0.8s ease, color 0.8s ease;
-    }
-
-    /* 5回クリック後に浮かび上がる縫魂教の紋章（logo.jpg）背景レイヤー */
-    #cursed-logo-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      background-image: url("logo.jpg");
-      background-repeat: repeat;
-      background-size: 120px 120px;
-      opacity: 0;
-      filter: contrast(160%) sepia(100%) hue-rotate(-50deg) saturate(420%);
-      animation: pulseLogoBg 3.5s infinite alternate;
-    }
-
-    body.cursed-mode {
-      background-color: #0d0204;
-      color: #f5d0d0;
-    }
-
-    body.cursed-mode #cursed-logo-bg {
-      display: block;
-    }
-
-    @keyframes pulseLogoBg {
-      0% { opacity: 0.24; transform: scale(1); }
-      100% { opacity: 0.45; transform: scale(1.02); }
     }
 
     a {
-      color: #c25900;
+      color: #cc3300;
       text-decoration: underline;
     }
     a:hover {
-      color: #b91c1c;
+      background-color: #ffeb99;
     }
 
-    .page-frame {
-      max-width: 780px;
+    .main-table {
+      width: 720px;
       margin: 0 auto;
       background-color: #ffffff;
-      border: 2px solid #e6b85c;
+      border: 3px double #d2691e;
+      border-collapse: collapse;
       position: relative;
       z-index: 1;
-      transition: background-color 0.8s ease, border-color 0.8s ease;
     }
 
-    body.cursed-mode .page-frame {
-      background-color: rgba(24, 6, 9, 0.90);
-      border-color: #991b1b;
-    }
-
-    .program-header {
-      background-color: #fff0a8;
-      border-bottom: 2px solid #e6b85c;
-      padding: 16px 20px;
+    .header-cell {
+      background-color: #ffcc66;
+      border-bottom: 2px dashed #d2691e;
+      padding: 12px;
       text-align: center;
-      transition: background-color 0.8s ease, border-color 0.8s ease;
-    }
-
-    body.cursed-mode .program-header {
-      background-color: #260509;
-      border-bottom-color: #991b1b;
     }
 
     .program-title {
-      margin: 0;
       font-size: 24px;
       font-weight: bold;
-      color: #9c4200;
+      color: #8b2500;
+      text-shadow: 2px 2px 0px #ffffff;
+      margin: 4px 0;
     }
 
-    body.cursed-mode .program-title {
-      color: #ff3b3b;
-    }
-
-    .broadcast-time {
-      margin: 4px 0 0;
+    .sub-title {
       font-size: 12px;
-      color: #6b4c2a;
+      color: #5c3a21;
     }
 
-    body.cursed-mode .broadcast-time {
-      color: #fca5a5;
+    .counter-box {
+      display: inline-block;
+      background-color: #000000;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      padding: 2px 8px;
+      border: 2px inset #888888;
+      margin-top: 6px;
     }
 
-    .main-layout {
-      display: flex;
-      align-items: stretch;
-    }
-
-    .left-menu {
-      width: 175px;
-      background-color: #fffdf2;
-      border-right: 1px solid #ead093;
-      padding: 14px 10px;
-      flex-shrink: 0;
-    }
-
-    body.cursed-mode .left-menu {
-      background-color: rgba(34, 8, 12, 0.85);
-      border-right-color: #7f1d1d;
+    .menu-cell {
+      width: 170px;
+      vertical-align: top;
+      background-color: #fff3d1;
+      border-right: 2px dashed #d2691e;
+      padding: 12px;
     }
 
     .menu-list {
       list-style: none;
       padding: 0;
-      margin: 0 0 16px 0;
-      font-size: 13px;
+      margin: 0;
     }
 
     .menu-list li {
-      padding: 5px 4px;
-      border-bottom: 1px dotted #e2c78c;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dotted #c99e67;
     }
 
-    body.cursed-mode .menu-list li {
-      border-bottom-color: #5c181e;
+    .content-cell {
+      vertical-align: top;
+      padding: 16px;
+      line-height: 1.7;
     }
 
-    .counter-box {
-      background-color: #ffffff;
-      border: 1px solid #e2c78c;
-      padding: 8px 6px;
-      text-align: center;
-      font-size: 11px;
-    }
-
-    body.cursed-mode .counter-box {
-      background-color: #1f0508;
-      border-color: #7f1d1d;
-    }
-
-    .counter-num {
-      display: inline-block;
-      margin-top: 3px;
-      background-color: #1f2937;
-      color: #4ade80;
-      font-family: "Courier New", monospace;
-      font-weight: bold;
-      font-size: 13px;
-      padding: 1px 6px;
-      letter-spacing: 2px;
-    }
-
-    .content-area {
-      flex: 1;
-      padding: 18px 20px;
-      min-width: 0;
-    }
-
-    .hero-box {
-      background-color: #fffdf5;
-      border: 1px solid #ead093;
-      padding: 14px;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    body.cursed-mode .hero-box {
-      background-color: #26060a;
-      border-color: #b91c1c;
-    }
-
-    .saki-photo-wrap {
-      text-align: center;
-      flex-shrink: 0;
-      margin: 0 auto;
-    }
-
-    .saki-photo {
-      width: 165px;
-      height: 165px;
-      object-fit: cover;
-      border: 2px solid #d4a34a;
-      background-color: #ffffff;
-      cursor: pointer;
-      transition: transform 0.15s ease, filter 0.5s ease, border-color 0.5s ease;
-    }
-
-    .saki-photo:active {
-      transform: scale(0.96);
-    }
-
-    body.cursed-mode .saki-photo {
-      border-color: #ef4444;
-      filter: contrast(165%) invert(90%) hue-rotate(180deg);
-    }
-
-    .saki-caption {
-      font-size: 11px;
-      color: #6b4c2a;
-      margin-top: 4px;
-    }
-
-    body.cursed-mode .saki-caption {
-      color: #f87171;
-    }
-
-    .hero-text {
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .hero-text h2 {
-      margin: 0 0 6px 0;
-      font-size: 17px;
-      color: #9c4200;
-    }
-
-    body.cursed-mode .hero-text h2 {
-      color: #ff4d4d;
-    }
-
-    .cursed-whisper {
-      display: none;
-      margin-top: 8px;
-      padding: 8px 10px;
-      background-color: #3d0409;
-      border-left: 3px solid #ff2222;
-      color: #ffcccc;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    body.cursed-mode .cursed-whisper {
-      display: block;
+    .section-box {
+      border: 1px solid #d2691e;
+      background-color: #fffdf7;
+      padding: 10px;
+      margin-bottom: 16px;
     }
 
     .section-heading {
-      font-size: 15px;
+      background-color: #ffe0a3;
+      color: #7a2000;
       font-weight: bold;
-      color: #7c3500;
-      background-color: #fff4c2;
-      border-left: 4px solid #d4a34a;
-      padding: 4px 10px;
-      margin: 0 0 12px 0;
+      padding: 4px 8px;
+      margin: -10px -10px 10px -10px;
+      border-bottom: 1px solid #d2691e;
     }
 
-    body.cursed-mode .section-heading {
-      background-color: #2e070c;
-      border-left-color: #dc2626;
-      color: #fca5a5;
+    .new-badge {
+      color: #ff0000;
+      font-weight: bold;
+      font-size: 11px;
+      animation: blink 1s step-end infinite;
     }
 
-    .scene-gallery {
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .news-log {
+      height: 110px;
+      overflow-y: scroll;
+      border: 1px inset #cccccc;
+      background-color: #ffffff;
+      padding: 6px;
+      font-size: 12px;
+    }
+
+    /* 番組シーン写真（複数枚） */
+    .scene-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
     }
 
-    .scene-card {
-      background-color: #fffdf7;
-      border: 1px solid #e2c78c;
-      padding: 5px;
+    .scene-item {
+      border: 1px solid #c99e67;
+      background-color: #ffffff;
+      padding: 4px;
       text-align: center;
     }
 
-    body.cursed-mode .scene-card {
-      background-color: #1f0508;
-      border-color: #7f1d1d;
-    }
-
-    .scene-card img {
+    .scene-item img {
       width: 100%;
-      height: 110px;
+      height: 86px;
       object-fit: cover;
-      background-color: #f3f4f6;
       display: block;
-    }
-
-    body.cursed-mode .scene-card img {
-      filter: contrast(135%) brightness(75%) sepia(40%) hue-rotate(-30deg);
+      background-color: #fff7e6;
     }
 
     .scene-cap {
       font-size: 11px;
-      color: #5c4630;
+      color: #5c3a21;
       margin-top: 4px;
-      line-height: 1.4;
     }
 
-    body.cursed-mode .scene-cap {
-      color: #d6a3a3;
-    }
-
-    .video-section {
-      background-color: #fffdf7;
-      border: 1px solid #e2c78c;
-      padding: 12px;
-      margin-bottom: 20px;
+    /* 番組動画枠（1個） */
+    .video-box {
       text-align: center;
     }
 
-    body.cursed-mode .video-section {
-      background-color: #1a0407;
-      border-color: #7f1d1d;
-    }
-
-    .video-frame {
-      max-width: 460px;
-      margin: 0 auto;
-      background-color: #000000;
-      border: 2px solid #9ca3af;
-    }
-
-    .video-frame video {
+    .video-box video {
       width: 100%;
+      max-width: 420px;
       height: auto;
       display: block;
+      margin: 0 auto;
+      background-color: #000000;
+      border: 2px inset #cccccc;
     }
 
-    .video-note {
+    .video-cap {
       font-size: 11px;
-      color: #6b553b;
+      color: #5c3a21;
       margin-top: 6px;
     }
 
-    body.cursed-mode .video-note {
-      color: #fca5a5;
-    }
-
-    .corner-list {
-      background-color: #fffdf7;
-      border: 1px solid #e2c78c;
-      padding: 10px 14px;
-      font-size: 13px;
-    }
-
-    body.cursed-mode .corner-list {
-      background-color: #1f0508;
-      border-color: #7f1d1d;
-    }
-
-    .corner-list p {
-      margin: 0 0 6px 0;
-    }
-    .corner-list p:last-child {
-      margin-bottom: 0;
-    }
-
-    .page-footer {
-      text-align: center;
-      background-color: #fff6cc;
-      border-top: 1px solid #e6b85c;
-      padding: 10px;
+    .banner-box {
+      margin-top: 20px;
+      padding: 6px;
+      border: 1px solid #999999;
+      background-color: #f4f4f4;
       font-size: 11px;
-      color: #6b4c2a;
+      text-align: center;
     }
 
-    body.cursed-mode .page-footer {
-      background-color: #1c0306;
-      border-top-color: #7f1d1d;
-      color: #fca5a5;
+    .footer-cell {
+      background-color: #f5deb3;
+      border-top: 1px solid #d2691e;
+      padding: 8px;
+      text-align: center;
+      font-size: 12px;
     }
 
-    @media (max-width: 640px) {
-      .main-layout {
-        flex-direction: column;
-      }
-      .left-menu {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid #ead093;
-      }
-      .scene-gallery {
-        grid-template-columns: 1fr;
-      }
-      .scene-card img {
-        height: 150px;
-      }
+    /* サキちゃん写真のスタイル */
+    .saki-photo {
+      width: 145px;
+      height: 145px;
+      object-fit: cover;
+      border: 2px solid #c99e67;
+      background-color: #fff7e6;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* 背景に敷き詰めるキーワードレイヤー */
+    #cursed-bg {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.55;
+      letter-spacing: 0.14em;
+      word-break: break-all;
+      color: #6b0000;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+
+    body.glitched #cursed-bg {
+      display: block;
+    }
+
+    .kw-bright {
+      color: #d91e1e;
+      text-shadow: 0 0 6px rgba(255, 0, 0, 0.45);
+    }
+
+    /* 隠しギミック発動時の不気味な反転スタイル */
+    body.glitched {
+      background-color: #0d0000;
+      background-image: none;
+      color: #ff3333;
+    }
+    body.glitched .main-table {
+      background-color: rgba(22, 0, 0, 0.86);
+      border-color: #990000;
+      color: #ff4444;
+    }
+    body.glitched .section-box,
+    body.glitched .menu-cell,
+    body.glitched .header-cell,
+    body.glitched .footer-cell,
+    body.glitched .section-heading,
+    body.glitched .news-log,
+    body.glitched .scene-item,
+    body.glitched .banner-box {
+      background-color: rgba(28, 0, 0, 0.82);
+      border-color: #880000;
+      color: #ff4444;
+    }
+    body.glitched .scene-cap,
+    body.glitched .video-cap {
+      color: #ff6666;
+    }
+    body.glitched .saki-photo,
+    body.glitched .scene-item img {
+      filter: contrast(190%) saturate(180%) hue-rotate(-35deg) brightness(65%);
+      border-color: #ff0000;
     }
   </style>
 </head>
 <body>
 
-<div id="cursed-logo-bg" aria-hidden="true"></div>
+<!-- 5回クリック時に背景一面に敷き詰められる文字レイヤー -->
+<div id="cursed-bg" aria-hidden="true"></div>
 
-<div class="page-frame">
-  <header class="program-header">
-    <h1 class="program-title">クマのサキちゃんとゆめの森</h1>
-    <p class="broadcast-time">テレビ武州 ／ 毎週金曜 深夜25:30〜25:45 放送</p>
-  </header>
+<!--
+  ===================================================================
+  [制作メモ - 2000.11.04]
+  あの日からずっと時間が止まっている。
+  亜紀の誕生日も、血液型も、左目の下の小さなほくろも、全部バラバラになってしまった。
+  でも大丈夫。テレビの向こうから少しずつ集めれば、きっとまた会える。
+  ===================================================================
+-->
 
-  <div class="main-layout">
-    <aside class="left-menu">
+<table class="main-table">
+  <tr>
+    <td colspan="2" class="header-cell">
+      <div class="sub-title">テレビ武州 深夜のおやすみ番組</div>
+      <div class="program-title">★ クマのサキちゃんとゆめの森 ★</div>
+      <marquee behavior="scroll" direction="left" scrollamount="4" style="background:#fff; border:1px solid #d2691e; padding:2px; margin:6px 0; font-size:12px;">
+        ♪ 毎週金曜 深夜25時30分〜放送中！ 早くみんなに会いたいんだよ ♪
+      </marquee>
+      <div style="font-size:12px;">
+        あなたは <span class="counter-box" id="counter">004192</span> 人目のおともだちです！
+      </div>
+    </td>
+  </tr>
+
+  <tr>
+    <!-- 左メニュー -->
+    <td class="menu-cell">
       <ul class="menu-list">
-        <li>・<a href="sakichan.html">トップページ</a></li>
-        <li>・<a href="archive.html">これまでの放送記録</a></li>
-        <li>・<a href="bbs.html">おたより掲示板</a></li>
-        <li>・<a href="staff.html">スタッフ・制作</a></li>
+        <li>🐻 <a href="sakichan.html">トップページ</a></li>
+        <li>📺 <a href="#about">サキちゃんとは？</a></li>
+        <li>📅 <a href="archive.html">これまでの放送記録</a> <span class="new-badge">NEW!</span></li>
+        <li>✉️ <a href="bbs.html">おたより掲示板</a></li>
+        <li>🎬 <a href="staff.html">スタッフ・制作</a></li>
       </ul>
 
-      <div class="counter-box">
-        あなたは<br>
-        <span class="counter-num">018492</span><br>
-        ばんめのおともだち
-      </div>
-    </aside>
-
-    <main class="content-area">
-      <section class="hero-box">
-        <div class="saki-photo-wrap">
-          <img id="saki-photo" src="saki.jpg" alt="クマのサキちゃん" class="saki-photo">
-          <div class="saki-caption" id="saki-caption">▲ クマのサキちゃん</div>
+      <div class="banner-box">
+        当サイトはリンクフリーです<br>
+        <div style="width:88px; height:31px; margin:6px auto; background:#ffcc66; border:1px solid #8b2500; line-height:31px; font-weight:bold; color:#8b2500;">
+          クマのサキちゃん
         </div>
-        <div class="hero-text">
-          <h2>こんにちは！クマのサキちゃんだよ！</h2>
-          <p>
-            『ゆめの森』に住んでいる、工作と歌が大好きな茶色いクマさん。スタジオに遊びに来てくれたおともだちと一緒に、折り紙や紙コップで楽しいおもちゃを作るよ。
-          </p>
-          <div class="cursed-whisper" id="cursed-whisper">
-            「いちばん大切なもの、わけてね。……五つの糸が揃えば、またあの子に会えるから」
+        ※無断転載禁止
+      </div>
+    </td>
+
+    <!-- メインコンテンツ -->
+    <td class="content-cell">
+      <div class="section-box" id="about">
+        <div class="section-heading">■ クマのサキちゃんのご紹介</div>
+        <table style="width:100%; border-collapse:collapse;">
+          <tr>
+            <td style="width:160px; text-align:center; vertical-align:top;">
+              <!-- 番組マスコット写真（クリックギミック付き） -->
+              <img id="saki-illust" class="saki-photo" src="saki.jpg" alt="クマのサキちゃん" title="サキちゃん">
+              <div style="font-size:11px; color:#777; margin-top:4px;">▲サキちゃん（7さい）</div>
+            </td>
+            <td style="vertical-align:top; padding-left:10px;">
+              森の奥からやってきた、工作が大好きなクマの女の子（？）。<br>
+              毎週、スタジオに遊びに来てくれたおともだちと一緒に、楽しいお絵描きや歌をするよ！<br><br>
+              <div style="background:#fff0f0; border:1px dashed #cc0000; padding:6px; font-size:13px;">
+                <strong>★サキちゃんとのやくそく★</strong><br>
+                番組のさいごにサキちゃんが聞いたら、元気よく答えてね！<br>
+                <span style="color:#b30000; font-weight:bold;">「〇〇ちゃんのいちばん大切なもの、サキちゃんにもわけてね」</span>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="section-box">
+        <div class="section-heading">■ 番組シーン写真</div>
+        <div class="scene-grid">
+          <div class="scene-item">
+            <img src="scene1.jpg" alt="番組シーン1">
+            <div class="scene-cap">ゆめの森の入口</div>
+          </div>
+          <div class="scene-item">
+            <img src="scene2.jpg" alt="番組シーン2">
+            <div class="scene-cap">みんなで工作タイム</div>
+          </div>
+          <div class="scene-item">
+            <img src="scene3.jpg" alt="番組シーン3">
+            <div class="scene-cap">おわりのごあいさつ</div>
           </div>
         </div>
-      </section>
-
-      <h3 class="section-heading">番組シーン切り取り写真</h3>
-      <div class="scene-gallery">
-        <div class="scene-card">
-          <img src="scene1.jpg" alt="番組シーン1">
-          <div class="scene-cap">サキちゃんのごあいさつ</div>
-        </div>
-        <div class="scene-card">
-          <img src="scene2.jpg" alt="番組シーン2">
-          <div class="scene-cap">みんなで工作コーナー</div>
-        </div>
-        <div class="scene-card">
-          <img src="scene3.jpg" alt="番組シーン3">
-          <div class="scene-cap">手あそび歌の時間</div>
-        </div>
       </div>
 
-      <h3 class="section-heading">番組映像</h3>
-      <div class="video-section">
-        <div class="video-frame">
+      <div class="section-box">
+        <div class="section-heading">■ 番組映像</div>
+        <div class="video-box">
           <video controls preload="metadata" poster="saki.jpg">
             <source src="program_clip.mp4" type="video/mp4">
             お使いのブラウザは動画再生に対応していません。
           </video>
-        </div>
-        <div class="video-note">
-          ▲ 『クマのサキちゃんとゆめの森』番組クリップ（program_clip.mp4）
+          <div class="video-cap">▲ 番組オープニング・ハイライト映像（program_clip.mp4）</div>
         </div>
       </div>
 
-      <h3 class="section-heading">番組コーナー紹介</h3>
-      <div class="corner-list">
-        <p><strong>・工作コーナー：</strong> 折り紙や空き箱で作る簡単なおもちゃを紹介するよ。</p>
-        <p><strong>・うたと手あそび：</strong> みんなで歌って体を動かそう。</p>
-        <p><strong>・おともだちコーナー：</strong> 遊びに来てくれたおともだちとおしゃべりするよ。</p>
+      <div class="section-box">
+        <div class="section-heading">■ 更新履歴（What's New!）</div>
+        <div class="news-log">
+          <strong>2003/09/26</strong> 第124回（最終回）の放送記録を追加しました。長い間ありがとうございました。<br>
+          <strong>2003/09/19</strong> おたより掲示板の書き込みを一部整理しました。<br>
+          <strong>2003/08/15</strong> 夏休み特別企画！スタジオ見学の募集は終了しました。<br>
+          <strong>2001/04/06</strong> 『クマのサキちゃんとゆめの森』公式ホームページ開設！
+        </div>
       </div>
-    </main>
-  </div>
 
-  <footer class="page-footer">
-    (C) 2001-2003 テレビ武州 / 制作：佐久間恒一
-  </footer>
-</div>
+      <div style="font-size:12px; color:#666666;">
+        ※このホームページは2003年9月の放送終了時のアーカイブ状態を保存しています。<br>
+        ※番組に関するお問い合わせは制作担当（佐久間）まで。
+      </div>
+    </td>
+  </tr>
+
+  <tr>
+    <td colspan="2" class="footer-cell">
+      Copyright (C) 2001-2003 テレビ武州 / 制作・著作：佐久間 恒一 All Rights Reserved.
+    </td>
+  </tr>
+</table>
 
 <script>
-  let sakiClickCount = 0;
-  const sakiPhoto = document.getElementById('saki-photo');
-  const sakiCaption = document.getElementById('saki-caption');
+  // 隠しギミック：サキちゃんの写真を5回クリックすると画面が変質し、背景に「縫魂教」「復活の唄」が敷き詰められる
+  let clickCount = 0;
+  const sakiIllust = document.getElementById('saki-illust');
+  const counterEl = document.getElementById('counter');
+  const cursedBg = document.getElementById('cursed-bg');
 
-  sakiPhoto.addEventListener('click', function() {
-    sakiClickCount++;
-    if (sakiClickCount === 5) {
-      document.body.classList.add('cursed-mode');
-      sakiCaption.textContent = "▲ ずっと、さがしていたよ";
+  function fillCursedBackground() {
+    const words = ["縫魂教", "復活の唄"];
+    let html = "";
+    for (let i = 0; i < 450; i++) {
+      const word = words[i % 2];
+      if (i % 7 === 0) {
+        html += `<span class="kw-bright">${word}</span> `;
+      } else {
+        html += `${word} `;
+      }
+    }
+    cursedBg.innerHTML = html;
+  }
+
+  sakiIllust.addEventListener('click', () => {
+    clickCount++;
+    if (clickCount === 5) {
+      fillCursedBackground();
+      document.body.classList.add('glitched');
+      counterEl.textContent = "20001104"; // 事故の日付に変化
+      alert("「……もうすぐ、あきちゃんに、あえるね」");
     }
   });
 </script>
