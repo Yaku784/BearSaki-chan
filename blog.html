@@ -32,7 +32,7 @@
       color: #b45309;
     }
 
-    /* 3分後に背景をじわじわ埋め尽くすホラー文字レイヤー */
+    /* 50秒後に背景をじわじわ埋め尽くすホラー文字レイヤー */
     #regret-bg {
       display: none;
       position: fixed;
@@ -454,7 +454,7 @@
 </head>
 <body>
 
-<!-- 3分経過後にじわじわ文字で埋まる背景レイヤー -->
+<!-- 50秒経過後にじわじわ文字で埋まる背景レイヤー -->
 <div id="regret-bg" aria-hidden="true"></div>
 
 <div class="blog-container">
@@ -837,10 +837,10 @@
       secretEl.classList.add('unlocked');
       secretEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-      // 未公開記事が表示されてから3分（180,000ミリ秒）後に背景の侵食演出を開始
+      // 未公開記事が表示されてから50秒後に背景の侵食演出を開始
       if (!hauntTimerStarted) {
         hauntTimerStarted = true;
-        setTimeout(startCreepingRegretBackground, 180000);
+        setTimeout(startCreepingRegretBackground, 50000);
       }
     } else {
       errorEl.textContent = "パスワードが違います。（ヒント：「あの日」を8桁の数字で入力）";
