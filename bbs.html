@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>おたより掲示板 - ★クマのサキちゃんとゆめの森★</title>
   <style>
+    /* 2000年代初期のレトロWeb風スタイル（sakichan.html 準拠） */
     body {
       background-color: #fff8dc;
       background-image: radial-gradient(#f0d890 1px, transparent 1px);
@@ -40,7 +40,7 @@
     }
 
     .program-title {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: bold;
       color: #8b2500;
       text-shadow: 2px 2px 0px #ffffff;
@@ -72,42 +72,73 @@
       border-bottom: 1px dotted #c99e67;
     }
 
+    .new-badge {
+      color: #ff0000;
+      font-weight: bold;
+      font-size: 11px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .banner-box {
+      margin-top: 20px;
+      padding: 6px;
+      border: 1px solid #999999;
+      background-color: #f4f4f4;
+      font-size: 11px;
+      text-align: center;
+    }
+
     .content-cell {
       vertical-align: top;
       padding: 16px;
       line-height: 1.7;
     }
 
-    .bbs-intro {
+    .section-box {
       border: 1px solid #d2691e;
       background-color: #fffdf7;
       padding: 10px;
       margin-bottom: 16px;
-      font-size: 13px;
+    }
+
+    .section-heading {
+      background-color: #ffe0a3;
+      color: #7a2000;
+      font-weight: bold;
+      padding: 4px 8px;
+      margin: -10px -10px 10px -10px;
+      border-bottom: 1px solid #d2691e;
     }
 
     .closed-notice {
       background-color: #fff0f0;
       border: 1px dashed #cc0000;
       color: #990000;
-      padding: 6px 10px;
+      padding: 6px 8px;
       margin-top: 8px;
       font-size: 12px;
       font-weight: bold;
     }
 
-    /* 投稿記事ボックス */
     .post-box {
       border: 1px solid #c99e67;
-      background-color: #fffdf9;
-      margin-bottom: 14px;
-      padding: 10px 12px;
+      background-color: #ffffff;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+    }
+
+    .post-box:last-child {
+      margin-bottom: 0;
     }
 
     .post-header {
-      border-bottom: 1px dotted #d2691e;
+      border-bottom: 1px dotted #c99e67;
       padding-bottom: 4px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-size: 13px;
     }
 
@@ -129,19 +160,18 @@
     }
 
     .post-body {
-      font-size: 13.5px;
+      font-size: 13px;
       margin-bottom: 8px;
     }
 
     .admin-reply {
-      background-color: #fff6e0;
-      border-left: 3px solid #e68a00;
-      padding: 6px 10px;
-      font-size: 12.5px;
+      background-color: #fff3d1;
+      border-left: 3px solid #d2691e;
+      padding: 6px 8px;
+      font-size: 12px;
       color: #5c3a21;
     }
 
-    /* データ破損投稿のスタイル */
     .post-box.corrupted {
       background-color: #f9f5f5;
       border-color: #a87c7c;
@@ -151,11 +181,10 @@
       background-color: #2b1111;
       color: #ff6666;
       font-family: "Courier New", "MS PGothic", monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: bold;
-      padding: 8px 10px;
+      padding: 6px 8px;
       border: 1px inset #884444;
-      letter-spacing: 0.04em;
     }
 
     .footer-cell {
@@ -174,7 +203,9 @@
     <td colspan="2" class="header-cell">
       <div class="sub-title">テレビ武州 深夜のおやすみ番組</div>
       <div class="program-title">★ クマのサキちゃんとゆめの森 ★</div>
-      <div style="font-size:13px; font-weight:bold; color:#7a2000;">〜 みんなのおたより掲示板 〜</div>
+      <marquee behavior="scroll" direction="left" scrollamount="4" style="background:#fff; border:1px solid #d2691e; padding:2px; margin:6px 0; font-size:12px;">
+        ♪ みんなのおたより掲示板！ 番組の感想やメッセージを書いてね ♪
+      </marquee>
     </td>
   </tr>
 
@@ -183,7 +214,7 @@
     <td class="menu-cell">
       <ul class="menu-list">
         <li>🐻 <a href="sakichan.html">トップページ</a></li>
-        <li>📺 <a href="#about">サキちゃんとは？</a></li>
+        <li>📺 <a href="sakichan.html#about">サキちゃんとは？</a></li>
         <li>📅 <a href="archive.html">これまでの放送記録</a> <span class="new-badge">NEW!</span></li>
         <li>✉️ <a href="bbs.html">おたより掲示板</a></li>
         <li>🎬 <a href="staff.html">スタッフ・制作</a></li>
@@ -200,281 +231,287 @@
 
     <!-- メインコンテンツ -->
     <td class="content-cell">
-      <div class="bbs-intro">
-        番組を見てくれたおともだちや、おとうさん・おかあさんからのメッセージ掲示板です！<br>
-        サキちゃんへの質問や、つくった工作の感想などを書いてね♪
-        <div class="closed-notice">
-          ※2003年9月の番組放送終了に伴い、新規の書き込み受付は終了いたしました。現在は過去ログのみ閲覧できます。
+      <div class="section-box">
+        <div class="section-heading">■ おたより掲示板について</div>
+        <div style="font-size:13px;">
+          番組を見てくれたおともだちや、おとうさん・おかあさんからのメッセージ掲示板です！<br>
+          サキちゃんへの質問や、つくった工作の感想などを書いてね♪
+          <div class="closed-notice">
+            ※2003年9月の番組放送終了に伴い、新規の書き込み受付は終了いたしました。現在は過去ログのみ閲覧できます。
+          </div>
         </div>
       </div>
 
-      <!-- [18] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[18]</span>
-          <span class="post-subject">2年半おつかれさまでした！</span>
-          <div class="post-meta">投稿者：<strong>ゆうくんママ（大宮区）</strong> ／ 投稿日：2003/09/27 10:15</div>
+      <div class="section-box">
+        <div class="section-heading">■ 過去ログ一覧（全18件）</div>
+
+        <!-- [18] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[18]</span>
+            <span class="post-subject">2年半おつかれさまでした！</span>
+            <div class="post-meta">投稿者：<strong>ゆうくんママ（大宮区）</strong> ／ 投稿日：2003/09/27 10:15</div>
+          </div>
+          <div class="post-body">
+            昨日の最終回、息子と一緒に朝ご飯を食べながらビデオで見ました！<br>
+            最後にお別れの歌が流れたとき、息子がテレビの前で一生懸命手を振っていて、親の私も思わず涙ぐんでしまいました。毎週の楽しみを本当にありがとうございました！
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            ゆうくんママさん、温かいメッセージありがとうございます！サキちゃんも画面の向こうでゆうくんが手を振ってくれていたのをきっと喜んでいます。またいつかお会いできる日を楽しみにしています！
+          </div>
         </div>
-        <div class="post-body">
-          昨日の最終回、息子と一緒に朝ご飯を食べながらビデオで見ました！<br>
-          最後にお別れの歌が流れたとき、息子がテレビの前で一生懸命手を振っていて、親の私も思わず涙ぐんでしまいました。毎週の楽しみを本当にありがとうございました！
+
+        <!-- [17] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[17]</span>
+            <span class="post-subject">サキちゃんありがとう！！</span>
+            <div class="post-meta">投稿者：<strong>みさき（6さい）＆母</strong> ／ 投稿日：2003/09/26 18:42</div>
+          </div>
+          <div class="post-body">
+            さきちゃんへ さいしゅうかいさみしいです。またゆめのもりにあそびにいきたいです。おりがみで作ったくまさん、たからものにするね！（母代筆）
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            みさきちゃん、おたよりありがとう！おりがみのくまさん、大切にしてくれてサキちゃんもとっても嬉しいよ。これからも工作たくさん楽しんでね！
+          </div>
         </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          ゆうくんママさん、温かいメッセージありがとうございます！サキちゃんも画面の向こうでゆうくんが手を振ってくれていたのをきっと喜んでいます。またいつかお会いできる日を楽しみにしています！
+
+        <!-- [16] データ破損 -->
+        <div class="post-box corrupted">
+          <div class="post-header">
+            <span class="post-no">[16]</span>
+            <span class="post-subject">■文字化け■</span>
+            <div class="post-meta">投稿者：<strong>北野（きたの）</strong> ／ 投稿日：2003/08/09 --:--</div>
+          </div>
+          <div class="corrupted-msg">
+            [※該当データは破損しているため表示できません / Error: Corrupted Record 0x8F2A]
+          </div>
+        </div>
+
+        <!-- [15] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[15]</span>
+            <span class="post-subject">夏休みの工作にぴったりでした</span>
+            <div class="post-meta">投稿者：<strong>川口のおとうさん</strong> ／ 投稿日：2003/07/28 21:05</div>
+          </div>
+          <div class="post-body">
+            先週の放送で紹介していた「牛乳パックのパクパクワニ」、日曜日に5歳の娘と一緒に作ってみました！<br>
+            口をパクパク動かしながらずっと遊んでいます。家にある廃材で簡単に作れるので助かります。
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            お父さんとの工作タイム、素敵ですね！来週は紙皿を使ったフリスビー作りを予定していますので、ぜひまた挑戦してみてください。
+          </div>
+        </div>
+
+        <!-- [14] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[14]</span>
+            <span class="post-subject">サキちゃんのぬいぐるみは売ってませんか？</span>
+            <div class="post-meta">投稿者：<strong>はるかママ</strong> ／ 投稿日：2003/05/14 14:20</div>
+          </div>
+          <div class="post-body">
+            娘がサキちゃんの大ファンで、「寝るときもサキちゃんと一緒がいい！」と言っています。テレビ局のショップか何かでぬいぐるみやグッズの販売予定はありませんか？
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            お問い合わせありがとうございます。申し訳ありませんが、サキちゃんは手作り一点ものの着ぐるみのた め、現在のところ市販グッズの予定はございません……。よろしければ画用紙で作る「サキちゃんお面」の型紙を今度ホームページに載せますね！
+          </div>
+        </div>
+
+        <!-- [13] データ破損 -->
+        <div class="post-box corrupted">
+          <div class="post-header">
+            <span class="post-no">[13]</span>
+            <span class="post-subject">■文字化け■</span>
+            <div class="post-meta">投稿者：<strong>高橋（たかはし）</strong> ／ 投稿日：2003/03/22 --:--</div>
+          </div>
+          <div class="corrupted-msg">
+            [※該当データは破損しているため表示できません / Error: Corrupted Record 0x7C19]
+          </div>
+        </div>
+
+        <!-- [12] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[12]</span>
+            <span class="post-subject">幼稚園で手あそび歌が流行ってます</span>
+            <div class="post-meta">投稿者：<strong>浦和の保育士</strong> ／ 投稿日：2003/02/03 19:50</div>
+          </div>
+          <div class="post-body">
+            さいたま市内の幼稚園で働いています。最近、園児たちの間で『ゆめの森』のオープニング手あそび歌が大人気で、お帰りの会の前にみんなで歌っています！これからも楽しいお歌をよろしくお願いします。
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            幼稚園で歌ってくださっているとは感激です！あの歌は私が作詞・作曲したオリジナル曲なので、子供たちが口ずさんでくれていると聞いて制作の励みになります。
+          </div>
+        </div>
+
+        <!-- [11] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[11]</span>
+            <span class="post-subject">深夜枠なので毎週タイマー録画してます</span>
+            <div class="post-meta">投稿者：<strong>けんた母（上尾市）</strong> ／ 投稿日：2002/12/11 11:30</div>
+          </div>
+          <div class="post-body">
+            金曜深夜1時半放送なのでリアルタイムでは見られませんが、毎週ビデオテープにタイマー録画して土曜の朝に見ています。夕方の時間帯に再放送してくれたらもっとたくさんのお友達が見られるのに〜！
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            毎週録画してくださりありがとうございます！編成枠の都合で深夜の放送となっておりますが、朝のひとときに楽しんでいただけて何よりです。
+          </div>
+        </div>
+
+        <!-- [10] データ破損 -->
+        <div class="post-box corrupted">
+          <div class="post-header">
+            <span class="post-no">[10]</span>
+            <span class="post-subject">■文字化け■</span>
+            <div class="post-meta">投稿者：<strong>田辺（たなべ）</strong> ／ 投稿日：2002/10/05 --:--</div>
+          </div>
+          <div class="corrupted-msg">
+            [※該当データは破損しているため表示できません / Error: Corrupted Record 0x5E04]
+          </div>
+        </div>
+
+        <!-- [9] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[9]</span>
+            <span class="post-subject">紙コップのけん玉できました！</span>
+            <div class="post-meta">投稿者：<strong>りょうた（5さい）</strong> ／ 投稿日：2002/08/19 16:12</div>
+          </div>
+          <div class="post-body">
+            さきちゃんこんにちは。きのうテレビでやってたかみコップのけんだまをママとつくりました。3かいれんぞくではいったよ！
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            りょうたくん、3回連続成功すごいね！サキちゃんも本番では1回しか入らなかったから、りょうたくんの勝ちだね！
+          </div>
+        </div>
+
+        <!-- [8] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[8]</span>
+            <span class="post-subject">素朴な雰囲気が大好きです</span>
+            <div class="post-meta">投稿者：<strong>与野の主婦</strong> ／ 投稿日：2002/06/24 13:40</div>
+          </div>
+          <div class="post-body">
+            最近の子供番組は派手なCGやアニメばかりですが、『ゆめの森』は手作りの温かみがあって親の私までほっこりします。サキちゃんのちょっとのんびりした話し方も可愛らしいですね。
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            温かいお言葉ありがとうございます。小さな工房で一つひとつ手作りしているセットですので、そう言っていただけると報われます。
+          </div>
+        </div>
+
+        <!-- [7] データ破損 -->
+        <div class="post-box corrupted">
+          <div class="post-header">
+            <span class="post-no">[7]</span>
+            <span class="post-subject">■文字化け■</span>
+            <div class="post-meta">投稿者：<strong>小島（こじま）</strong> ／ 投稿日：2002/04/13 --:--</div>
+          </div>
+          <div class="corrupted-msg">
+            [※該当データは破損しているため表示できません / Error: Corrupted Record 0x4A88]
+          </div>
+        </div>
+
+        <!-- [6] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[6]</span>
+            <span class="post-subject">お絵描きコーナーに送った絵が紹介されました！</span>
+            <div class="post-meta">投稿者：<strong>あやのママ（越谷市）</strong> ／ 投稿日：2002/02/09 10:05</div>
+          </div>
+          <div class="post-body">
+            先月郵送した娘の似顔絵ハガキが昨日の放送で紹介されて、朝から家族で大騒ぎでした！サキちゃんに名前を呼んでもらえて、娘は一日中ニコニコしています。記念のビデオは永久保存版にします！
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            あやのちゃんの元気な絵、とっても上手に描けていましたよ！スタジオの壁にも大切に飾らせていただいています。
+          </div>
+        </div>
+
+        <!-- [5] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[5]</span>
+            <span class="post-subject">クリスマス工作楽しみにしてます</span>
+            <div class="post-meta">投稿者：<strong>だいきパパ</strong> ／ 投稿日：2001/12/08 22:15</div>
+          </div>
+          <div class="post-body">
+            来週はクリスマス回とのこと、息子と一緒に折り紙とモールを用意して待っています！サンタさんの帽子を作るのかな？
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            お楽しみに！モールと綿を使って、ふわふわのサンタ飾りを作る予定ですので、ぜひ親子で挑戦してみてください。
+          </div>
+        </div>
+
+        <!-- [4] データ破損 -->
+        <div class="post-box corrupted">
+          <div class="post-header">
+            <span class="post-no">[4]</span>
+            <span class="post-subject">■文字化け■</span>
+            <div class="post-meta">投稿者：<strong>江口（えぐち）</strong> ／ 投稿日：2001/10/19 --:--</div>
+          </div>
+          <div class="corrupted-msg">
+            [※該当データは破損しているため表示できません / Error: Corrupted Record 0x1F03]
+          </div>
+        </div>
+
+        <!-- [3] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[3]</span>
+            <span class="post-subject">おたよりの宛先を教えてください</span>
+            <div class="post-meta">投稿者：<strong>さいたま市民</strong> ／ 投稿日：2001/07/14 15:22</div>
+          </div>
+          <div class="post-body">
+            子供がサキちゃんにファンレターを書きたいと言っているのですが、ハガキの送り先はテレビ武州の番組係宛てで届きますか？
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            はい、テレビ武州『クマのサキちゃんとゆめの森』おたより係宛てにお送りいただければ、責任を持ってサキちゃんにお渡しします！
+          </div>
+        </div>
+
+        <!-- [2] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[2]</span>
+            <span class="post-subject">偶然チャンネルを合わせて見つけました！</span>
+            <div class="post-meta">投稿者：<strong>夜更かしママ</strong> ／ 投稿日：2001/04/21 02:10</div>
+          </div>
+          <div class="post-body">
+            赤ちゃんの夜泣きであやしているときにテレビをつけたら、可愛いクマの番組がやっていてびっくりしました。深夜にほっとする優しい番組ですね。応援しています！
+          </div>
+          <div class="admin-reply">
+            <strong>＞ 制作担当（佐久間）より：</strong><br>
+            深夜の放送をご覧いただきありがとうございます！夜更かしのお母さん方にも楽しんでいただけるよう、温かい番組作りを心がけていきます。
+          </div>
+        </div>
+
+        <!-- [1] -->
+        <div class="post-box">
+          <div class="post-header">
+            <span class="post-no">[1]</span>
+            <span class="post-subject">おたより掲示板オープンのお知らせ</span>
+            <div class="post-meta">投稿者：<strong>制作担当（佐久間）</strong> ／ 投稿日：2001/04/06 12:00</div>
+          </div>
+          <div class="post-body">
+            『クマのサキちゃんとゆめの森』公式おたより掲示板を開設しました！<br>
+            番組のご感想や、サキちゃんへのメッセージなど、お気軽に書き込んでくださいね。
+          </div>
         </div>
       </div>
-
-      <!-- [17] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[17]</span>
-          <span class="post-subject">サキちゃんありがとう！！</span>
-          <div class="post-meta">投稿者：<strong>みさき（6さい）＆母</strong> ／ 投稿日：2003/09/26 18:42</div>
-        </div>
-        <div class="post-body">
-          さきちゃんへ さいしゅうかいさみしいです。またゆめのもりにあそびにいきたいです。おりがみで作ったくまさん、たからものにするね！（母代筆）
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          みさきちゃん、おたよりありがとう！おりがみのくまさん、大切にしてくれてサキちゃんもとっても嬉しいよ。これからも工作たくさん楽しんでね！
-        </div>
-      </div>
-
-      <!-- [16] 失踪者5：北野愛希の親（データ破損） -->
-      <div class="post-box corrupted">
-        <div class="post-header">
-          <span class="post-no">[16]</span>
-          <span class="post-subject">■文字化け■</span>
-          <div class="post-meta">投稿者：<strong>北野（きたの）</strong> ／ 投稿日：2003/08/09 --:--</div>
-        </div>
-        <div class="corrupted-msg">
-          [※該当データは破損しているため表示できません / Error: Corrupted Record 0x8F2A]
-        </div>
-      </div>
-
-      <!-- [15] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[15]</span>
-          <span class="post-subject">夏休みの工作にぴったりでした</span>
-          <div class="post-meta">投稿者：<strong>川口のおとうさん</strong> ／ 投稿日：2003/07/28 21:05</div>
-        </div>
-        <div class="post-body">
-          先週の放送で紹介していた「牛乳パックのパクパクワニ」、日曜日に5歳の娘と一緒に作ってみました！<br>
-          口をパクパク動かしながらずっと遊んでいます。家にある廃材で簡単に作れるので助かります。
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          お父さんとの工作タイム、素敵ですね！来週は紙皿を使ったフリスビー作りを予定していますので、ぜひまた挑戦してみてください。
-        </div>
-      </div>
-
-      <!-- [14] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[14]</span>
-          <span class="post-subject">サキちゃんのぬいぐるみは売ってませんか？</span>
-          <div class="post-meta">投稿者：<strong>はるかママ</strong> ／ 投稿日：2003/05/14 14:20</div>
-        </div>
-        <div class="post-body">
-          娘がサキちゃんの大ファンで、「寝るときもサキちゃんと一緒がいい！」と言っています。テレビ局のショップか何かでぬいぐるみやグッズの販売予定はありませんか？
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          お問い合わせありがとうございます。申し訳ありませんが、サキちゃんは手作り一点ものの着ぐるみのた め、現在のところ市販グッズの予定はございません……。よろしければ画用紙で作る「サキちゃんお面」の型紙を今度ホームページに載せますね！
-        </div>
-      </div>
-
-      <!-- [13] 失踪者4：高橋悠真の親（データ破損） -->
-      <div class="post-box corrupted">
-        <div class="post-header">
-          <span class="post-no">[13]</span>
-          <span class="post-subject">■文字化け■</span>
-          <div class="post-meta">投稿者：<strong>高橋（たかはし）</strong> ／ 投稿日：2003/03/22 --:--</div>
-        </div>
-        <div class="corrupted-msg">
-          [※該当データは破損しているため表示できません / Error: Corrupted Record 0x7C19]
-        </div>
-      </div>
-
-      <!-- [12] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[12]</span>
-          <span class="post-subject">幼稚園で手あそび歌が流行ってます</span>
-          <div class="post-meta">投稿者：<strong>浦和の保育士</strong> ／ 投稿日：2003/02/03 19:50</div>
-        </div>
-        <div class="post-body">
-          さいたま市内の幼稚園で働いています。最近、園児たちの間で『ゆめの森』のオープニング手あそび歌が大人気で、お帰りの会の前にみんなで歌っています！これからも楽しいお歌をよろしくお願いします。
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          幼稚園で歌ってくださっているとは感激です！あの歌は私が作詞・作曲したオリジナル曲なので、子供たちが口ずさんでくれていると聞いて制作の励みになります。
-        </div>
-      </div>
-
-      <!-- [11] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[11]</span>
-          <span class="post-subject">深夜枠なので毎週タイマー録画してます</span>
-          <div class="post-meta">投稿者：<strong>けんた母（上尾市）</strong> ／ 投稿日：2002/12/11 11:30</div>
-        </div>
-        <div class="post-body">
-          金曜深夜1時半放送なのでリアルタイムでは見られませんが、毎週ビデオテープにタイマー録画して土曜の朝に見ています。夕方の時間帯に再放送してくれたらもっとたくさんのお友達が見られるのに〜！
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          毎週録画してくださりありがとうございます！編成枠の都合で深夜の放送となっておりますが、朝のひとときに楽しんでいただけて何よりです。
-        </div>
-      </div>
-
-      <!-- [10] 失踪者3：田辺春奈の親（データ破損） -->
-      <div class="post-box corrupted">
-        <div class="post-header">
-          <span class="post-no">[10]</span>
-          <span class="post-subject">■文字化け■</span>
-          <div class="post-meta">投稿者：<strong>田辺（たなべ）</strong> ／ 投稿日：2002/10/05 --:--</div>
-        </div>
-        <div class="corrupted-msg">
-          [※該当データは破損しているため表示できません / Error: Corrupted Record 0x5E04]
-        </div>
-      </div>
-
-      <!-- [9] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[9]</span>
-          <span class="post-subject">紙コップのけん玉できました！</span>
-          <div class="post-meta">投稿者：<strong>りょうた（5さい）</strong> ／ 投稿日：2002/08/19 16:12</div>
-        </div>
-        <div class="post-body">
-          さきちゃんこんにちは。きのうテレビでやってたかみコップのけんだまをママとつくりました。3かいれんぞくではいったよ！
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          りょうたくん、3回連続成功すごいね！サキちゃんも本番では1回しか入らなかったから、りょうたくんの勝ちだね！
-        </div>
-      </div>
-
-      <!-- [8] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[8]</span>
-          <span class="post-subject">素朴な雰囲気が大好きです</span>
-          <div class="post-meta">投稿者：<strong>与野の主婦</strong> ／ 投稿日：2002/06/24 13:40</div>
-        </div>
-        <div class="post-body">
-          最近の子供番組は派手なCGやアニメばかりですが、『ゆめの森』は手作りの温かみがあって親の私までほっこりします。サキちゃんのちょっとのんびりした話し方も可愛らしいですね。
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          温かいお言葉ありがとうございます。小さな工房で一つひとつ手作りしているセットですので、そう言っていただけると報われます。
-        </div>
-      </div>
-
-      <!-- [7] 失踪者2：小島直哉の親（データ破損） -->
-      <div class="post-box corrupted">
-        <div class="post-header">
-          <span class="post-no">[7]</span>
-          <span class="post-subject">■文字化け■</span>
-          <div class="post-meta">投稿者：<strong>小島（こじま）</strong> ／ 投稿日：2002/04/13 --:--</div>
-        </div>
-        <div class="corrupted-msg">
-          [※該当データは破損しているため表示できません / Error: Corrupted Record 0x4A88]
-        </div>
-      </div>
-
-      <!-- [6] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[6]</span>
-          <span class="post-subject">お絵描きコーナーに送った絵が紹介されました！</span>
-          <div class="post-meta">投稿者：<strong>あやのママ（越谷市）</strong> ／ 投稿日：2002/02/09 10:05</div>
-        </div>
-        <div class="post-body">
-          先月郵送した娘の似顔絵ハガキが昨日の放送で紹介されて、朝から家族で大騒ぎでした！サキちゃんに名前を呼んでもらえて、娘は一日中ニコニコしています。記念のビデオは永久保存版にします！
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          あやのちゃんの元気な絵、とっても上手に描けていましたよ！スタジオの壁にも大切に飾らせていただいています。
-        </div>
-      </div>
-
-      <!-- [5] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[5]</span>
-          <span class="post-subject">クリスマス工作楽しみにしてます</span>
-          <div class="post-meta">投稿者：<strong>だいきパパ</strong> ／ 投稿日：2001/12/08 22:15</div>
-        </div>
-        <div class="post-body">
-          来週はクリスマス回とのこと、息子と一緒に折り紙とモールを用意して待っています！サンタさんの帽子を作るのかな？
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          お楽しみに！モールと綿を使って、ふわふわのサンタ飾りを作る予定ですので、ぜひ親子で挑戦してみてください。
-        </div>
-      </div>
-
-      <!-- [4] 失踪者1：江口理子の親（データ破損） -->
-      <div class="post-box corrupted">
-        <div class="post-header">
-          <span class="post-no">[4]</span>
-          <span class="post-subject">■文字化け■</span>
-          <div class="post-meta">投稿者：<strong>江口（えぐち）</strong> ／ 投稿日：2001/10/19 --:--</div>
-        </div>
-        <div class="corrupted-msg">
-          [※該当データは破損しているため表示できません / Error: Corrupted Record 0x1F03]
-        </div>
-      </div>
-
-      <!-- [3] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[3]</span>
-          <span class="post-subject">おたよりの宛先を教えてください</span>
-          <div class="post-meta">投稿者：<strong>さいたま市民</strong> ／ 投稿日：2001/07/14 15:22</div>
-        </div>
-        <div class="post-body">
-          子供がサキちゃんにファンレターを書きたいと言っているのですが、ハガキの送り先はテレビ武州の番組係宛てで届きますか？
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          はい、テレビ武州『クマのサキちゃんとゆめの森』おたより係宛てにお送りいただければ、責任を持ってサキちゃんにお渡しします！
-        </div>
-      </div>
-
-      <!-- [2] 一般投稿 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[2]</span>
-          <span class="post-subject">偶然チャンネルを合わせて見つけました！</span>
-          <div class="post-meta">投稿者：<strong>夜更かしママ</strong> ／ 投稿日：2001/04/21 02:10</div>
-        </div>
-        <div class="post-body">
-          赤ちゃんの夜泣きであやしているときにテレビをつけたら、可愛いクマの番組がやっていてびっくりしました。深夜にほっとする優しい番組ですね。応援しています！
-        </div>
-        <div class="admin-reply">
-          <strong>＞ 制作担当（佐久間）より：</strong><br>
-          深夜の放送をご覧いただきありがとうございます！夜更かしのお母さん方にも楽しんでいただけるよう、温かい番組作りを心がけていきます。
-        </div>
-      </div>
-
-      <!-- [1] 管理人挨拶 -->
-      <div class="post-box">
-        <div class="post-header">
-          <span class="post-no">[1]</span>
-          <span class="post-subject">おたより掲示板オープンのお知らせ</span>
-          <div class="post-meta">投稿者：<strong>制作担当（佐久間）</strong> ／ 投稿日：2001/04/06 12:00</div>
-        </div>
-        <div class="post-body">
-          『クマのサキちゃんとゆめの森』公式おたより掲示板を開設しました！<br>
-          番組のご感想や、サキちゃんへのメッセージなど、お気軽に書き込んでくださいね。
-        </div>
-      </div>
-
     </td>
   </tr>
 
