@@ -130,7 +130,7 @@
       font-size: 12px;
     }
 
-    /* 番組シーン写真（横長4:3比率） */
+    /* 番組シーン写真（横長4:3比率に合わせて調整） */
     .scene-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -159,7 +159,7 @@
       margin-top: 4px;
     }
 
-    /* 番組動画枠 */
+    /* 番組動画枠（横長映像に合わせて調整） */
     .video-box {
       text-align: center;
     }
@@ -268,14 +268,10 @@
     body.glitched .video-cap {
       color: #ff6666;
     }
-    body.glitched .saki-photo {
+    body.glitched .saki-photo,
+    body.glitched .scene-item img {
       filter: contrast(190%) saturate(180%) hue-rotate(-35deg) brightness(65%);
       border-color: #ff0000;
-    }
-    body.glitched .scene-item img {
-      background-color: #140000;
-      filter: contrast(150%) sepia(100%) hue-rotate(-45deg) saturate(350%);
-      border: 1px solid #990000;
     }
   </style>
 </head>
@@ -336,7 +332,7 @@
             <td style="width:160px; text-align:center; vertical-align:top;">
               <!-- 番組マスコット写真（クリックギミック付き） -->
               <img id="saki-illust" class="saki-photo" src="saki.jpg" alt="クマのサキちゃん" title="サキちゃん">
-              <div style="font-size:11px; color:#777; margin-top:4px;">▲サキちゃん（7さい）</div>
+              <div id="saki-caption" style="font-size:11px; color:#777; margin-top:4px;">▲サキちゃん（7さい）</div>
             </td>
             <td style="vertical-align:top; padding-left:10px;">
               森の奥からやってきた、工作が大好きなクマの女の子（？）。<br>
@@ -373,10 +369,11 @@
         <div class="section-heading">■ 番組映像</div>
         <div class="video-box">
           <video controls preload="metadata" poster="scene1.jpg">
+            <source src="video_1.mp4" type="video/mp4">
             <source src="program_clip.mp4" type="video/mp4">
             お使いのブラウザは動画再生に対応していません。
           </video>
-          <div class="video-cap">▲ 番組オープニング・ハイライト映像</div>
+          <div class="video-cap">▲ 番組映像</div>
         </div>
       </div>
 
@@ -405,12 +402,14 @@
 </table>
 
 <script>
-  // 隠しギミック：サキちゃんの写真を5回クリックすると画面が変質し、背景に「ゴメンナサイ」「ユルシテ」が敷き詰められ、シーン画像が縫魂教の紋章(logo.jpg)に切り替わる
+  // 隠しギミック：サキちゃんの写真を5回クリックすると画面が変質し、
+  // 背景に「ゴメンナサイ」「ユルシテ」が敷き詰められ、写真がaki.jpg・logo.jpgに変化する
   let clickCount = 0;
   const sakiIllust = document.getElementById('saki-illust');
+  const sakiCaption = document.getElementById('saki-caption');
   const counterEl = document.getElementById('counter');
   const cursedBg = document.getElementById('cursed-bg');
-  const sceneImages = document.querySelectorAll('.scene-img');
+  const sceneImgs = document.querySelectorAll('.scene-img');
 
   function fillCursedBackground() {
     const words = ["ゴメンナサイ", "ユルシテ"];
@@ -430,9 +429,12 @@
     clickCount++;
     if (clickCount === 5) {
       fillCursedBackground();
-      sceneImages.forEach(img => {
+      sakiIllust.src = "aki.jpg";
+      sakiIllust.alt = "亜紀";
+      sakiCaption.textContent = "▲あき";
+      sceneImgs.forEach((img) => {
         img.src = "logo.jpg";
-        img.alt = "縫魂教の紋章";
+        img.alt = "縫魂教 紋章";
       });
       document.body.classList.add('glitched');
       counterEl.textContent = "20001104"; // 事故の日付に変化
