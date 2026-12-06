@@ -130,7 +130,7 @@
       font-size: 12px;
     }
 
-    /* 番組シーン写真（複数枚） */
+    /* 番組シーン写真（横長4:3比率に合わせて調整） */
     .scene-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -146,8 +146,9 @@
 
     .scene-item img {
       width: 100%;
-      height: 86px;
-      object-fit: cover;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      object-fit: contain;
       display: block;
       background-color: #fff7e6;
     }
@@ -158,14 +159,15 @@
       margin-top: 4px;
     }
 
-    /* 番組動画枠（1個） */
+    /* 番組動画枠（横長映像に合わせて調整） */
     .video-box {
       text-align: center;
     }
 
     .video-box video {
       width: 100%;
-      max-width: 420px;
+      max-width: 480px;
+      aspect-ratio: 4 / 3;
       height: auto;
       display: block;
       margin: 0 auto;
@@ -350,15 +352,15 @@
         <div class="scene-grid">
           <div class="scene-item">
             <img src="scene1.jpg" alt="番組シーン1">
-            <div class="scene-cap">ゆめの森の入口</div>
+            <div class="scene-cap">「みんな、こんにちは！」</div>
           </div>
           <div class="scene-item">
             <img src="scene2.jpg" alt="番組シーン2">
-            <div class="scene-cap">みんなで工作タイム</div>
+            <div class="scene-cap">工作コーナー：森の動物づくり</div>
           </div>
           <div class="scene-item">
             <img src="scene3.jpg" alt="番組シーン3">
-            <div class="scene-cap">おわりのごあいさつ</div>
+            <div class="scene-cap">おわかれの歌</div>
           </div>
         </div>
       </div>
@@ -366,11 +368,11 @@
       <div class="section-box">
         <div class="section-heading">■ 番組映像</div>
         <div class="video-box">
-          <video controls preload="metadata" poster="saki.jpg">
+          <video controls preload="metadata" poster="scene1.jpg">
             <source src="program_clip.mp4" type="video/mp4">
             お使いのブラウザは動画再生に対応していません。
           </video>
-          <div class="video-cap">▲ 番組オープニング・ハイライト映像（program_clip.mp4）</div>
+          <div class="video-cap">▲ 番組映像（program_clip.mp4）</div>
         </div>
       </div>
 
@@ -406,7 +408,7 @@
   const cursedBg = document.getElementById('cursed-bg');
 
   function fillCursedBackground() {
-    const words = ["ゴメンナサイ", "ユルシテ"];
+    const words = ["縫魂教", "復活の唄"];
     let html = "";
     for (let i = 0; i < 450; i++) {
       const word = words[i % 2];
