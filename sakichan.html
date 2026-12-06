@@ -130,7 +130,7 @@
       font-size: 12px;
     }
 
-    /* 番組シーン写真（横長4:3比率に合わせて調整） */
+    /* 番組シーン写真（横長4:3比率） */
     .scene-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -159,7 +159,7 @@
       margin-top: 4px;
     }
 
-    /* 番組動画枠（横長映像に合わせて調整） */
+    /* 番組動画枠 */
     .video-box {
       text-align: center;
     }
@@ -268,10 +268,14 @@
     body.glitched .video-cap {
       color: #ff6666;
     }
-    body.glitched .saki-photo,
-    body.glitched .scene-item img {
+    body.glitched .saki-photo {
       filter: contrast(190%) saturate(180%) hue-rotate(-35deg) brightness(65%);
       border-color: #ff0000;
+    }
+    body.glitched .scene-item img {
+      background-color: #140000;
+      filter: contrast(150%) sepia(100%) hue-rotate(-45deg) saturate(350%);
+      border: 1px solid #990000;
     }
   </style>
 </head>
@@ -351,15 +355,15 @@
         <div class="section-heading">■ 番組シーン写真</div>
         <div class="scene-grid">
           <div class="scene-item">
-            <img src="scene1.jpg" alt="番組シーン1">
+            <img class="scene-img" src="scene1.jpg" alt="番組シーン1">
             <div class="scene-cap">「みんな、こんにちは！」</div>
           </div>
           <div class="scene-item">
-            <img src="scene2.jpg" alt="番組シーン2">
+            <img class="scene-img" src="scene2.jpg" alt="番組シーン2">
             <div class="scene-cap">工作コーナー：森の動物づくり</div>
           </div>
           <div class="scene-item">
-            <img src="scene3.jpg" alt="番組シーン3">
+            <img class="scene-img" src="scene3.jpg" alt="番組シーン3">
             <div class="scene-cap">おわかれの歌</div>
           </div>
         </div>
@@ -372,7 +376,7 @@
             <source src="program_clip.mp4" type="video/mp4">
             お使いのブラウザは動画再生に対応していません。
           </video>
-          <div class="video-cap">▲ 番組映像（program_clip.mp4）</div>
+          <div class="video-cap">▲ 番組オープニング・ハイライト映像</div>
         </div>
       </div>
 
@@ -401,11 +405,12 @@
 </table>
 
 <script>
-  // 隠しギミック：サキちゃんの写真を5回クリックすると画面が変質し、背景に「縫魂教」「復活の唄」が敷き詰められる
+  // 隠しギミック：サキちゃんの写真を5回クリックすると画面が変質し、背景に「ゴメンナサイ」「ユルシテ」が敷き詰められ、シーン画像が縫魂教の紋章(logo.jpg)に切り替わる
   let clickCount = 0;
   const sakiIllust = document.getElementById('saki-illust');
   const counterEl = document.getElementById('counter');
   const cursedBg = document.getElementById('cursed-bg');
+  const sceneImages = document.querySelectorAll('.scene-img');
 
   function fillCursedBackground() {
     const words = ["ゴメンナサイ", "ユルシテ"];
@@ -425,6 +430,10 @@
     clickCount++;
     if (clickCount === 5) {
       fillCursedBackground();
+      sceneImages.forEach(img => {
+        img.src = "logo.jpg";
+        img.alt = "縫魂教の紋章";
+      });
       document.body.classList.add('glitched');
       counterEl.textContent = "20001104"; // 事故の日付に変化
       alert("「……もうすぐ、あきちゃんに、あえるね」");
