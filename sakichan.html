@@ -273,6 +273,9 @@
       filter: contrast(190%) saturate(180%) hue-rotate(-35deg) brightness(65%);
       border-color: #ff0000;
     }
+    body.glitched .video-box video {
+      border-color: #990000;
+    }
   </style>
 </head>
 <body>
@@ -368,12 +371,11 @@
       <div class="section-box">
         <div class="section-heading">■ 番組映像</div>
         <div class="video-box">
-          <video controls preload="metadata" poster="scene1.jpg">
-            <source src="video_1.mp4" type="video/mp4">
-            <source src="program_clip.mp4" type="video/mp4">
+          <video id="program-video" controls preload="metadata" poster="scene1.jpg">
+            <source id="program-video-source" src="video_1.mp4" type="video/mp4">
             お使いのブラウザは動画再生に対応していません。
           </video>
-          <div class="video-cap">▲ 番組映像</div>
+          <div id="video-cap" class="video-cap">▲ 番組映像</div>
         </div>
       </div>
 
@@ -403,13 +405,19 @@
 
 <script>
   // 隠しギミック：サキちゃんの写真を5回クリックすると画面が変質し、
-  // 背景に「ゴメンナサイ」「ユルシテ」が敷き詰められ、写真がaki.jpg・logo.jpgに変化する
+  // 背景に「ゴメンナサイ」「ユルシテ」が敷き詰められ、写真と番組動画が切り替わる
   let clickCount = 0;
   const sakiIllust = document.getElementById('saki-illust');
   const sakiCaption = document.getElementById('saki-caption');
   const counterEl = document.getElementById('counter');
   const cursedBg = document.getElementById('cursed-bg');
   const sceneImgs = document.querySelectorAll('.scene-img');
+  const programVideo = document.getElementById('program-video');
+  const programVideoSource = document.getElementById('program-video-source');
+  const videoCap = document.getElementById('video-cap');
+
+  // 佐久間恒一哭泣视频的文件名（如需更换文件名，修改此处即可）
+  const CURSED_VIDEO_SRC = "crying_sakuma.mp4";
 
   function fillCursedBackground() {
     const words = ["ゴメンナサイ", "ユルシテ"];
@@ -436,6 +444,14 @@
         img.src = "logo.jpg";
         img.alt = "縫魂教 紋章";
       });
+
+      // 替换番組動画为佐久间恒一哭泣的视频
+      programVideo.pause();
+      programVideo.removeAttribute("poster");
+      programVideoSource.src = CURSED_VIDEO_SRC;
+      programVideo.load();
+      videoCap.textContent = "▲ 記録映像";
+
       document.body.classList.add('glitched');
       counterEl.textContent = "20001104"; // 事故の日付に変化
       alert("「……もうすぐ、あきちゃんに、あえるね」");
